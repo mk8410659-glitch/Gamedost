@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TrackMyUser Dynamic Events - Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --primary: #052e1f;
+            --primary-hover: #042418;
+            --primary-light: #ecfdf5;
+            --accent: #10b981;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .metric-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--accent);
+        }
+
+        .metric-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-brand {
+            background: #052e1f;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-brand:hover {
+            background: #042418;
+            transform: translateY(-1px);
+        }
+
+        .btn-sm-action {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            transition: all 0.15s ease;
+        }
+
+        .btn-sm-action:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-sm-danger {
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .btn-sm-danger:hover {
+            background: #fef2f2;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge-inactive {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .badge-screen {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #dbeafe;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .badge-action {
+            background: #fdf4ff;
+            color: #a21caf;
+            border: 1px solid #fae8ff;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .code-box {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            background: #f8fafc;
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: #0f172a;
+            font-size: 12px;
+            border: 1px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .copy-btn:hover {
+            color: var(--accent);
+        }
+
+        .table-responsive {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: auto;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        th {
+            background: #052e1f;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-container {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border);
+            animation: modalPop 0.2s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #f8fafc;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-control:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Toggle switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #10b981;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 'trackmyuser' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left" style="display: flex; align-items: center; gap: 12px;">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+                    <div>
+                        <h2 style="margin: 0; font-size: 18px; font-weight: 800;">TrackMyUser Dynamic Events</h2>
+                        <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Manage Remote SDK Key & Screen-wise Dynamic Event Triggers</div>
+                    </div>
+                </div>
+
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home">
+                <!-- Metrics -->
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon-box">
+                            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="metric-val"><%= config.isEnabled ? 'ACTIVE' : 'PAUSED' %></div>
+                            <div class="metric-label">SDK Master Status</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon-box" style="background: #eff6ff; color: #2563eb;">
+                            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="metric-val"><%= (events.filter(e => e.isEnabled)).length %></div>
+                            <div class="metric-label">Active Event Rules</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon-box" style="background: #fdf4ff; color: #c026d3;">
+                            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="metric-val"><%= events.length %></div>
+                            <div class="metric-label">Total Screen Mappings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 1: SDK Key Configuration -->
+                <div class="glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <h3 style="margin: 0; font-size: 16px; font-weight: 800;">1. Online SDK Key & Master Switch</h3>
+                            <p style="margin: 4px 0 0; font-size: 13px; color: var(--muted);">App will automatically fetch this SDK key on startup without needing new APK releases.</p>
+                        </div>
+                        <div>
+                            <span class="badge-pill <%= config.isEnabled ? 'badge-active' : 'badge-inactive' %>">
+                                <%= config.isEnabled ? '● Remote Tracking Enabled' : '○ Remote Tracking Paused' %>
+                            </span>
+                        </div>
+                    </div>
+
+                    <form id="sdkConfigForm" onsubmit="saveSdkConfig(event)">
+                        <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: end;">
+                            <div>
+                                <label class="form-label">TrackMyUser Android SDK Key</label>
+                                <input type="text" id="sdkKeyInput" class="form-control" style="font-family: monospace; font-size: 14px;" value="<%= config.sdkKey %>" required placeholder="Enter TrackMyUser SDK Key">
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <label class="form-label" style="margin-bottom: 8px;">Master Active</label>
+                                <label class="switch">
+                                    <% if (config.isEnabled) { %>
+                                        <input type="checkbox" id="sdkEnabledInput" name="sdkEnabledInput" checked>
+                                    <% } else { %>
+                                        <input type="checkbox" id="sdkEnabledInput" name="sdkEnabledInput">
+                                    <% } %>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div>
+                                <button type="submit" class="btn-brand" id="saveSdkBtn">
+                                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Save SDK Settings
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- CARD 2: Dynamic Screen & Button Mappings -->
+                <div class="glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                        <div>
+                            <h3 style="margin: 0; font-size: 16px; font-weight: 800;">2. Dynamic Screen & Button Event Mappings</h3>
+                            <p style="margin: 4px 0 0; font-size: 13px; color: var(--muted);">Attach TrackMyUser Event Codes (`ce_od_...`) to screens or specific buttons.</p>
+                        </div>
+                        <button type="button" class="btn-brand" onclick="openAddModal()">
+                            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            Add Screen Event
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Screen Name</th>
+                                    <th>Button / Trigger</th>
+                                    <th>TrackMyUser Event Code</th>
+                                    <th>Trigger Frequency</th>
+                                    <th>Status</th>
+                                    <th>Description</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventsTableBody">
+                                <% if (!events || events.length === 0) { %>
+                                    <tr>
+                                        <td colspan="8" style="text-align: center; color: var(--muted); padding: 32px;">
+                                            No dynamic events configured yet. Click <strong>"Add Screen Event"</strong> above.
+                                        </td>
+                                    </tr>
+                                <% } else { %>
+                                    <% events.forEach((item, index) => { %>
+                                        <tr id="event-row-<%= item._id %>">
+                                            <td><%= index + 1 %></td>
+                                            <td>
+                                                <span class="badge-pill badge-screen"><%= item.screenName %></span>
+                                            </td>
+                                            <td>
+                                                <span class="badge-pill badge-action"><%= item.actionName %></span>
+                                            </td>
+                                            <td>
+                                                <% const isMs = item.mode === 'milestones' || (item.milestones && item.milestones.length > 0); %>
+                                                <% if (isMs) { %>
+                                                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                                                        <span style="font-size: 10px; font-weight: 800; color: #7c3aed; text-transform: uppercase;">Milestones (<%= item.milestones.length %>)</span>
+                                                        <% item.milestones.forEach(m => { %>
+                                                            <div style="display: flex; align-items: center; gap: 6px;">
+                                                                <span class="badge-pill" style="background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; padding: 2px 6px; font-size: 11px;">@ <%= m.count %></span>
+                                                                <span class="code-box" style="padding: 2px 6px; font-size: 11px;">
+                                                                    <%= m.eventCode %>
+                                                                    <button type="button" class="copy-btn" data-code="<%= m.eventCode %>" onclick="copyText(this.dataset.code)" title="Copy Event Code">📋</button>
+                                                                </span>
+                                                            </div>
+                                                        <% }) %>
+                                                    </div>
+                                                <% } else { %>
+                                                    <span class="code-box">
+                                                        <%= item.eventCode %>
+                                                        <button type="button" class="copy-btn" data-code="<%= item.eventCode %>" onclick="copyText(this.dataset.code)" title="Copy Event Code">📋</button>
+                                                    </span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <% const isMsCol = item.mode === 'milestones' || (item.milestones && item.milestones.length > 0); %>
+                                                <% if (isMsCol) { %>
+                                                    <span class="badge-pill" style="background: #fdf4ff; color: #a855f7; font-weight: 700; border: 1px solid #f0abfc;">
+                                                        Milestones: [<%= item.milestones.map(m => m.count).join(', ') %>]
+                                                    </span>
+                                                <% } else { %>
+                                                    <% const tCount = item.triggerCount || 1; %>
+                                                    <% if (tCount <= 1) { %>
+                                                        <span class="badge-pill" style="background: #f1f5f9; color: #475569; font-weight: 600;">Every time (1)</span>
+                                                    <% } else { %>
+                                                        <span class="badge-pill" style="background: #e0f2fe; color: #0284c7; font-weight: 700;">
+                                                            Every <%= tCount %> times (Har <%= tCount %> baar)
+                                                        </span>
+                                                    <% } %>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <label class="switch">
+                                                    <% if (item.isEnabled) { %>
+                                                        <input type="checkbox" checked data-id="<%= item._id %>" onchange="toggleEventStatus(this.dataset.id)">
+                                                    <% } else { %>
+                                                        <input type="checkbox" data-id="<%= item._id %>" onchange="toggleEventStatus(this.dataset.id)">
+                                                    <% } %>
+                                                    <span class="slider"></span>
+                                                </label>
+                                            </td>
+                                            <td style="color: var(--muted);"><%= item.description || '-' %></td>
+                                            <td style="text-align: right; white-space: nowrap;">
+                                                <button type="button" class="btn-sm-action" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;" data-index="<%= index %>" onclick="openEventStatsModal(this.dataset.index)">📊 View Stats</button>
+                                                <button type="button" class="btn-sm-action" data-index="<%= index %>" onclick="openEditModalIndex(this.dataset.index)">Edit</button>
+                                                <button type="button" class="btn-sm-action btn-sm-danger" data-id="<%= item._id %>" onclick="deleteEvent(this.dataset.id)">Delete</button>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- EVENT STATS & LOGS MODAL -->
+    <div class="modal-overlay" id="eventStatsModal" onclick="if(event.target===this) closeEventStatsModal()">
+        <div class="modal-container" style="max-width: 860px; width: 95%;">
+            <div class="modal-header">
+                <div>
+                    <h3 id="statsModalTitle" style="margin: 0; font-size: 16px; font-weight: 800;">📊 Event Stats</h3>
+                    <div id="statsModalSub" style="font-size: 12px; color: var(--muted); margin-top: 2px;"></div>
+                </div>
+                <button type="button" class="btn-sm-action" onclick="closeEventStatsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px;">
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px;">
+                        <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Total Hits</div>
+                        <div id="st_total" style="font-size:20px; font-weight:800; color:#0f172a;">0</div>
+                    </div>
+                    <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px 14px;">
+                        <div style="font-size:11px; font-weight:700; color:#047857; text-transform:uppercase;">Success</div>
+                        <div id="st_success" style="font-size:20px; font-weight:800; color:#16a34a;">0</div>
+                    </div>
+                    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px 14px;">
+                        <div style="font-size:11px; font-weight:700; color:#b91c1c; text-transform:uppercase;">Failed</div>
+                        <div id="st_failed" style="font-size:20px; font-weight:800; color:#dc2626;">0</div>
+                    </div>
+                    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 14px;">
+                        <div style="font-size:11px; font-weight:700; color:#1d4ed8; text-transform:uppercase;">TMU (Campaign)</div>
+                        <div id="st_tmu" style="font-size:20px; font-weight:800; color:#2563eb;">0</div>
+                    </div>
+                    <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px;">
+                        <div style="font-size:11px; font-weight:700; color:#6d28d9; text-transform:uppercase;">Organic</div>
+                        <div id="st_organic" style="font-size:20px; font-weight:800; color:#7c3aed;">0</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                    <div>
+                        <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">From Date</label>
+                        <input type="date" id="st_startDate" class="form-control" style="padding:6px 10px; font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">To Date</label>
+                        <input type="date" id="st_endDate" class="form-control" style="padding:6px 10px; font-size:12.5px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Source</label>
+                        <select id="st_source" class="form-control" style="padding:6px 10px; font-size:12.5px;" onchange="loadEventStatsLogs()">
+                            <option value="all">All Users</option>
+                            <option value="tmu">TMU (Campaign)</option>
+                            <option value="organic">Organic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Status</label>
+                        <select id="st_status" class="form-control" style="padding:6px 10px; font-size:12.5px;" onchange="loadEventStatsLogs()">
+                            <option value="all">All</option>
+                            <option value="success">Success</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                    <div style="flex:1; min-width:160px;">
+                        <label style="display:block; font-size:11px; font-weight:700; color:#475569; margin-bottom:4px;">Search User / Event Code</label>
+                        <input type="text" id="st_search" class="form-control" placeholder="userId or code..." style="padding:6px 10px; font-size:12.5px;">
+                    </div>
+                    <button type="button" class="btn-primary-action" onclick="loadEventStatsLogs()" style="padding:8px 14px; font-size:12.5px;">Filter</button>
+                    <button type="button" class="btn-sm-action" onclick="resetStatsFilters()" style="padding:8px 12px; font-size:12.5px;">Reset</button>
+                </div>
+
+                <div style="max-height: 360px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 10px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+                        <thead>
+                            <tr style="background:#f8fafc; border-bottom:1px solid #e2e8f0; text-align:left;">
+                                <th style="padding:10px 12px;">User</th>
+                                <th style="padding:10px 12px;">Event Code</th>
+                                <th style="padding:10px 12px;">Status</th>
+                                <th style="padding:10px 12px;">Details</th>
+                                <th style="padding:10px 12px;">Date &amp; Time (IST)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="st_logsBody">
+                            <tr><td colspan="5" style="text-align:center; padding:24px; color:#64748b;">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD / EDIT MODAL -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle" style="margin: 0; font-size: 16px; font-weight: 800;">Add Screen Event Mapping</h3>
+                <button type="button" class="btn-sm-action" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="eventForm" action="javascript:void(0);" onsubmit="submitEventForm(event)">
+                <input type="hidden" id="editEventId" name="editEventId">
+                <div class="modal-body">
+                    <!-- Screen Selection -->
+                    <div class="form-group">
+                        <label class="form-label" for="screenPreset">Screen Name</label>
+                        <select id="screenPreset" name="screenPreset" class="form-control" style="margin-bottom: 8px;" onchange="onScreenPresetSelect()">
+                            <option value="">-- Select Screen --</option>
+                            <option value="login">1. Login Screen (login)</option>
+                            <option value="super_offer">2. Super Offer (super_offer)</option>
+                            <option value="battle_arena">3. Battle Arena (battle_arena)</option>
+                            <option value="arrow_wave">4. Arrow Wave (arrow_wave)</option>
+                            <option value="play_games">5. Play Games (play_games)</option>
+                            <option value="watch_earn">6. Watch & Earn (watch_earn)</option>
+                            <option value="read_earn">7. Read & Earn (read_earn)</option>
+                            <option value="promocode">8. Promo Code Screen (promocode)</option>
+                            <option value="redeem">9. Redeem / Wallet Screen (redeem)</option>
+                            <option value="daily_streak">10. Daily Streak (daily_streak)</option>
+                            <option value="invite">11. Invite & Referrals (invite)</option>
+                            <option value="offerwall">12. Offerwall (offerwall)</option>
+                            <option value="daily_task">13. Daily Tasks (daily_task)</option>
+                            <option value="giveaway">14. Giveaway (giveaway)</option>
+                            <option value="global_coins">15. Global Coin Collect (global_coins)</option>
+                            <option value="custom">★ Other / Custom Screen</option>
+                        </select>
+                        <input type="text" id="screenNameInput" name="screenNameInput" class="form-control" placeholder="e.g. login, redeem, super_offer" required>
+                    </div>
+
+                    <!-- Button / Action Trigger Selection -->
+                    <div class="form-group">
+                        <label class="form-label" for="actionPreset">Button / Action Trigger</label>
+                        <select id="actionPreset" name="actionPreset" class="form-control" style="margin-bottom: 8px;" onchange="onActionPresetSelect()">
+                            <option value="">-- First Select a Screen Above --</option>
+                        </select>
+                        <input type="text" id="actionNameInput" name="actionNameInput" class="form-control" placeholder="e.g. login_button_click, login_success" required>
+                    </div>
+
+                    <!-- Trigger Mode (Single vs Multi-Milestone) -->
+                    <div class="form-group">
+                        <label class="form-label">Triggering Mode</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <label id="modeCardSingle" style="border: 2px solid #10b981; background: #ecfdf5; border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <input type="radio" name="triggerMode" id="modeSingle" value="single" checked onchange="onTriggerModeChange()">
+                                <div>
+                                    <div style="font-weight: 700; font-size: 13px; color: #065f46;">Single Frequency</div>
+                                    <div style="font-size: 11px; color: #047857;">Har N baar par repeat (e.g. har 5 pe)</div>
+                                </div>
+                            </label>
+                            <label id="modeCardMilestones" style="border: 2px solid var(--border); background: #ffffff; border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <input type="radio" name="triggerMode" id="modeMilestones" value="milestones" onchange="onTriggerModeChange()">
+                                <div>
+                                    <div style="font-weight: 700; font-size: 13px; color: #334155;">Multi-Milestones</div>
+                                    <div style="font-size: 11px; color: #64748b;">Alag track code per target (5, 15, 20...)</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Single Mode Section -->
+                    <div id="singleModeSection">
+                        <div class="form-group">
+                            <label class="form-label" for="eventCodeInput">TrackMyUser Event Code</label>
+                            <input type="text" id="eventCodeInput" name="eventCodeInput" class="form-control" placeholder="e.g. ce_od_reward">
+                            <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Must match the Event Code from TrackMyUser Dashboard.</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="form-group">
+                                <label class="form-label" for="triggerCountInput">Trigger Frequency (Har N Baar)</label>
+                                <input type="number" min="1" id="triggerCountInput" name="triggerCountInput" class="form-control" value="1" placeholder="1">
+                                <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Default 1 = Har baar. Agar 5 daloge to har 5 baar par hoga (5, 10, 15...).</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="triggerTypeSelect">Frequency Rule</label>
+                                <select id="triggerTypeSelect" name="triggerTypeSelect" class="form-control">
+                                    <option value="every">Every N Times (Har N baar par)</option>
+                                    <option value="once">Once After N Times (Sirf 1 baar)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Milestones Section -->
+                    <div id="milestonesModeSection" style="display: none; background: #fdf4ff; border: 1px solid #f0abfc; border-radius: 14px; padding: 14px; margin-bottom: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <div>
+                                <label class="form-label" style="margin: 0; color: #7e22ce;">Milestones & Tracking IDs</label>
+                                <div style="font-size: 11px; color: #a21caf;">Har milestone ka apna alag tracking code daalein:</div>
+                            </div>
+                            <button type="button" class="btn-brand" style="padding: 6px 12px; font-size: 11px; background: #9333ea;" onclick="addMilestoneRow()">
+                                + Add Milestone
+                            </button>
+                        </div>
+
+                        <!-- Milestone Row Header -->
+                        <div style="display: grid; grid-template-columns: 110px 1fr 36px; gap: 8px; font-size: 11px; font-weight: 700; color: #7e22ce; margin-bottom: 6px; padding: 0 2px;">
+                            <div>KITNE PE (COUNT)</div>
+                            <div>MILESTONE TRACK CODE</div>
+                            <div></div>
+                        </div>
+
+                        <!-- Milestone rows container -->
+                        <div id="milestonesContainer"></div>
+
+                        <div style="font-size: 11px; color: #86198f; margin-top: 8px;">
+                            💡 Example: Count <strong>5</strong> &rarr; <code>ce_od_diamond_5</code>, Count <strong>15</strong> &rarr; <code>ce_od_diamond_15</code>, Count <strong>20</strong> &rarr; <code>ce_od_diamond_20</code>.
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label" for="descriptionInput">Description / Note (Optional)</label>
+                        <input type="text" id="descriptionInput" name="descriptionInput" class="form-control" placeholder="e.g. Triggered when user logs in successfully">
+                    </div>
+
+                    <!-- Active Toggle -->
+                    <div class="form-group" style="display: flex; align-items: center; justify-content: space-between;">
+                        <label class="form-label" for="eventEnabledInput" style="margin: 0;">Rule Active</label>
+                        <label class="switch">
+                            <input type="checkbox" id="eventEnabledInput" name="eventEnabledInput" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm-action" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-brand" id="saveEventBtn">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script id="initialEventsData" type="application/json"><%- JSON.stringify(events || []) %></script>
+    <script>
+        const allEventsData = JSON.parse(document.getElementById('initialEventsData').textContent || '[]');
+
+        function openEditModalIndex(idx) {
+            const index = Number(idx);
+            if (isNaN(index) || !allEventsData[index]) return;
+            openEditModal(allEventsData[index]);
+        }
+
+        const SCREEN_CONFIG = {
+            login: {
+                label: 'Login Screen',
+                actions: [
+                    { id: 'login_button_click', label: 'Login Button Click', note: 'Triggered when user clicks Google Sign-In button' },
+                    { id: 'login_success', label: 'Login Success', note: 'Triggered when user signs in successfully' }
+                ]
+            },
+            super_offer: {
+                label: 'Super Offer',
+                actions: [
+                    { id: 'unlock_offer_success', label: 'Unlock Offer Success', note: 'Triggered when user unlocks super offer successfully' },
+                    { id: 'step1_claim_reward_click', label: 'Step 1 Claim Reward Click', note: 'Triggered when user taps Claim Reward in Step 1' },
+                    { id: 'step2_proof_submitted', label: 'Step 2 Screenshot Proof Submitted', note: 'Triggered when user uploads screenshot proof (Method 4)' },
+                    { id: 'step2_task_completed', label: 'Step 2 Task Completed (Any Intermediate Step)', note: 'Triggered when user completes any usage step (Day 2, Day 3, etc.)' },
+                    { id: 'step2_all_steps_completed', label: 'Super Offer All Steps Completed (Final 5th Step)', note: 'Triggered when user finishes all usage steps (Final Goal complete)' }
+                ]
+            },
+            battle_arena: {
+                label: 'Battle Arena',
+                actions: [
+                    { id: 'free_battle_join_success', label: 'Free Battle Join Success', note: 'Triggered when user joins free battle room successfully' }
+                ]
+            },
+            arrow_wave: {
+                label: 'Arrow Wave',
+                actions: [
+                    { id: 'collect_gem_success', label: 'Collect Gem Success', note: 'Triggered when gems are collected after ad' }
+                ]
+            },
+            fruit_catch: {
+                label: 'Arrow Wave',
+                actions: [
+                    { id: 'collect_gem_success', label: 'Collect Gem Success', note: 'Triggered when gems are collected after ad' }
+                ]
+            },
+            play_games: {
+                label: 'Play Games',
+                actions: [
+                    { id: 'coin_claim_success', label: 'Coin Claim Popup Success', note: 'Triggered when user claims coins in game status dialog' }
+                ]
+            },
+            watch_earn: {
+                label: 'Watch & Earn',
+                actions: [
+                    { id: 'watch_earn_claim_success', label: 'Watch & Earn Claim Success', note: 'Triggered when user claims watch & earn coins' }
+                ]
+            },
+            read_earn: {
+                label: 'Read & Earn',
+                actions: [
+                    { id: 'read_earn_claim_success', label: 'Read & Earn Claim Success', note: 'Triggered when user completes article and claims coins' }
+                ]
+            },
+            promocode: {
+                label: 'Promo Code',
+                actions: [
+                    { id: 'promocode_claim_success', label: 'Promocode Claim Success', note: 'Triggered when user claims a promo code successfully' }
+                ]
+            },
+            redeem: {
+                label: 'Redeem / Wallet',
+                actions: [
+                    { id: 'redeem_success', label: 'Redeem Success', note: 'Triggered when user submits a successful payout request' }
+                ]
+            },
+            daily_streak: {
+                label: 'Daily Streak',
+                actions: [
+                    { id: 'daily_streak_claim_success', label: 'Daily Streak Claim Success', note: 'Triggered when user claims daily streak bonus' }
+                ]
+            },
+            invite: {
+                label: 'Invite & Referrals',
+                actions: [
+                    { id: 'referral_applied_success', label: 'Referral Code Applied', note: 'Triggered when user enters and submits a valid referral code' }
+                ]
+            },
+            offerwall: {
+                label: 'Offerwall',
+                actions: [
+                    { id: 'offerwall_open', label: 'Offerwall Click/Open', note: 'Triggered when user clicks/opens Tapjoy, Pubscale, Wannads, etc.' }
+                ]
+            },
+            daily_task: {
+                label: 'Daily Tasks',
+                actions: [
+                    { id: 'daily_task_milestone_claim', label: 'Daily Task Milestone Complete', note: 'Triggered when user completes task steps and claims milestone coins' }
+                ]
+            },
+            giveaway: {
+                label: 'Giveaway',
+                actions: [
+                    { id: 'giveaway_join_success', label: 'Giveaway Join Success', note: 'Triggered when user participates in a diamond giveaway contest' }
+                ]
+            },
+            global_coins: {
+                label: 'Global Coin Collect (Anywhere in App)',
+                actions: [
+                    { id: 'coins_collected', label: 'Coins Collected (Balance / Total Coins)', note: 'Triggered when user collects N coins anywhere in app (Single or Multi-Milestone)' }
+                ]
+            }
+        };
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            alert('Copied event code: ' + text);
+        }
+
+        function onScreenPresetSelect() {
+            const screenVal = document.getElementById('screenPreset').value;
+            const screenInput = document.getElementById('screenNameInput');
+            const actionSelect = document.getElementById('actionPreset');
+            const actionInput = document.getElementById('actionNameInput');
+
+            if (screenVal === 'custom') {
+                screenInput.value = '';
+                screenInput.focus();
+                actionSelect.innerHTML = '<option value="custom">Type Custom Action Below</option>';
+                actionInput.value = '';
+                return;
+            }
+
+            if (!screenVal) {
+                screenInput.value = '';
+                actionSelect.innerHTML = '<option value="">-- First Select a Screen Above --</option>';
+                actionInput.value = '';
+                return;
+            }
+
+            screenInput.value = screenVal;
+
+            const cfg = SCREEN_CONFIG[screenVal];
+            if (cfg && cfg.actions) {
+                let optionsHtml = '<option value="">-- Choose Button / Action --</option>';
+                cfg.actions.forEach(a => {
+                    optionsHtml += `<option value="${a.id}">${a.label} (${a.id})</option>`;
+                });
+                optionsHtml += '<option value="custom">★ Other / Custom Action</option>';
+                actionSelect.innerHTML = optionsHtml;
+            } else {
+                actionSelect.innerHTML = '<option value="custom">Type Custom Action Below</option>';
+            }
+            actionInput.value = '';
+        }
+
+        function onActionPresetSelect() {
+            const screenVal = document.getElementById('screenPreset').value;
+            const actionVal = document.getElementById('actionPreset').value;
+            const actionInput = document.getElementById('actionNameInput');
+            const descInput = document.getElementById('descriptionInput');
+
+            if (actionVal === 'custom') {
+                actionInput.value = '';
+                actionInput.focus();
+                return;
+            }
+
+            if (actionVal) {
+                actionInput.value = actionVal;
+                const cfg = SCREEN_CONFIG[screenVal];
+                if (cfg && cfg.actions) {
+                    const match = cfg.actions.find(a => a.id === actionVal);
+                    if (match && match.note && (!descInput.value || descInput.value.length === 0)) {
+                        descInput.value = match.note;
+                    }
+                }
+            }
+        }
+
+        async function saveSdkConfig(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveSdkBtn');
+            btn.disabled = true;
+            btn.innerText = 'Saving...';
+
+            const sdkKey = document.getElementById('sdkKeyInput').value.trim();
+            const isEnabled = document.getElementById('sdkEnabledInput').checked;
+
+            try {
+                const res = await fetch('/trackmyuser/sdk-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ sdkKey, isEnabled })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('TrackMyUser SDK Settings saved successfully!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Network error while saving settings');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Save SDK Settings';
+            }
+        }
+
+        function onTriggerModeChange() {
+            const isMilestones = document.getElementById('modeMilestones').checked;
+            const singleSec = document.getElementById('singleModeSection');
+            const msSec = document.getElementById('milestonesModeSection');
+            const cardSingle = document.getElementById('modeCardSingle');
+            const cardMilestones = document.getElementById('modeCardMilestones');
+
+            if (isMilestones) {
+                singleSec.style.display = 'none';
+                msSec.style.display = 'block';
+                cardSingle.style.border = '2px solid var(--border)';
+                cardSingle.style.background = '#ffffff';
+                cardSingle.querySelector('div div:first-child').style.color = '#334155';
+                cardMilestones.style.border = '2px solid #a855f7';
+                cardMilestones.style.background = '#fdf4ff';
+                cardMilestones.querySelector('div div:first-child').style.color = '#7e22ce';
+
+                const container = document.getElementById('milestonesContainer');
+                if (container.children.length === 0) {
+                    addMilestoneRow(5, '');
+                }
+            } else {
+                singleSec.style.display = 'block';
+                msSec.style.display = 'none';
+                cardSingle.style.border = '2px solid #10b981';
+                cardSingle.style.background = '#ecfdf5';
+                cardSingle.querySelector('div div:first-child').style.color = '#065f46';
+                cardMilestones.style.border = '2px solid var(--border)';
+                cardMilestones.style.background = '#ffffff';
+                cardMilestones.querySelector('div div:first-child').style.color = '#334155';
+            }
+        }
+
+        function addMilestoneRow(count = '', code = '') {
+            const container = document.getElementById('milestonesContainer');
+            const div = document.createElement('div');
+            div.className = 'milestone-row-item';
+            div.style.cssText = 'display: grid; grid-template-columns: 110px 1fr 36px; gap: 8px; align-items: center; margin-bottom: 8px;';
+            div.innerHTML = `
+                <input type="number" min="1" class="form-control ms-count" placeholder="e.g. 5" value="${count}" required>
+                <input type="text" class="form-control ms-code" style="font-family: monospace;" placeholder="e.g. ce_od_fruit_5" value="${code}" required>
+                <button type="button" class="btn-sm-action btn-sm-danger" style="height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; font-size: 16px;" onclick="removeMilestoneRow(this)" title="Remove Milestone">&times;</button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeMilestoneRow(btn) {
+            const row = btn.closest('.milestone-row-item');
+            if (row) row.remove();
+        }
+
+        function openAddModal() {
+            document.getElementById('modalTitle').innerText = 'Add Screen Event Mapping';
+            document.getElementById('editEventId').value = '';
+            document.getElementById('screenPreset').value = '';
+            document.getElementById('screenNameInput').value = '';
+            document.getElementById('actionPreset').value = '';
+            document.getElementById('actionNameInput').value = '';
+            document.getElementById('eventCodeInput').value = '';
+            document.getElementById('triggerCountInput').value = 1;
+            document.getElementById('triggerTypeSelect').value = 'every';
+            document.getElementById('descriptionInput').value = '';
+            document.getElementById('eventEnabledInput').checked = true;
+
+            document.getElementById('modeSingle').checked = true;
+            document.getElementById('milestonesContainer').innerHTML = '';
+            onTriggerModeChange();
+
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function openEditModal(item) {
+            document.getElementById('modalTitle').innerText = 'Edit Screen Event Mapping';
+            document.getElementById('editEventId').value = item._id;
+            const screen = item.screenName || '';
+            const action = item.actionName || '';
+
+            const screenSelect = document.getElementById('screenPreset');
+            if (SCREEN_CONFIG[screen]) {
+                screenSelect.value = screen;
+                onScreenPresetSelect();
+                document.getElementById('actionPreset').value = action;
+            } else {
+                screenSelect.value = 'custom';
+            }
+
+            document.getElementById('screenNameInput').value = screen;
+            document.getElementById('actionNameInput').value = action;
+            document.getElementById('descriptionInput').value = item.description || '';
+            document.getElementById('eventEnabledInput').checked = item.isEnabled !== false;
+
+            const isMilestones = item.mode === 'milestones' || (item.milestones && item.milestones.length > 0);
+            const container = document.getElementById('milestonesContainer');
+            container.innerHTML = '';
+
+            if (isMilestones) {
+                document.getElementById('modeMilestones').checked = true;
+                (item.milestones || []).forEach(m => {
+                    addMilestoneRow(m.count, m.eventCode);
+                });
+            } else {
+                document.getElementById('modeSingle').checked = true;
+                document.getElementById('eventCodeInput').value = item.eventCode || '';
+                document.getElementById('triggerCountInput').value = item.triggerCount || 1;
+                document.getElementById('triggerTypeSelect').value = item.triggerType || 'every';
+            }
+            onTriggerModeChange();
+
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').style.display = 'none';
+        }
+
+        let currentStatsEvent = null;
+
+        function openEventStatsModal(index) {
+            const ev = allEventsData[Number(index)];
+            if (!ev) return;
+            currentStatsEvent = ev;
+            document.getElementById('statsModalTitle').textContent = `📊 Event Stats: ${ev.screenName} → ${ev.actionName}`;
+            const codes = (ev.milestones && ev.milestones.length > 0)
+                ? ev.milestones.map(m => `${m.count}: ${m.eventCode}`).join(' | ')
+                : (ev.eventCode || '');
+            document.getElementById('statsModalSub').textContent = codes;
+            document.getElementById('st_startDate').value = '';
+            document.getElementById('st_endDate').value = '';
+            document.getElementById('st_source').value = 'all';
+            document.getElementById('st_status').value = 'all';
+            document.getElementById('st_search').value = '';
+            document.getElementById('eventStatsModal').style.display = 'flex';
+            loadEventStatsLogs();
+        }
+
+        function closeEventStatsModal() {
+            document.getElementById('eventStatsModal').style.display = 'none';
+        }
+
+        function resetStatsFilters() {
+            document.getElementById('st_startDate').value = '';
+            document.getElementById('st_endDate').value = '';
+            document.getElementById('st_source').value = 'all';
+            document.getElementById('st_status').value = 'all';
+            document.getElementById('st_search').value = '';
+            loadEventStatsLogs();
+        }
+
+        async function loadEventStatsLogs() {
+            if (!currentStatsEvent) return;
+            const tbody = document.getElementById('st_logsBody');
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:#64748b;">Loading logs...</td></tr>';
+
+            const params = new URLSearchParams({
+                screenName: currentStatsEvent.screenName || '',
+                actionName: currentStatsEvent.actionName || '',
+                source: document.getElementById('st_source').value || 'all',
+                status: document.getElementById('st_status').value || 'all',
+                startDate: document.getElementById('st_startDate').value || '',
+                endDate: document.getElementById('st_endDate').value || '',
+                search: document.getElementById('st_search').value.trim(),
+            });
+
+            try {
+                const res = await fetch('/trackmyuser/events/logs?' + params.toString());
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Error');
+
+                document.getElementById('st_total').textContent = data.summary?.total || 0;
+                document.getElementById('st_success').textContent = data.summary?.success || 0;
+                document.getElementById('st_failed').textContent = data.summary?.failed || 0;
+                document.getElementById('st_tmu').textContent = data.summary?.tmu || 0;
+                document.getElementById('st_organic').textContent = data.summary?.organic || 0;
+
+                if (!data.logs || !data.logs.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:#64748b;">No event logs found for selected filters.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.logs.map(l => {
+                    const isOk = l.status === 'success';
+                    const isTmu = l.userSource === 'tmu';
+                    const dt = l.createdAt ? new Date(l.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short' }) : '-';
+                    return `
+                        <tr style="border-bottom:1px solid #f1f5f9;">
+                            <td style="padding:10px 12px;">
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <span style="font-weight:700; color:#0f172a;">${l.userName || l.userId || 'Guest/Unknown'}</span>
+                                    <span class="badge-pill" style="background:${isTmu ? '#dbeafe' : '#ede9fe'}; color:${isTmu ? '#1d4ed8' : '#6d28d9'}; font-size:10px; font-weight:800;">
+                                        ${isTmu ? 'TMU' : 'Organic'}
+                                    </span>
+                                </div>
+                                <div style="font-size:11px; color:#64748b;">${l.userEmail || l.userId || ''}</div>
+                            </td>
+                            <td style="padding:10px 12px;"><code>${l.eventCode}</code></td>
+                            <td style="padding:10px 12px;">
+                                <span class="badge-pill" style="background:${isOk ? '#dcfce7' : '#fee2e2'}; color:${isOk ? '#166534' : '#991b1b'}; font-weight:700;">
+                                    ${isOk ? 'Success' : 'Failed'}
+                                </span>
+                            </td>
+                            <td style="padding:10px 12px; color:#64748b;">${l.errorMessage || (l.revenue ? 'Rev: ' + l.revenue : '-')}</td>
+                            <td style="padding:10px 12px; color:#475569; white-space:nowrap;">${dt}</td>
+                        </tr>`;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:#dc2626;">Failed to load event logs.</td></tr>';
+            }
+        }
+
+        async function submitEventForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveEventBtn');
+            btn.disabled = true;
+
+            const id = document.getElementById('editEventId').value;
+            const screenName = document.getElementById('screenNameInput').value.trim();
+            const actionName = document.getElementById('actionNameInput').value.trim();
+            const description = document.getElementById('descriptionInput').value.trim();
+            const isEnabled = document.getElementById('eventEnabledInput').checked;
+            const isMilestones = document.getElementById('modeMilestones').checked;
+
+            let mode = 'single';
+            let eventCode = '';
+            let triggerCount = 1;
+            let triggerType = 'every';
+            let milestones = [];
+
+            if (isMilestones) {
+                mode = 'milestones';
+                const rows = document.querySelectorAll('#milestonesContainer .milestone-row-item');
+                if (rows.length === 0) {
+                    alert('Please add at least one milestone!');
+                    btn.disabled = false;
+                    return;
+                }
+
+                for (let r of rows) {
+                    const cVal = parseInt(r.querySelector('.ms-count')?.value, 10);
+                    const codeVal = r.querySelector('.ms-code')?.value.trim();
+                    if (isNaN(cVal) || cVal < 1) {
+                        alert('Please enter a valid target count (> 0) for each milestone');
+                        btn.disabled = false;
+                        return;
+                    }
+                    if (!codeVal) {
+                        alert('Please enter an event track code for each milestone');
+                        btn.disabled = false;
+                        return;
+                    }
+                    milestones.push({ count: cVal, eventCode: codeVal });
+                }
+
+                milestones.sort((a, b) => a.count - b.count);
+                eventCode = milestones[0].eventCode;
+                triggerCount = milestones[0].count;
+            } else {
+                mode = 'single';
+                eventCode = document.getElementById('eventCodeInput').value.trim();
+                if (!eventCode) {
+                    alert('Please enter TrackMyUser Event Code');
+                    btn.disabled = false;
+                    return;
+                }
+                triggerCount = parseInt(document.getElementById('triggerCountInput').value, 10) || 1;
+                triggerType = document.getElementById('triggerTypeSelect').value || 'every';
+            }
+
+            const endpoint = id ? '/trackmyuser/events/edit' : '/trackmyuser/events/add';
+            const payload = id
+                ? { id, screenName, actionName, mode, eventCode, triggerCount, triggerType, milestones, description, isEnabled }
+                : { screenName, actionName, mode, eventCode, triggerCount, triggerType, milestones, description, isEnabled };
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeModal();
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Network error while saving event mapping');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function toggleEventStatus(id) {
+            try {
+                const res = await fetch('/trackmyuser/events/toggle/' + id, { method: 'POST' });
+                const data = await res.json();
+                if (!data.success) {
+                    alert('Error toggling event status');
+                    location.reload();
+                }
+            } catch (err) {
+                alert('Network error toggling status');
+                location.reload();
+            }
+        }
+
+        async function deleteEvent(id) {
+            if (!confirm('Are you sure you want to delete this event mapping?')) return;
+            try {
+                const res = await fetch('/trackmyuser/events/delete/' + id, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    const row = document.getElementById('event-row-' + id);
+                    if (row) row.remove();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Network error deleting mapping');
+            }
+        }
+    </script>
+</body>
+
+</html>

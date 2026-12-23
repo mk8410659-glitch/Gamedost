@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Confirm Payments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        body.dashboard-body {
+            background-color: #f3f4f6 !important;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+        }
+
+        .payout-page-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .payout-header-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            display: block;
+        }
+
+        .payout-header-title h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 4px;
+        }
+
+        .payout-header-title p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .payout-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payout-count-chip {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .payout-inline-search {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 3px 4px 3px 12px;
+        }
+
+        .payout-inline-search input {
+            border: none;
+            outline: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            width: 190px;
+            background: transparent;
+        }
+
+        .payout-inline-search input::placeholder {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .payout-search-btn {
+            background: #052e1f;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .payout-search-btn:hover {
+            background: #042418;
+        }
+
+        .payout-refresh-btn {
+            background: #052e1f;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .payout-refresh-btn:hover {
+            background: #042418;
+            transform: translateY(-1px);
+        }
+
+        .payout-export-btn {
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        }
+
+        .payout-export-btn:hover {
+            background: #0369a1;
+            transform: translateY(-1px);
+        }
+
+        .payout-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .payout-filter-bar {
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-field label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-field select,
+        .filter-field input {
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            background: #ffffff;
+        }
+
+        .filter-field select:focus,
+        .filter-field input:focus {
+            outline: none;
+            border-color: #052e1f;
+        }
+
+        .btn-clear-filter {
+            background: #f1f5f9;
+            color: #475569;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-clear-filter:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .bulk-send-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #ffffff;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            margin-bottom: 24px;
+        }
+
+        .bulk-send-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .bulk-send-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: #052e1f;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bulk-send-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .bulk-send-header p {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .bulk-send-input-group input {
+            padding: 11px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            background: #ffffff;
+        }
+
+        .bulk-send-input-group input:focus {
+            outline: none;
+            border-color: #052e1f;
+            box-shadow: 0 0 0 3px rgba(5, 46, 31, 0.12);
+        }
+
+        .bulk-send-btn {
+            background: #d97706;
+            color: #ffffff;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .payout-method-tabs-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+            scrollbar-width: thin;
+        }
+
+        .payout-tab-btn {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .payout-tab-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .payout-tab-btn.active {
+            background: #052e1f;
+            color: #ffffff;
+            border-color: #052e1f;
+            box-shadow: 0 4px 12px rgba(5, 46, 31, 0.15);
+        }
+
+        .payout-tab-count {
+            background: rgba(0, 0, 0, 0.08);
+            color: inherit;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .payout-tab-btn.active .payout-tab-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .pending-payout-card.is-selected {
+            border-color: #052e1f !important;
+            background-color: #f0fdf4 !important;
+            box-shadow: 0 4px 16px rgba(5, 46, 31, 0.12) !important;
+        }
+
+        .payout-card-select-cb {
+            accent-color: #052e1f;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+    <%- include('../partials/user_lookup') %>
+
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p class="confirm-message">Are you sure you want to process this request?</p>
+            <div class="modal-actions">
+                <button id="confirm-cancel" class="btn-cancel">Cancel</button>
+                <button id="confirm-ok" class="btn-ok">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alert-modal" class="modal">
+        <div class="modal-content">
+            <h3>Notification</h3>
+            <p class="alert-message">Something happened</p>
+            <div class="modal-actions">
+                <button id="alert-ok" class="btn-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Payout Decision & Manual Modal -->
+    <div id="upi-payout-modal" class="modal" style="display:none;">
+        <div class="modal-content" style="max-width:440px; width:90%; padding:24px; border-radius:20px; text-align:center; background:#ffffff; box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;" id="upi-modal-title">Payout Process</h3>
+                <button type="button" onclick="closeUpiPayoutModal()" style="background:none; border:none; font-size:22px; color:#64748b; cursor:pointer; font-weight:bold;">&times;</button>
+            </div>
+
+            <!-- Mode Selection Screen (Step 1) -->
+            <div id="upi-step-select" style="display:block;">
+                <p style="font-size:14px; color:#475569; margin-bottom:20px; line-height:1.4;">Choose how you want to process this payment request:</p>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <button type="button" onclick="handleUpiSelectMode('api')" style="padding:14px 18px; background:#052e1f; color:#ffffff; border:none; border-radius:12px; font-weight:700; font-size:14.5px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; transition:all 0.2s; box-shadow:0 4px 12px rgba(5,46,31,0.15);">
+                        <span>Process via API (Auto Gateway)</span>
+                        <span style="font-size:16px;">➔</span>
+                    </button>
+                    <button type="button" onclick="handleUpiSelectMode('manual')" style="padding:14px 18px; background:#2563eb; color:#ffffff; border:none; border-radius:12px; font-weight:700; font-size:14.5px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; transition:all 0.2s; box-shadow:0 4px 12px rgba(37,99,235,0.15);">
+                        <span>Manual Payment & Details</span>
+                        <span style="font-size:16px;">➔</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Manual Mode Screen (Step 2) -->
+            <div id="upi-step-manual" style="display:none;">
+                <div style="background:#f8fafc; padding:12px 16px; border-radius:14px; border:1px solid #e2e8f0; margin-bottom:16px; text-align:left;">
+                    <div style="font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;" id="upi-recipient-label">Recipient Details</div>
+                    <div style="font-size:15px; font-weight:800; color:#0f172a; word-break:break-all; margin-top:2px;" id="upi-display-vpa">--</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+                        <span style="font-size:13px; color:#64748b; font-weight:600;">Payout Amount:</span>
+                        <strong style="font-size:17px; color:#16a34a; font-weight:800;" id="upi-display-amount">₹0</strong>
+                    </div>
+                </div>
+
+                <!-- UPI QR Code Container (Visible for UPI methods) -->
+                <div id="manual-qr-container" style="margin:16px 0; display:flex; flex-direction:column; align-items:center;">
+                    <div style="padding:10px; background:#ffffff; border-radius:16px; border:2px solid #e2e8f0; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                        <img id="upi-qr-img" src="" alt="UPI QR Code" style="width:200px; height:200px; display:block; border-radius:8px;">
+                    </div>
+                    <span style="font-size:12px; color:#64748b; margin-top:8px; font-weight:600;">Scan with GPay / PhonePe / Paytm / BHIM</span>
+                </div>
+
+                <!-- Gift Card / Voucher & Reference ID Input Container -->
+                <div id="manual-voucher-container" style="margin:16px 0; text-align:left;">
+                    <div style="margin-bottom:10px;">
+                        <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:4px;">Voucher / Gift Card Code (Optional)</label>
+                        <input type="text" id="manual-voucher-input" placeholder="Paste Voucher / Gift Card Code here..." style="width:100%; padding:10px 12px; font-size:13.5px; font-weight:700; border-radius:10px; border:1px solid #cbd5e1; outline:none; box-sizing:border-box;">
+                    </div>
+                    <div style="margin-bottom:6px;">
+                        <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:4px;">Txn Reference ID / UTR (Optional)</label>
+                        <input type="text" id="manual-refid-input" placeholder="Paste Txn Ref ID / UTR Number here..." style="width:100%; padding:10px 12px; font-size:13.5px; font-weight:700; border-radius:10px; border:1px solid #cbd5e1; outline:none; box-sizing:border-box;">
+                    </div>
+                    <span style="display:block; font-size:11px; color:#64748b; margin-top:4px;">Entered Code & Ref ID will be saved & sent to user in notification and history.</span>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                    <button type="button" onclick="handleUpiManualAction('reject')" style="flex:1; padding:12px; background:#ef4444; color:#fff; border:none; border-radius:12px; font-weight:700; font-size:13.5px; cursor:pointer;">
+                        Reject Payout
+                    </button>
+                    <button type="button" onclick="handleUpiManualAction('mark_success')" style="flex:1.4; padding:12px; background:#16a34a; color:#fff; border:none; border-radius:12px; font-weight:800; font-size:13.5px; cursor:pointer;">
+                        Mark Success
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Continuous UPI Quick Pay Modal Queue -->
+    <div id="continuous-upi-modal" class="modal" style="display:none;">
+        <div class="modal-content" style="max-width:460px; width:92%; padding:24px; border-radius:20px; text-align:center; background:#ffffff; box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                <div style="text-align:left;">
+                    <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">Quick UPI Pay Queue</h3>
+                    <span style="font-size:12px; font-weight:700; color:#2563eb; background:#eff6ff; padding:2px 8px; border-radius:10px; display:inline-block; margin-top:4px;" id="c-upi-progress-chip">1 of 1 Pending</span>
+                </div>
+                <button type="button" onclick="closeContinuousUpiModal()" style="background:none; border:none; font-size:22px; color:#64748b; cursor:pointer; font-weight:bold;">&times;</button>
+            </div>
+
+            <!-- User & Order Details Box -->
+            <div style="background:#f8fafc; padding:14px; border-radius:14px; border:1px solid #e2e8f0; margin-bottom:16px; text-align:left;">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; font-size:12.5px;">
+                    <div>
+                        <span style="color:#64748b; font-size:11px; font-weight:600; display:block;">USER EMAIL</span>
+                        <strong style="color:#0f172a; word-break:break-all;" id="c-upi-email">--</strong>
+                    </div>
+                    <div>
+                        <span style="color:#64748b; font-size:11px; font-weight:600; display:block;">USER ID (UID)</span>
+                        <strong style="color:#0f172a; word-break:break-all;" id="c-upi-uid">--</strong>
+                    </div>
+                </div>
+
+                <div style="padding-top:10px; border-top:1px dashed #cbd5e1;">
+                    <span style="color:#64748b; font-size:11px; font-weight:600; display:block;">RECIPIENT UPI ID</span>
+                    <strong style="font-size:16px; color:#2563eb; font-weight:800; word-break:break-all;" id="c-upi-vpa">--</strong>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
+                    <span style="font-size:13px; color:#64748b; font-weight:600;" id="c-upi-order-id">Order: --</span>
+                    <strong style="font-size:20px; color:#16a34a; font-weight:800;" id="c-upi-amount">₹0</strong>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="font-size:11.5px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; text-align:left;">Pay via App:</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" onclick="launchUpiAppForCurrentQueueItem('gpay')" style="padding:10px; background:#ffffff; color:#0f172a; border:1.5px solid #cbd5e1; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                        <span>GPay</span>
+                    </button>
+                    <button type="button" onclick="launchUpiAppForCurrentQueueItem('phonepe')" style="padding:10px; background:#5f259f; color:#ffffff; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                        <span>PhonePe</span>
+                    </button>
+                    <button type="button" onclick="launchUpiAppForCurrentQueueItem('paytm')" style="padding:10px; background:#00b9f1; color:#ffffff; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                        <span>Paytm</span>
+                    </button>
+                    <button type="button" onclick="launchUpiAppForCurrentQueueItem('generic')" style="padding:10px; background:#2563eb; color:#ffffff; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;">
+                        <span>UPI App</span>
+                    </button>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:6px;">
+                    <button type="button" onclick="processContinuousUpiAction('reject')" style="flex:1; padding:12px; background:#ef4444; color:#fff; border:none; border-radius:12px; font-weight:700; font-size:13.5px; cursor:pointer;">
+                        Reject
+                    </button>
+                    <button type="button" onclick="processContinuousUpiAction('mark_success')" style="flex:1.4; padding:12px; background:#16a34a; color:#fff; border:none; border-radius:12px; font-weight:800; font-size:13.5px; cursor:pointer;">
+                        Mark Success ➔
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Payout Modal with Autofill & Custom Reason -->
+    <div id="reject-payout-modal" class="modal" style="display:none; z-index:10050;">
+        <div class="modal-content" style="max-width:480px; width:92%; padding:24px; border-radius:20px; text-align:left; background:#ffffff; box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                <div>
+                    <h3 style="margin:0; font-size:18px; font-weight:800; color:#b91c1c;">Reject Payout Request</h3>
+                    <span style="font-size:12px; color:#64748b; font-weight:600;" id="reject-modal-subtitle">Order: --</span>
+                </div>
+                <button type="button" onclick="closeRejectPayoutModal()" style="background:none; border:none; font-size:22px; color:#64748b; cursor:pointer; font-weight:bold;">&times;</button>
+            </div>
+
+            <!-- Order info summary banner -->
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:12px 14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-size:11.5px; color:#991b1b; font-weight:700; text-transform:uppercase;">User / Email</div>
+                    <div style="font-size:13.5px; font-weight:800; color:#450a0a; word-break:break-all;" id="reject-modal-user">--</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:11.5px; color:#991b1b; font-weight:700; text-transform:uppercase;">Amount</div>
+                    <div style="font-size:16px; font-weight:900; color:#b91c1c;" id="reject-modal-amount">₹0</div>
+                </div>
+            </div>
+
+            <!-- Preset Reasons Dropdown (Autofill) -->
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">
+                    Select Preset Reason (Autofills below):
+                </label>
+                <select id="reject-preset-select" onchange="onRejectPresetChanged(this.value)" style="width:100%; padding:10px 12px; font-size:13px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer;">
+                    <option value="">-- Choose a predefined reason to autofill --</option>
+                    <option value="Invalid UPI ID or incorrect payment details.">Invalid UPI ID or incorrect payment details</option>
+                    <option value="Suspicious activity / multiple accounts violation.">Suspicious activity / multiple accounts violation</option>
+                    <option value="Offer / task requirements incomplete or invalid.">Offer / task requirements incomplete or invalid</option>
+                    <option value="Fraudulent referrals or self-referral detected.">Fraudulent referrals or self-referral detected</option>
+                    <option value="Minimum withdrawal criteria not satisfied.">Minimum withdrawal criteria not satisfied</option>
+                    <option value="Violation of app Terms of Service & Fair Play policy.">Violation of app Terms of Service & Fair Play policy</option>
+                    <option value="__custom__">Custom Reason (Type below)</option>
+                </select>
+            </div>
+
+            <!-- Custom Reason Textarea -->
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">
+                    Rejection Reason (Editable / Custom):
+                </label>
+                <textarea id="reject-reason-textarea" rows="3" placeholder="Select a preset above or type your custom rejection reason..." style="width:100%; padding:10px 12px; font-size:13.5px; font-weight:500; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box; resize:vertical; font-family:inherit;"></textarea>
+                <span style="display:block; font-size:11.5px; color:#64748b; margin-top:5px;">
+                    ℹ️ This reason will be recorded and sent to the user via notification. Coins will be refunded to their wallet.
+                </span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid #f1f5f9; padding-top:14px;">
+                <button type="button" onclick="closeRejectPayoutModal()" style="padding:10px 18px; background:#f1f5f9; color:#475569; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;">
+                    Cancel
+                </button>
+                <button type="button" id="reject-modal-confirm-btn" onclick="confirmRejectPayoutWithReason()" style="padding:10px 20px; background:#b91c1c; color:#ffffff; border:none; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(185,28,28,0.25);">
+                    Confirm Reject & Refund
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Reject All Payouts Modal -->
+    <div id="reject-all-payouts-modal" class="modal" style="display:none; z-index:10055;">
+        <div class="modal-content" style="max-width:500px; width:92%; padding:24px; border-radius:20px; text-align:left; background:#ffffff; box-shadow:0 20px 40px rgba(0,0,0,0.22);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                <div>
+                    <h3 style="margin:0; font-size:18px; font-weight:800; color:#b91c1c; display:flex; align-items:center; gap:8px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                        </svg>
+                        <span>Reject All Pending Payouts</span>
+                    </h3>
+                    <span style="font-size:12px; color:#64748b; font-weight:600;" id="reject-all-subtitle">Bulk rejection with automatic coin refund</span>
+                </div>
+                <button type="button" onclick="closeRejectAllPayoutsModal()" style="background:none; border:none; font-size:22px; color:#64748b; cursor:pointer; font-weight:bold;">&times;</button>
+            </div>
+
+            <!-- Summary Alert Banner -->
+            <div style="background:#fff1f2; border:1px solid #fecaca; border-radius:12px; padding:12px 14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-size:11.5px; color:#991b1b; font-weight:700; text-transform:uppercase;">Eligible Pending Records</div>
+                    <div style="font-size:15px; font-weight:800; color:#450a0a;" id="reject-all-count-display">0 Payout Requests</div>
+                </div>
+                <span style="background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:800; padding:4px 10px; border-radius:8px; border:1px solid #fca5a5;">Refunds Coins</span>
+            </div>
+
+            <!-- Target Selection -->
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">Target Records:</label>
+                <select id="reject-all-scope-select" style="width:100%; padding:10px 12px; font-size:13px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer;">
+                    <option value="current">Current Filtered List (<span class="reject-all-filtered-count">0</span> records)</option>
+                    <option value="all">All Pending Payouts for Selected App</option>
+                </select>
+            </div>
+
+            <!-- Preset Reasons Dropdown -->
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">Preset Rejection Reason:</label>
+                <select id="reject-all-preset-select" onchange="onRejectAllPresetChanged(this.value)" style="width:100%; padding:10px 12px; font-size:13px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer;">
+                    <option value="Multiple accounts / self-referral fraud detected.">Multiple accounts / self-referral fraud detected</option>
+                    <option value="Fake or invalid payment details provided.">Fake or invalid payment details provided</option>
+                    <option value="Incomplete task verification or suspicious activity.">Incomplete task verification or suspicious activity</option>
+                    <option value="Proxy, VPN, or emulated device detected.">Proxy, VPN, or emulated device detected</option>
+                    <option value="Violation of app terms and fair play policy.">Violation of app terms and fair play policy</option>
+                    <option value="__custom__">Custom Reason (Type below)</option>
+                </select>
+            </div>
+
+            <!-- Custom Reason Textarea -->
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">Rejection Note / Reason:</label>
+                <textarea id="reject-all-reason-textarea" rows="3" placeholder="Type reason for declining..." style="width:100%; padding:10px 12px; font-size:13px; font-weight:500; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box; resize:vertical; font-family:inherit;">Multiple accounts / self-referral fraud detected.</textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid #f1f5f9; padding-top:14px;">
+                <button type="button" onclick="closeRejectAllPayoutsModal()" style="padding:10px 18px; background:#f1f5f9; color:#475569; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;">
+                    Cancel
+                </button>
+                <button type="button" id="reject-all-confirm-btn" onclick="confirmRejectAllPayouts()" style="padding:10px 20px; background:#b91c1c; color:#ffffff; border:none; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(185,28,28,0.25); display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-ban"></i>
+                    <span>Confirm Reject All</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Selected Payouts Modal -->
+    <div id="reject-selected-payouts-modal" class="modal" style="display:none; z-index:10056;">
+        <div class="modal-content" style="max-width:500px; width:92%; padding:24px; border-radius:20px; text-align:left; background:#ffffff; box-shadow:0 20px 40px rgba(0,0,0,0.22);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                <div>
+                    <h3 style="margin:0; font-size:18px; font-weight:800; color:#b91c1c; display:flex; align-items:center; gap:8px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                        </svg>
+                        <span>Reject Selected Payouts</span>
+                    </h3>
+                    <span style="font-size:12px; color:#64748b; font-weight:600;">Reject selected requests and refund coins to user wallets</span>
+                </div>
+                <button type="button" onclick="closeRejectSelectedPayoutsModal()" style="background:none; border:none; font-size:22px; color:#64748b; cursor:pointer; font-weight:bold;">&times;</button>
+            </div>
+
+            <!-- Summary Alert Banner -->
+            <div style="background:#fff1f2; border:1px solid #fecaca; border-radius:12px; padding:12px 14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-size:11.5px; color:#991b1b; font-weight:700; text-transform:uppercase;">Selected to Reject</div>
+                    <div style="font-size:15px; font-weight:800; color:#450a0a;" id="reject-selected-count-display">0 Payout Requests</div>
+                </div>
+                <span style="background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:800; padding:4px 10px; border-radius:8px; border:1px solid #fca5a5;">Refunds Coins</span>
+            </div>
+
+            <!-- Preset Reasons Dropdown -->
+            <div style="margin-bottom:14px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">Preset Rejection Reason:</label>
+                <select id="reject-selected-preset-select" onchange="onRejectSelectedPresetChanged(this.value)" style="width:100%; padding:10px 12px; font-size:13px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer;">
+                    <option value="Multiple accounts / self-referral fraud detected.">Multiple accounts / self-referral fraud detected</option>
+                    <option value="Fake or invalid payment details provided.">Fake or invalid payment details provided</option>
+                    <option value="Incomplete task verification or suspicious activity.">Incomplete task verification or suspicious activity</option>
+                    <option value="Proxy, VPN, or emulated device detected.">Proxy, VPN, or emulated device detected</option>
+                    <option value="Violation of app terms and fair play policy.">Violation of app terms and fair play policy</option>
+                    <option value="__custom__">Custom Reason (Type below)</option>
+                </select>
+            </div>
+
+            <!-- Custom Reason Textarea -->
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">Rejection Note / Reason:</label>
+                <textarea id="reject-selected-reason-textarea" rows="3" placeholder="Type reason for declining..." style="width:100%; padding:10px 12px; font-size:13px; font-weight:500; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box; resize:vertical; font-family:inherit;">Multiple accounts / self-referral fraud detected.</textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid #f1f5f9; padding-top:14px;">
+                <button type="button" onclick="closeRejectSelectedPayoutsModal()" style="padding:10px 18px; background:#f1f5f9; color:#475569; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;">
+                    Cancel
+                </button>
+                <button type="button" id="reject-selected-confirm-btn" onclick="confirmRejectSelectedPayouts()" style="padding:10px 20px; background:#b91c1c; color:#ffffff; border:none; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(185,28,28,0.25); display:inline-flex; align-items:center; gap:6px;">
+                    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                    </svg>
+                    <span>Confirm Reject Selected</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pay Selected Progress Modal -->
+    <div id="pay-selected-progress-modal" class="modal" style="display:none; z-index:10065;">
+        <div class="modal-content" style="max-width:460px; width:92%; padding:24px; border-radius:20px; text-align:center; background:#ffffff; box-shadow:0 20px 45px rgba(0,0,0,0.25);">
+            <div style="font-size:28px; margin-bottom:8px;">⚡</div>
+            <h3 style="margin:0 0 6px; font-size:18px; font-weight:800; color:#0f172a;" id="pay-selected-modal-title">Processing Selected Payouts</h3>
+            <p style="font-size:13px; color:#64748b; margin:0 0 16px;">Sending payment requests to gateway via API...</p>
+
+            <div style="background:#f1f5f9; border-radius:10px; height:12px; overflow:hidden; margin-bottom:12px;">
+                <div id="pay-selected-progress-fill" style="background:linear-gradient(90deg, #10b981, #052e1f); height:100%; width:0%; transition:width 0.2s ease;"></div>
+            </div>
+
+            <div id="pay-selected-progress-text" style="font-size:13px; font-weight:700; color:#334155; margin-bottom:16px;">Processing 0 / 0...</div>
+
+            <div id="pay-selected-modal-result" style="display:none; font-size:13px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; max-height:160px; overflow-y:auto; margin-bottom:16px;"></div>
+
+            <button type="button" id="pay-selected-modal-close-btn" onclick="closePaySelectedProgressModal()" style="display:none; width:100%; padding:11px; background:#052e1f; color:#ffffff; border:none; border-radius:10px; font-weight:800; font-size:14px; cursor:pointer;">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- CORPORATE BANK BULK PAYOUT EXPORT MODAL (NEFT / IMPS) -->
+    <div id="bank-export-modal" class="modal" style="display:none; z-index:10060;">
+        <div class="modal-content" style="max-width:540px; width:92%; padding:24px; border-radius:20px; text-align:left; background:#ffffff; box-shadow:0 20px 45px rgba(0,0,0,0.22);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+                <div>
+                    <h3 style="margin:0; font-size:18px; font-weight:800; color:#0284c7; display:flex; align-items:center; gap:8px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Corporate Bank Export (NEFT / IMPS)
+                    </h3>
+                    <span style="font-size:12px; color:#64748b; font-weight:600;">Download 12-column bulk transfer file formatted for Corporate Net Banking</span>
+                </div>
+                <button type="button" onclick="closeBankExportModal()" style="background:none; border:none; font-size:24px; color:#94a3b8; cursor:pointer; font-weight:bold; line-height:1;">&times;</button>
+            </div>
+
+            <!-- Live Status & Filename Banner -->
+            <div style="background:#0f172a; border-radius:12px; padding:12px 14px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:11px; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.5px;">BANK COMPLIANT FILE NAME</span>
+                    <span id="bank-export-count-badge" style="background:#0284c7; color:#fff; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:12px;">0 Records</span>
+                </div>
+                <div id="bank-export-filename-preview" style="font-family:'Courier New', monospace; font-size:13px; font-weight:700; color:#38bdf8; word-break:break-all;">
+                    External_TransferFile_271026_000001.xlsx
+                </div>
+            </div>
+
+            <!-- Modal Inputs Grid -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                <!-- Source Account -->
+                <div style="grid-column: span 2;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Source Account Number (Debit Account)</label>
+                    <input type="text" id="bank-export-source-ac" value="4530020001274570" oninput="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:13px; font-weight:700; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box;">
+                </div>
+
+                <!-- Payment Type -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Payment Type</label>
+                    <select id="bank-export-payment-type" onchange="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:13px; font-weight:700; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer; box-sizing:border-box;">
+                        <option value="NEFT" selected>NEFT</option>
+                        <option value="IMPS">IMPS</option>
+                    </select>
+                </div>
+
+                <!-- 6-digit Serial -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Bank Serial (6 Digits)</label>
+                    <input type="text" id="bank-export-serial" maxlength="6" value="000001" oninput="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:13px; font-weight:700; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box;">
+                </div>
+
+                <!-- Source Narration -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Source Narration</label>
+                    <input type="text" id="bank-export-source-narr" value="Salary Oct 2026" oninput="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:13px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box;">
+                </div>
+
+                <!-- Destination Narration -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Destination Narration</label>
+                    <input type="text" id="bank-export-dest-narr" value="Reward" oninput="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:13px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; box-sizing:border-box;">
+                </div>
+
+                <!-- Records to Export -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Records to Export</label>
+                    <select id="bank-export-records-scope" onchange="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:12.5px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer; box-sizing:border-box;">
+                        <option value="all_bank_pending" selected>All Bank / IMPS Requests (Pending)</option>
+                        <option value="filtered_bank_only">Current Filtered View (Bank / IMPS Only)</option>
+                        <option value="all_filtered">All Current Filtered Records</option>
+                    </select>
+                </div>
+
+                <!-- File Format -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">File Format</label>
+                    <select id="bank-export-format" onchange="updateBankExportPreview()" style="width:100%; padding:9px 12px; font-size:12.5px; font-weight:600; border-radius:10px; border:1.5px solid #cbd5e1; outline:none; background:#fff; cursor:pointer; box-sizing:border-box;">
+                        <option value="xlsx" selected>Excel Workbook (.xlsx - Recommended)</option>
+                        <option value="csv">CSV (Excel Comma Delimited - .csv)</option>
+                        <option value="tsv">TSV (Bank Tab Delimited - .tsv / .txt)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Notice / Summary -->
+            <div id="bank-export-alert-box" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:9px 12px; font-size:12px; color:#1e40af; margin-bottom:16px;">
+                ℹ️ File format strictly adheres to 12-column Corporate Portal bulk NEFT/IMPS structure.
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid #f1f5f9; padding-top:14px;">
+                <button type="button" onclick="closeBankExportModal()" style="padding:10px 18px; background:#f1f5f9; color:#475569; border:none; border-radius:10px; font-weight:700; font-size:13px; cursor:pointer;">
+                    Cancel
+                </button>
+                <button type="button" id="btn-do-bank-export" onclick="executeBankBulkExport()" style="padding:10px 22px; background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:#ffffff; border:none; border-radius:10px; font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(2,132,199,0.3); display:inline-flex; align-items:center; gap:6px;">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Download Bulk Transfer File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="loadingOverlay">Processing...</div>
+
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 'payouts' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">
+                        ☰
+                    </button>
+                    <h2>Confirm Payments</h2>
+
+                    <select id="appSelect">
+                        <% firebaseServices.forEach(service=> { %>
+                            <option value="<%= service.appName %>">
+                                <%= service.displayName %>
+                            </option>
+                            <% }) %>
+                    </select>
+                </div>
+
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar">
+                        <%- typeof photo !== 'undefined' && photo ? photo : 'A' %>
+                    </div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container payout-page-container">
+                <div class="payout-header-card">
+                    <div class="payout-header-top">
+                        <div class="payout-header-title">
+                            <h1>Confirm Payments</h1>
+                            <p>Pending payout requests & date filtering for selected app</p>
+                        </div>
+
+                        <div class="payout-controls">
+                            <div class="payout-count-chip">Pending: <span id="pending-count">0</span></div>
+                            
+                            <!-- Direct Inline Search Input -->
+                            <div class="payout-inline-search">
+                                <input type="text" id="payout-user-search-input" placeholder="Search Email / User ID..." onkeypress="if(event.key === 'Enter') handlePayoutInlineUserSearch()">
+                                <button type="button" class="payout-search-btn" onclick="handlePayoutInlineUserSearch()">
+                                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                    <span>Search</span>
+                                </button>
+                            </div>
+
+                            <button class="payout-refresh-btn" onclick="loadPendingPayoutRequests()">Refresh List</button>
+                            <button type="button" class="payout-export-btn" onclick="openBankExportModal()">
+                                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span>Export (NEFT/IMPS)</span>
+                            </button>
+                            <button type="button" class="payout-reject-all-btn" onclick="openRejectAllPayoutsModal()" style="padding: 9px 16px; border-radius: 12px; border: 1.5px solid #fecaca; background: #fff1f2; color: #dc2626; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
+                                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                </svg>
+                                <span>Reject All</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Date Filter Bar -->
+                    <div class="payout-filter-bar">
+                        <div class="filter-field">
+                            <label>Date Range</label>
+                            <select id="payout-date-range" onchange="onPayoutDateRangeChange()">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label>Start Date</label>
+                            <input type="date" id="payout-start-date" disabled onchange="filterPayoutsByDate()">
+                        </div>
+
+                        <div class="filter-field">
+                            <label>End Date</label>
+                            <input type="date" id="payout-end-date" disabled onchange="filterPayoutsByDate()">
+                        </div>
+
+                        <div class="filter-field">
+                            <label>Country</label>
+                            <select id="payout-country-filter" onchange="filterPayoutsByDate()">
+                                <option value="all">🌍 All Countries</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label>Amount</label>
+                            <select id="payout-amount-filter" onchange="filterPayoutsByDate()">
+                                <option value="all">💰 All Amounts</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field" style="min-width: 240px; flex: 1;">
+                            <label>Search List</label>
+                            <input type="text" id="payout-list-search" placeholder="Order ID / User ID / Email..." oninput="filterPayoutsByDate()">
+                        </div>
+
+                        <button type="button" class="btn-clear-filter" onclick="clearPayoutDateFilter()">Clear Filter</button>
+                    </div>
+
+                    <!-- Dynamic Method Filter Tabs Container -->
+                    <div class="payout-method-tabs-container" id="payout-method-tabs"></div>
+
+                    <!-- Batch Selection Bar -->
+                    <div class="payout-selection-bar" id="payout-selection-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding: 12px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+                        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                            <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; user-select: none; color: #0f172a;">
+                                <input type="checkbox" id="payout-select-all" onchange="toggleSelectAllPayouts(this.checked)" style="width: 18px; height: 18px; cursor: pointer; accent-color: #052e1f;">
+                                <span>Select All Visible</span>
+                            </label>
+                            <span id="payout-selected-count-badge" style="background: #e2e8f0; color: #334155; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; transition: all 0.2s;">0 selected</span>
+                            <button type="button" id="btn-clear-selection" onclick="clearPayoutSelection()" style="display: none; background: none; border: none; color: #64748b; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline;">Deselect All</button>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <button type="button" id="btn-pay-selected" onclick="paySelectedPayouts()" disabled style="padding: 9px 18px; border-radius: 10px; border: none; background: #052e1f; color: #ffffff; font-size: 13px; font-weight: 700; cursor: not-allowed; display: inline-flex; align-items: center; gap: 6px; opacity: 0.5; transition: all 0.2s ease;">
+                                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                </svg>
+                                <span>Pay Selected (<span id="btn-pay-selected-count">0</span>)</span>
+                            </button>
+                            <button type="button" id="btn-reject-selected" onclick="openRejectSelectedPayoutsModal()" disabled style="padding: 9px 18px; border-radius: 10px; border: 1.5px solid #fecaca; background: #fff1f2; color: #dc2626; font-size: 13px; font-weight: 700; cursor: not-allowed; display: inline-flex; align-items: center; gap: 6px; opacity: 0.5; transition: all 0.2s ease;">
+                                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                </svg>
+                                <span>Reject Selected (<span id="btn-reject-selected-count">0</span>)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bulk-send-section">
+                    <div class="bulk-send-card">
+                        <div class="bulk-send-header">
+                            <div class="bulk-send-icon">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Bulk Send Requests</h3>
+                                <p>Process multiple pending payouts at once via API</p>
+                            </div>
+                        </div>
+                        <div class="bulk-send-body">
+                            <div class="bulk-send-input-group">
+                                <label for="bulk-count">How many to process?</label>
+                                <input type="number" id="bulk-count" min="1" max="500" value="5" placeholder="Enter count...">
+                            </div>
+                            <button class="bulk-send-btn" id="bulk-send-btn" onclick="bulkSendPayoutRequests()">
+                                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                </svg>
+                                Process Requests
+                            </button>
+                        </div>
+                        <div class="bulk-send-progress" id="bulk-progress" style="display:none;">
+                            <div class="bulk-progress-bar">
+                                <div class="bulk-progress-fill" id="bulk-progress-fill" style="width:0%"></div>
+                            </div>
+                            <div class="bulk-progress-text" id="bulk-progress-text">Processing 0 / 0...</div>
+                        </div>
+                        <div class="bulk-send-result" id="bulk-result" style="display:none;"></div>
+                    </div>
+                </div>
+
+                <div id="pending-payout-list" class="pending-payout-list">
+                    <div class="pending-payout-empty">Loading pending payout requests...</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script src="/js/user_lookup.js?v=<%= Date.now() %>"></script>
+    <script src="/js/payouts.js?v=<%= Date.now() %>"></script>
+</body>
+
+</html>

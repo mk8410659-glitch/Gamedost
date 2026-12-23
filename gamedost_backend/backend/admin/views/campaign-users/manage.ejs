@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Campaign Users - Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --primary: #052e1f;
+            --primary-hover: #042418;
+            --primary-light: #ecfdf5;
+            --accent: #10b981;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.18s ease;
+        }
+
+        .kpi-card.clickable {
+            cursor: pointer;
+        }
+
+        .kpi-card.clickable:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .kpi-card.active-filter {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .kpi-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .source-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .source-tab-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .source-tab-btn:hover {
+            border-color: #94a3b8;
+        }
+
+        .source-tab-btn.active {
+            background: #052e1f;
+            color: #ffffff;
+            border-color: #052e1f;
+        }
+
+        .toolbar-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .ctrl-input,
+        .ctrl-select {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .ctrl-input:focus,
+        .ctrl-select:focus {
+            border-color: #10b981;
+        }
+
+        .btn-primary-brand {
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: none;
+            background: #052e1f;
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+
+        .btn-primary-brand:hover {
+            background: #042418;
+        }
+
+        .btn-outline-sm {
+            padding: 8px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            color: #334155;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-outline-sm:hover {
+            background: #f1f5f9;
+        }
+
+        .campaign-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .campaign-table th {
+            text-align: left;
+            padding: 12px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border-bottom: 2px solid #f1f5f9;
+            background: #f8fafc;
+            white-space: nowrap;
+        }
+
+        .campaign-table th.sortable {
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .campaign-table th.sortable:hover {
+            color: #052e1f;
+            background: #f1f5f9;
+        }
+
+        .campaign-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .campaign-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge-tmu {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-gads {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-organic {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .raw-ref-box {
+            max-width: 290px;
+            font-family: monospace;
+            font-size: 11px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px 8px;
+            color: #334155;
+            word-break: break-all;
+            line-height: 1.35;
+        }
+
+        .btn-view-profile {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #052e1f;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-view-profile:hover {
+            background: #064e3b;
+        }
+
+        .pager-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .user-modal {
+            z-index: 10001 !important;
+        }
+
+        .user-modal.show,
+        .user-modal.is-open {
+            display: flex !important;
+        }
+
+        .user-modal .user-modal-content {
+            width: min(1080px, 94vw) !important;
+            max-width: 1080px !important;
+            border-radius: 18px !important;
+            overflow: hidden !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+            box-shadow: 0 30px 80px rgba(2, 6, 23, 0.35) !important;
+            margin: auto;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-modal .user-modal-body {
+            overflow-y: auto !important;
+            max-height: 75vh !important;
+            padding: 20px !important;
+            background: #f8fafc !important;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body theme-ads">
+    <%- include('../partials/user_lookup') %>
+
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 'campaign-users' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left" style="display: flex; align-items: center; gap: 12px; white-space: nowrap;">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+                        ☰
+                    </button>
+                    <h2 style="margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap;">Campaign Users</h2>
+
+                    <% if (typeof firebaseServices !== 'undefined' && firebaseServices && firebaseServices.length > 0) { %>
+                        <select id="appSelect" title="Select App" style="margin-left: 8px; padding: 6px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 700; background: #f8fafc; font-size: 13px; cursor: pointer;">
+                            <% firebaseServices.forEach(service => { %>
+                                <option value="<%= service.appName %>" <%= service.prioritized ? 'selected' : '' %>><%= service.displayName %></option>
+                            <% }) %>
+                        </select>
+                    <% } else { %>
+                        <input type="hidden" id="appSelect" value="Game Dost">
+                    <% } %>
+                </div>
+
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home">
+                <!-- HEADER -->
+                <section class="glass-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 18px 22px;">
+                    <div>
+                        <h1 style="font-size: 21px; font-weight: 800; color: #052e1f; margin: 0 0 4px;">Campaign Users Attribution</h1>
+                        <p style="margin: 0; font-size: 13px; color: var(--muted);">
+                            TrackMyUser (<code>tr_tranid=...</code>), Google Ads (<code>gclid / gad_campaignid</code>) &amp; Organic (<code>utm_medium=organic</code>) install referrer users
+                        </p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span id="cuRateChip" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;">
+                            Rate: ₹1 = 150 Coins
+                        </span>
+                        <button type="button" class="btn-primary-brand" onclick="loadCampaignUsers(1)">
+                            🔄 Refresh
+                        </button>
+                    </div>
+                </section>
+
+                <!-- KPI SUMMARY CARDS -->
+                <div class="kpi-grid">
+                    <div class="kpi-card clickable active-filter" id="kpiCardAll" onclick="setSourceFilter('all')">
+                        <div class="kpi-label">All Tracked Users</div>
+                        <div class="kpi-val" id="kpiTotalCampaign">0</div>
+                        <div class="kpi-sub" id="kpiTotalTodaySub">Today: 0 installs</div>
+                    </div>
+
+                    <div class="kpi-card clickable" id="kpiCardTmu" onclick="setSourceFilter('trackmyuser')">
+                        <div class="kpi-label" style="color: #047857;">📊 TrackMyUser Users</div>
+                        <div class="kpi-val" style="color: #059669;" id="kpiTrackMyUser">0</div>
+                        <div class="kpi-sub" id="kpiTmuTodaySub">Format: <code>tr_tranid=...</code> • Today: 0</div>
+                    </div>
+
+                    <div class="kpi-card clickable" id="kpiCardGads" onclick="setSourceFilter('google_ads')">
+                        <div class="kpi-label" style="color: #1d4ed8;">🎯 Google Ads Users</div>
+                        <div class="kpi-val" style="color: #2563eb;" id="kpiGoogleAds">0</div>
+                        <div class="kpi-sub" id="kpiGadsTodaySub">Format: <code>gclid / gad_campaignid</code> • Today: 0</div>
+                    </div>
+
+                    <div class="kpi-card clickable" id="kpiCardOrganic" onclick="setSourceFilter('organic')">
+                        <div class="kpi-label" style="color: #b45309;">🌱 Organic Users</div>
+                        <div class="kpi-val" style="color: #d97706;" id="kpiOrganic">0</div>
+                        <div class="kpi-sub" id="kpiOrganicTodaySub">Format: <code>utm_medium=organic</code> • Today: 0</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label">Filtered Wallet Coins</div>
+                        <div class="kpi-val" style="color: #052e1f; font-size: 20px;" id="kpiTotalCoins">0 Coins</div>
+                        <div class="kpi-sub" id="kpiTotalEarnedSub">Total Earned: 0 Coins (₹0.00)</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-label" style="color: #7c3aed;">Filtered Gems 💎</div>
+                        <div class="kpi-val" style="color: #7c3aed;" id="kpiTotalGems">💎 0</div>
+                        <div class="kpi-sub">Across matching users</div>
+                    </div>
+                </div>
+
+                <!-- FILTER & SORT TOOLBAR + TABLE -->
+                <section class="glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div class="source-tabs">
+                            <button type="button" class="source-tab-btn active" id="tabBtnAll" onclick="setSourceFilter('all')">
+                                All Users (<span id="tabCountAll">0</span>)
+                            </button>
+                            <button type="button" class="source-tab-btn" id="tabBtnTmu" onclick="setSourceFilter('trackmyuser')">
+                                📊 TrackMyUser (<span id="tabCountTmu">0</span>)
+                            </button>
+                            <button type="button" class="source-tab-btn" id="tabBtnGads" onclick="setSourceFilter('google_ads')">
+                                🎯 Google Ads (<span id="tabCountGads">0</span>)
+                            </button>
+                            <button type="button" class="source-tab-btn" id="tabBtnOrganic" onclick="setSourceFilter('organic')">
+                                🌱 Organic (<span id="tabCountOrganic">0</span>)
+                            </button>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <label for="cuSortSelect" style="font-size: 12px; font-weight: 800; color: var(--muted);">Sort By:</label>
+                            <select id="cuSortSelect" class="ctrl-select" onchange="onSortSelectChange()">
+                                <option value="createdAt:desc">Joined Date: Newest First</option>
+                                <option value="createdAt:asc">Joined Date: Oldest First</option>
+                                <option value="coins:desc">Coins (Wallet): High → Low</option>
+                                <option value="coins:asc">Coins (Wallet): Low → High</option>
+                                <option value="totalCoins:desc">Total Coins: High → Low</option>
+                                <option value="totalCoins:asc">Total Coins: Low → High</option>
+                                <option value="gems:desc">Gems 💎: High → Low</option>
+                                <option value="gems:asc">Gems 💎: Low → High</option>
+                                <option value="name:asc">User Name: A → Z</option>
+                                <option value="name:desc">User Name: Z → A</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <select id="cuRangeSelect" class="ctrl-select" title="Date Range" onchange="onRangeChange()">
+                            <option value="lifetime">Lifetime</option>
+                            <option value="today">Today (IST)</option>
+                            <option value="yesterday">Yesterday (IST)</option>
+                            <option value="7d">Last 7 Days</option>
+                            <option value="thismonth">This Month</option>
+                            <option value="lastmonth">Last Month</option>
+                            <option value="custom">Custom Dates</option>
+                        </select>
+
+                        <input type="date" id="cuStartDate" class="ctrl-input" title="Start Date" onchange="onCustomDateInput()">
+                        <span style="font-size: 12px; font-weight: 700; color: var(--muted);">to</span>
+                        <input type="date" id="cuEndDate" class="ctrl-input" title="End Date" onchange="onCustomDateInput()">
+
+                        <input type="text" id="cuSearchInput" class="ctrl-input" style="flex: 1; min-width: 240px;"
+                            placeholder="Search Name, Email, User ID, tr_tranid, gad_campaignid..."
+                            onkeydown="if(event.key==='Enter') loadCampaignUsers(1)">
+
+                        <button type="button" class="btn-primary-brand" onclick="loadCampaignUsers(1)">Search</button>
+                        <button type="button" class="btn-outline-sm" onclick="resetCampaignFilters()">Clear</button>
+                    </div>
+
+                    <div style="overflow-x: auto; margin-top: 18px;">
+                        <table class="campaign-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 48px;">#</th>
+                                    <th class="sortable" onclick="toggleColumnSort('name')">User Info <span id="sortIcon-name">↕</span></th>
+                                    <th>Campaign Source</th>
+                                    <th>Install Referrer Raw</th>
+                                    <th class="sortable" onclick="toggleColumnSort('coins')">Coins (Wallet / Total) <span id="sortIcon-coins">↕</span></th>
+                                    <th class="sortable" onclick="toggleColumnSort('gems')">Gems 💎 <span id="sortIcon-gems">↕</span></th>
+                                    <th class="sortable" onclick="toggleColumnSort('createdAt')">Joined Date <span id="sortIcon-createdAt">↓</span></th>
+                                    <th style="text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuTableBody">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; padding: 36px; color: var(--muted); font-weight: 600;">
+                                        Loading campaign users...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pager-bar">
+                        <div style="font-size: 12.5px; font-weight: 700; color: var(--muted);" id="cuPagerInfo">
+                            Showing 0 users
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <button type="button" class="btn-outline-sm" id="cuPrevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+                            <span style="font-size: 12.5px; font-weight: 800; color: var(--text); padding: 0 6px;" id="cuPageBadge">Page 1 of 1</span>
+                            <button type="button" class="btn-outline-sm" id="cuNextBtn" onclick="changePage(1)" disabled>Next →</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script src="/js/user_lookup.js"></script>
+    <script>
+        const cuState = {
+            source: 'all',
+            range: 'lifetime',
+            startDate: '',
+            endDate: '',
+            search: '',
+            sortBy: 'createdAt',
+            sortOrder: 'desc',
+            page: 1,
+            limit: 25,
+            totalPages: 1,
+            conversionRate: 150
+        };
+
+        function escHtml(val) {
+            return String(val === undefined || val === null ? '' : val)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function fmtNum(n) {
+            return (Number(n) || 0).toLocaleString('en-IN');
+        }
+
+        function fmtInr(coins, rate) {
+            const r = Number(rate) > 0 ? Number(rate) : 150;
+            return '₹' + ((Number(coins) || 0) / r).toFixed(2);
+        }
+
+        function fmtIstDate(val) {
+            if (!val) return 'N/A';
+            const d = new Date(val);
+            if (isNaN(d.getTime())) return 'N/A';
+            return d.toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        function setSourceFilter(src) {
+            cuState.source = src;
+            cuState.page = 1;
+
+            document.getElementById('tabBtnAll').classList.toggle('active', src === 'all');
+            document.getElementById('tabBtnTmu').classList.toggle('active', src === 'trackmyuser');
+            document.getElementById('tabBtnGads').classList.toggle('active', src === 'google_ads');
+            document.getElementById('tabBtnOrganic').classList.toggle('active', src === 'organic');
+
+            document.getElementById('kpiCardAll').classList.toggle('active-filter', src === 'all');
+            document.getElementById('kpiCardTmu').classList.toggle('active-filter', src === 'trackmyuser');
+            document.getElementById('kpiCardGads').classList.toggle('active-filter', src === 'google_ads');
+            document.getElementById('kpiCardOrganic').classList.toggle('active-filter', src === 'organic');
+
+            loadCampaignUsers(1);
+        }
+
+        function onRangeChange() {
+            const val = document.getElementById('cuRangeSelect').value;
+            cuState.range = val;
+            if (val !== 'custom') {
+                document.getElementById('cuStartDate').value = '';
+                document.getElementById('cuEndDate').value = '';
+                cuState.startDate = '';
+                cuState.endDate = '';
+                loadCampaignUsers(1);
+            }
+        }
+
+        function onCustomDateInput() {
+            const s = document.getElementById('cuStartDate').value;
+            const e = document.getElementById('cuEndDate').value;
+            document.getElementById('cuRangeSelect').value = 'custom';
+            cuState.range = 'custom';
+            cuState.startDate = s;
+            cuState.endDate = e;
+            loadCampaignUsers(1);
+        }
+
+        function onSortSelectChange() {
+            const val = document.getElementById('cuSortSelect').value || 'createdAt:desc';
+            const parts = val.split(':');
+            cuState.sortBy = parts[0] || 'createdAt';
+            cuState.sortOrder = parts[1] || 'desc';
+            syncSortIcons();
+            loadCampaignUsers(1);
+        }
+
+        function toggleColumnSort(field) {
+            if (cuState.sortBy === field) {
+                cuState.sortOrder = cuState.sortOrder === 'desc' ? 'asc' : 'desc';
+            } else {
+                cuState.sortBy = field;
+                cuState.sortOrder = field === 'name' ? 'asc' : 'desc';
+            }
+            const selectEl = document.getElementById('cuSortSelect');
+            const combo = `${cuState.sortBy}:${cuState.sortOrder}`;
+            if (selectEl && Array.from(selectEl.options).some(o => o.value === combo)) {
+                selectEl.value = combo;
+            }
+            syncSortIcons();
+            loadCampaignUsers(1);
+        }
+
+        function syncSortIcons() {
+            ['name', 'coins', 'gems', 'createdAt'].forEach(col => {
+                const el = document.getElementById('sortIcon-' + col);
+                if (!el) return;
+                if (cuState.sortBy === col) {
+                    el.textContent = cuState.sortOrder === 'asc' ? '↑' : '↓';
+                } else {
+                    el.textContent = '↕';
+                }
+            });
+        }
+
+        function filterByQuickToken(token) {
+            if (!token) return;
+            document.getElementById('cuSearchInput').value = token;
+            loadCampaignUsers(1);
+        }
+
+        function copyRawRef(btn) {
+            const raw = btn.getAttribute('data-raw') || '';
+            if (!raw) return;
+            navigator.clipboard?.writeText(raw);
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = orig; }, 1200);
+        }
+
+        function resetCampaignFilters() {
+            cuState.source = 'all';
+            cuState.range = 'lifetime';
+            cuState.startDate = '';
+            cuState.endDate = '';
+            cuState.search = '';
+            cuState.sortBy = 'createdAt';
+            cuState.sortOrder = 'desc';
+            cuState.page = 1;
+
+            document.getElementById('cuRangeSelect').value = 'lifetime';
+            document.getElementById('cuStartDate').value = '';
+            document.getElementById('cuEndDate').value = '';
+            document.getElementById('cuSearchInput').value = '';
+            document.getElementById('cuSortSelect').value = 'createdAt:desc';
+            syncSortIcons();
+            setSourceFilter('all');
+        }
+
+        function changePage(delta) {
+            const next = cuState.page + delta;
+            if (next < 1 || next > cuState.totalPages) return;
+            loadCampaignUsers(next);
+        }
+
+        async function loadCampaignUsers(targetPage) {
+            if (targetPage) cuState.page = targetPage;
+            cuState.search = (document.getElementById('cuSearchInput').value || '').trim();
+
+            const tbody = document.getElementById('cuTableBody');
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 36px; color: var(--muted); font-weight: 600;">Loading campaign users...</td></tr>';
+
+            try {
+                const params = new URLSearchParams({
+                    source: cuState.source,
+                    range: cuState.range,
+                    startDate: cuState.startDate,
+                    endDate: cuState.endDate,
+                    search: cuState.search,
+                    sortBy: cuState.sortBy,
+                    sortOrder: cuState.sortOrder,
+                    page: String(cuState.page),
+                    limit: String(cuState.limit)
+                });
+
+                const res = await fetch('/api/campaign-users/list?' + params.toString(), {
+                    headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || 'Failed to load campaign users');
+                }
+
+                const rate = Number(data.conversionRate) > 0 ? Number(data.conversionRate) : 150;
+                cuState.conversionRate = rate;
+                cuState.totalPages = Number(data.totalPages) || 1;
+
+                document.getElementById('cuRateChip').textContent = `Rate: ₹1 = ${rate} Coins`;
+
+                const st = data.stats || {};
+                const totalAll = Number(st.totalCampaignUsers) || 0;
+                const tmuCount = Number(st.trackMyUserCount) || 0;
+                const gadsCount = Number(st.googleAdsCount) || 0;
+                const organicCount = Number(st.organicCount) || 0;
+                const todayTmu = Number(st.todayTrackMyUserCount) || 0;
+                const todayGads = Number(st.todayGoogleAdsCount) || 0;
+                const todayOrganic = Number(st.todayOrganicCount) || 0;
+
+                document.getElementById('kpiTotalCampaign').textContent = fmtNum(totalAll);
+                document.getElementById('kpiTotalTodaySub').textContent = `Today: +${fmtNum(todayTmu + todayGads + todayOrganic)} installs`;
+
+                document.getElementById('kpiTrackMyUser').textContent = fmtNum(tmuCount);
+                document.getElementById('kpiTmuTodaySub').innerHTML = `Format: <code>tr_tranid=...</code> • Today: +${fmtNum(todayTmu)}`;
+
+                document.getElementById('kpiGoogleAds').textContent = fmtNum(gadsCount);
+                document.getElementById('kpiGadsTodaySub').innerHTML = `Format: <code>gclid / gad_campaignid</code> • Today: +${fmtNum(todayGads)}`;
+
+                document.getElementById('kpiOrganic').textContent = fmtNum(organicCount);
+                document.getElementById('kpiOrganicTodaySub').innerHTML = `Format: <code>utm_medium=organic</code> • Today: +${fmtNum(todayOrganic)}`;
+
+                const walletSum = Number(st.totalWalletCoins) || 0;
+                const earnedSum = Number(st.totalEarnedCoins) || 0;
+                const gemsSum = Number(st.totalGems) || 0;
+
+                document.getElementById('kpiTotalCoins').innerHTML = `${fmtNum(walletSum)} Coins <span style="font-size: 13px; color: #16a34a; font-weight: 700;">(${fmtInr(walletSum, rate)})</span>`;
+                document.getElementById('kpiTotalEarnedSub').textContent = `Total Earned: ${fmtNum(earnedSum)} Coins (${fmtInr(earnedSum, rate)})`;
+                document.getElementById('kpiTotalGems').textContent = `💎 ${fmtNum(gemsSum)}`;
+
+                document.getElementById('tabCountAll').textContent = fmtNum(totalAll);
+                document.getElementById('tabCountTmu').textContent = fmtNum(tmuCount);
+                document.getElementById('tabCountGads').textContent = fmtNum(gadsCount);
+                document.getElementById('tabCountOrganic').textContent = fmtNum(organicCount);
+
+                const list = Array.isArray(data.users) ? data.users : [];
+                const totalRows = Number(data.total) || 0;
+                const startIdx = (cuState.page - 1) * cuState.limit;
+
+                if (list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px; color: var(--muted); font-weight: 600;">No users found for the selected filter.</td></tr>';
+                } else {
+                    tbody.innerHTML = list.map((u, i) => {
+                        const isTmu = u.campaignType === 'trackmyuser';
+                        const isOrganic = u.campaignType === 'organic';
+                        const sourceBadge = isTmu
+                            ? `<span class="badge-tmu">📊 TrackMyUser</span>`
+                            : (isOrganic ? `<span class="badge-organic">🌱 Organic</span>` : `<span class="badge-gads">🎯 Google Ads</span>`);
+
+                        let metaSubHtml = '';
+                        if (isTmu && u.trTranId) {
+                            metaSubHtml = `<div style="margin-top: 5px; font-size: 11px; color: #047857; font-family: monospace; font-weight: 700;">tr_tranid: ${escHtml(u.trTranId)}</div>`;
+                        } else if (isOrganic) {
+                            metaSubHtml = `<div style="margin-top: 5px; font-size: 11px; color: #b45309; font-weight: 700;">Google Play Organic</div>`;
+                        } else if (u.gadCampaignId) {
+                            metaSubHtml = `<div style="margin-top: 5px;"><button type="button" onclick="filterByQuickToken('${escHtml(u.gadCampaignId)}')" title="Filter by this Google Ads Campaign ID" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 6px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; font-family: monospace;">Campaign: ${escHtml(u.gadCampaignId)}</button></div>`;
+                        }
+
+                        const statusChip = u.blocked
+                            ? '<span style="background:#fee2e2;color:#dc2626;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;">Blocked</span>'
+                            : '<span style="background:#dcfce7;color:#15803d;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;">Active</span>';
+
+                        const emailLine = u.email
+                            ? escHtml(u.email)
+                            : (u.isGuest ? '<span style="color:#9333ea;font-weight:700;">Guest User</span>' : '<span style="color:#94a3b8;">No email</span>');
+
+                        const initial = escHtml((u.name || 'U').charAt(0).toUpperCase());
+                        const avatarHtml = u.photoUrl
+                            ? `<img src="${escHtml(u.photoUrl)}" alt="U" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid #cbd5e1;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                               <div style="display: none; width: 36px; height: 36px; border-radius: 50%; background: #ecfdf5; color: #059669; font-weight: 800; font-size: 14px; align-items: center; justify-content: center;">${initial}</div>`
+                            : `<div style="width: 36px; height: 36px; border-radius: 50%; background: #ecfdf5; color: #059669; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center;">${initial}</div>`;
+
+                        const rawRef = u.installReferrer || '-';
+
+                        return `
+                            <tr>
+                                <td style="font-weight: 700; color: #64748b;">${startIdx + i + 1}</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        ${avatarHtml}
+                                        <div>
+                                            <div style="font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                                <span>${escHtml(u.name)}</span>
+                                                ${statusChip}
+                                            </div>
+                                            <div style="font-size: 12px; color: #64748b;">${emailLine}</div>
+                                            <div style="font-size: 11px; font-family: monospace; color: #475569; margin-top: 2px;">ID: ${escHtml(u.userId)}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    ${sourceBadge}
+                                    ${metaSubHtml}
+                                </td>
+                                <td>
+                                    <div style="display: flex; align-items: flex-start; gap: 6px;">
+                                        <div class="raw-ref-box">${escHtml(rawRef)}</div>
+                                        ${u.installReferrer ? `<button type="button" class="btn-outline-sm" style="padding: 4px 8px; font-size: 10.5px;" data-raw="${escHtml(u.installReferrer)}" onclick="copyRawRef(this)">Copy</button>` : ''}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 800; color: #2563eb; font-size: 13.5px;">
+                                        🪙 ${fmtNum(u.coins)} Coins <span style="color: #16a34a; font-size: 11.5px; font-weight: 700;">(${fmtInr(u.coins, rate)})</span>
+                                    </div>
+                                    <div style="font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: 2px;">
+                                        Total: ${fmtNum(u.totalCoins)} (${fmtInr(u.totalCoins, rate)})
+                                    </div>
+                                </td>
+                                <td>
+                                    <span style="background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; display: inline-block; white-space: nowrap;">
+                                        💎 ${fmtNum(u.gems)} Gems
+                                    </span>
+                                </td>
+                                <td style="font-size: 12px; font-weight: 600; color: #475569; white-space: nowrap;">
+                                    ${escHtml(fmtIstDate(u.joinedAt))}
+                                </td>
+                                <td style="text-align: right;">
+                                    <button type="button" class="btn-view-profile" data-user-id="${escHtml(u.userId)}" data-email="${escHtml(u.email)}" onclick="openCampaignUserDetails(this)" title="View User Details">
+                                        View Profile →
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                const fromNum = totalRows > 0 ? (startIdx + 1) : 0;
+                const toNum = Math.min(startIdx + list.length, totalRows);
+                document.getElementById('cuPagerInfo').textContent = `Showing ${fmtNum(fromNum)}–${fmtNum(toNum)} of ${fmtNum(totalRows)} campaign users`;
+                document.getElementById('cuPageBadge').textContent = `Page ${cuState.page} of ${cuState.totalPages}`;
+                document.getElementById('cuPrevBtn').disabled = cuState.page <= 1;
+                document.getElementById('cuNextBtn').disabled = cuState.page >= cuState.totalPages;
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 36px; color: #dc2626; font-weight: 700;">${escHtml(err.message || 'Error loading campaign users')}</td></tr>`;
+            }
+        }
+
+        function openCampaignUserDetails(btn) {
+            if (!btn) return;
+            const selectedApp = String(document.getElementById('appSelect')?.value || 'Game Dost').trim();
+            const userId = String(btn.getAttribute('data-user-id') || '').trim();
+            const email = String(btn.getAttribute('data-email') || '').trim();
+
+            if (typeof openUserProfile === 'function') {
+                if (userId) {
+                    openUserProfile(userId, selectedApp, 'userId');
+                } else if (email) {
+                    openUserProfile(email, selectedApp, 'email');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCampaignUsers(1);
+        });
+    </script>
+</body>
+
+</html>
+

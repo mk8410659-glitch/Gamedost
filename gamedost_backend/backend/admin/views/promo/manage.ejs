@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Promo Code Manager - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #052e1f;
+            --primary-hover: #042418;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --accent: #8b5cf6;
+            --amber: #d97706;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            height: fit-content;
+        }
+
+        .panel h2 {
+            margin: 0 0 16px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .field-subtext {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-family: inherit;
+            background: #fff;
+            color: #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #052e1f;
+            box-shadow: 0 0 0 3px rgba(5, 46, 31, 0.1);
+        }
+
+        .toggle-switch-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-switch-card.active {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .toggle-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .switch-pill {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #cbd5e1;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .switch-pill.on {
+            background: #16a34a;
+        }
+
+        .switch-pill::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .switch-pill.on::after {
+            transform: translateX(20px);
+        }
+
+        .collapsible-box {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #cbd5e1;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .collapsible-box.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-submit {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            background: #052e1f;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(5, 46, 31, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background: #042418;
+            transform: translateY(-1px);
+        }
+
+        .table-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        th {
+            background: #052e1f;
+            color: #fff;
+            padding: 14px 16px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .pill.on {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .pill.off {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .pill.install-badge {
+            background: #ede9fe;
+            color: #7c3aed;
+            border: 1px solid #ddd6fe;
+        }
+
+        .pill.instant-badge {
+            background: #e0f2fe;
+            color: #0284c7;
+            border: 1px solid #bae6fd;
+        }
+
+        .pill.badge-2x {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            font-weight: 800;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            overflow: hidden;
+            min-width: 60px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #052e1f;
+            border-radius: 999px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-round {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #475569;
+        }
+
+        .btn-round:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .btn-round.danger:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        /* Modal Overlays */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-bg.show {
+            display: flex !important;
+        }
+
+        .modal-card {
+            background: #fff;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-head h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 1024px) {
+            .wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 'promo-codes' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">
+                        ☰
+                    </button>
+                    <h2>Promo Code Manager</h2>
+
+                    <select id="appSelect" class="app-select" style="margin-left: 12px; padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-weight: 600;">
+                        <% (typeof firebaseServices !== 'undefined' && firebaseServices ? firebaseServices : []).forEach(service => { %>
+                            <option value="<%= service.appName %>">
+                                <%= service.displayName %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar">
+                        <%- typeof photo !== 'undefined' && photo ? photo : 'A' %>
+                    </div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home">
+                <div class="wrap">
+                    <!-- DAILY AUTO PROMO SCHEDULER (TELEGRAM) -->
+                    <section class="table-panel" style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <h2 style="margin:0; font-size: 18px; font-weight: 800; color: #0f172a;">
+                                    <i class="fa-brands fa-telegram" style="margin-right: 8px; color: #0284c7;"></i> Daily Auto Promo Scheduler (Telegram)
+                                </h2>
+                                <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--muted);">Auto-create daily promo codes &amp; post to your Telegram group/channel at scheduled IST time</p>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <span id="schedLastStatus" style="font-size:12px; font-weight:700; color: var(--muted);"></span>
+                                <button type="button" class="btn-round" onclick="openSchedulerModal()" style="width:auto; padding: 8px 14px; border-radius: 10px; font-weight: 700;">
+                                    <i class="fa-solid fa-sliders"></i> Configure
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PROMO CODES TABLE PANEL -->
+                    <section class="table-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <h2 style="margin:0; font-size: 20px; font-weight: 800; color: #0f172a;"><i class="fa-solid fa-ticket" style="margin-right: 8px; color: var(--primary);"></i> Active Promo Codes</h2>
+                                <p style="margin: 4px 0 0; font-size: 13px; color: var(--muted);">Manage promotional codes, step-1 install verification & redemptions</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                <button type="button" id="bulkDeleteBtn" class="btn-submit" onclick="bulkDeleteSelectedPromos()" style="display:none; width: auto; padding: 10px 16px; border-radius: 12px; gap: 6px; font-weight: 700; font-size: 13.5px; background: var(--danger);">
+                                    <i class="fa-solid fa-trash-can"></i> Delete Selected (<span id="selectedPromoCount">0</span>)
+                                </button>
+                                <button class="btn-round" onclick="loadPromos()" title="Refresh List" style="width:auto; padding: 10px 16px; gap: 6px; font-weight: 700; border-radius: 12px;">
+                                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                                </button>
+                                <button type="button" class="btn-submit" onclick="openAddModal()" style="width: auto; padding: 10px 18px; border-radius: 12px; gap: 8px; font-weight: 700; font-size: 13.5px;">
+                                    <i class="fa-solid fa-plus-circle"></i> Add Promo Code
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width:36px; text-align:center;">
+                                            <input type="checkbox" id="selectAllPromos" onchange="toggleSelectAllPromos(this)" title="Select All" style="width:16px; height:16px; cursor:pointer;">
+                                        </th>
+                                        <th>Code</th>
+                                        <th>Reward</th>
+                                        <th>Type & Timer</th>
+                                        <th>Redeemed</th>
+                                        <th>Max Limit</th>
+                                        <th>Ad Type</th>
+                                        <th>Status</th>
+                                        <th>Expiry</th>
+                                        <th>Progress</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="promoRows">
+                                    <tr>
+                                        <td colspan="11" style="text-align:center; padding: 24px; color: var(--muted);">Loading promo codes...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- SCHEDULER CONFIGURE MODAL -->
+    <div class="modal-bg" id="schedulerBg" onclick="if(event.target === this) closeModals()">
+        <div class="modal-card" style="max-width: 720px; width: 95%; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-head">
+                <h3><i class="fa-brands fa-telegram" style="color: #0284c7; margin-right: 6px;"></i> Configure Daily Auto Promo Scheduler</h3>
+                <button type="button" class="btn-round" onclick="closeModals()">&times;</button>
+            </div>
+            <div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                    <div class="field" style="margin:0;">
+                        <label>Scheduler Status</label>
+                        <select id="sch_enabled">
+                            <option value="false">OFF (Paused)</option>
+                            <option value="true">ON (Daily Auto Run)</option>
+                        </select>
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Daily Time (IST)</label>
+                        <input type="time" id="sch_time" value="18:00" />
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Code Prefix</label>
+                        <input type="text" id="sch_prefix" value="EG2" placeholder="e.g. EG2" style="text-transform:uppercase;" />
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Coins Reward</label>
+                        <input type="number" id="sch_reward" min="1" value="50" />
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Max Users (Redemptions)</label>
+                        <input type="number" id="sch_max" min="1" value="100" />
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Expiry Date &amp; Time (Optional)</label>
+                        <input type="datetime-local" id="sch_expiresAt" />
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Install Verification</label>
+                        <select id="sch_installRequired" onchange="toggleSchInstallBox()">
+                            <option value="false">OFF (Direct Claim)</option>
+                            <option value="true">ON (App Install + Timer)</option>
+                        </select>
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Telegram Bot Token</label>
+                        <input type="text" id="sch_botToken" placeholder="7646965799:AAE..." />
+                    </div>
+                    <div class="field" style="margin:0;">
+                        <label>Telegram Chat ID / @Channel</label>
+                        <input type="text" id="sch_chatId" placeholder="-1002545180792 or @earnbitofficials" />
+                    </div>
+                </div>
+
+                <div id="sch_installBox" style="display:none; margin-top:12px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px;">
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+                        <div class="field" style="margin:0;">
+                            <label>Timer (Seconds)</label>
+                            <input type="number" id="sch_timerSeconds" min="5" value="30" />
+                        </div>
+                        <div class="field" style="margin:0;">
+                            <label>Ad Type</label>
+                            <select id="sch_adProvider">
+                                <option value="rewarded">Rewarded Video Ad</option>
+                                <option value="interstitial">Interstitial Ad</option>
+                            </select>
+                        </div>
+                        <div class="field" style="margin:0;">
+                            <label>2X Bonus</label>
+                            <select id="sch_enable2x">
+                                <option value="false">OFF</option>
+                                <option value="true">ON</option>
+                            </select>
+                        </div>
+                        <div class="field" style="margin:0;">
+                            <label>Target Package ID</label>
+                            <input type="text" id="sch_targetPackage" placeholder="com.example.app" />
+                        </div>
+                        <div class="field" style="margin:0;">
+                            <label>Install / Play Store URL</label>
+                            <input type="url" id="sch_installUrl" placeholder="https://play.google.com/..." />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-top:12px;">
+                    <label>Telegram Message Template <span style="font-weight:500; color:var(--muted);">(Placeholders: {code}, {coins}, {maxUsers} | Bold: &lt;b&gt;text&lt;/b&gt; | Copyable: &lt;code&gt;{code}&lt;/code&gt;)</span></label>
+                    <textarea id="sch_template" rows="4" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px;"></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+                    <button type="button" class="btn-submit" onclick="saveScheduler()" style="width:auto; padding:10px 18px; border-radius:10px;">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Scheduler
+                    </button>
+                    <button type="button" class="btn-submit" onclick="runSchedulerNow()" style="width:auto; padding:10px 18px; border-radius:10px; background:#0284c7;">
+                        <i class="fa-solid fa-paper-plane"></i> Run &amp; Send Now
+                    </button>
+                    <span id="schMsg" style="font-size:13px; font-weight:700;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD PROMO CODE MODAL -->
+    <div class="modal-bg" id="addBg">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3><i class="fa-solid fa-plus-circle" style="color: var(--primary); margin-right: 6px;"></i> Add Promo Code</h3>
+                <button type="button" class="btn-round" onclick="closeModals()">&times;</button>
+            </div>
+            <form id="createForm">
+                <div class="field">
+                    <label>Promo Code *</label>
+                    <input type="text" id="code" placeholder="e.g. WELCOME100" style="text-transform:uppercase; font-weight:700;" required />
+                </div>
+                <div class="field">
+                    <label>Coins Reward *</label>
+                    <input type="number" id="reward" min="1" placeholder="e.g. 100" required />
+                </div>
+                <div class="field">
+                    <label>Max Redemptions *</label>
+                    <input type="number" id="max" min="1" placeholder="e.g. 500" required />
+                </div>
+                <div class="field">
+                    <label>Expiry Date &amp; Time (Optional)</label>
+                    <input type="datetime-local" id="expiresAt" />
+                    <div class="field-subtext">Leave empty for no expiry</div>
+                </div>
+
+                <!-- Super Offer Step 1 Style: Install Required Switch -->
+                <div class="toggle-switch-card" id="installCard">
+                    <div class="toggle-header" onclick="toggleInstallSwitch('create')">
+                        <div class="toggle-label">
+                            <i class="fa-solid fa-mobile-screen-button" style="color: #7c3aed; font-size:16px;"></i>
+                            <div>
+                                <div>Install App & Timer Verification</div>
+                                <div class="field-subtext">Requires app install & active timer before reward</div>
+                            </div>
+                        </div>
+                        <div class="switch-pill" id="installSwitchPill"></div>
+                    </div>
+                    <input type="hidden" id="installRequired" value="false">
+
+                    <div class="collapsible-box" id="installConfigBox">
+                        <div class="field">
+                            <label>Initial Time / Timer (Seconds) *</label>
+                            <input type="number" id="timerSeconds" min="5" value="30" placeholder="e.g. 30, 60, 120" />
+                            <div class="field-subtext">User must open and use the app for this duration.</div>
+                        </div>
+
+                        <!-- Select Ad Type (Rewarded or Interstitial) -->
+                        <div class="field">
+                            <label><i class="fa-solid fa-rectangle-ad" style="margin-right: 4px;"></i> Select Ad Type</label>
+                            <select id="adProvider">
+                                <option value="rewarded">Rewarded Video Ad (Default)</option>
+                                <option value="interstitial">Interstitial Fullscreen Ad</option>
+                            </select>
+                        </div>
+
+                        <!-- 2X Reward Bonus Toggle -->
+                        <div class="toggle-header" style="margin-top: 10px;" onclick="toggle2xSwitch('create')">
+                            <div class="toggle-label">
+                                <i class="fa-solid fa-gem" style="color: var(--amber); font-size:15px;"></i>
+                                <div>
+                                    <div>Enable 2X Bonus Reward</div>
+                                    <div class="field-subtext">Allow doubling coins by watching a rewarded ad</div>
+                                </div>
+                            </div>
+                            <div class="switch-pill" id="enable2xPill"></div>
+                        </div>
+                        <input type="hidden" id="enable2x" value="false">
+
+                        <div class="field" style="margin-top: 14px;">
+                            <label>Target App Package Name (Optional)</label>
+                            <input type="text" id="targetPackage" placeholder="e.g. com.game.sample (empty = any ad app)" />
+                        </div>
+
+                        <div class="field">
+                            <label>Direct Install / Tracker URL (Optional)</label>
+                            <input type="text" id="installUrl" placeholder="https://play.google.com/store/apps/details?id=..." />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" style="margin-top: 12px;"><i class="fa-solid fa-rocket"></i> Create Promo Code</button>
+                <div id="addMsg" style="margin-top: 12px; font-size: 13px; font-weight: 600;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal-bg" id="editBg">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3><i class="fa-solid fa-pen-to-square" style="margin-right: 6px;"></i> Edit Promo Code</h3>
+                <button type="button" class="btn-round" onclick="closeModals()">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="e_code">
+                <div class="field">
+                    <label>Promo Code</label>
+                    <input type="text" id="e_code_display" readonly style="background:#f1f5f9; font-weight:700;">
+                </div>
+                <div class="field">
+                    <label>Coins Reward</label>
+                    <input type="number" id="e_reward" min="1" required>
+                </div>
+                <div class="field">
+                    <label>Max Redemptions</label>
+                    <input type="number" id="e_max" min="1" required>
+                </div>
+                <div class="field">
+                    <label>Status</label>
+                    <select id="e_active">
+                        <option value="true">Active</option>
+                        <option value="false">Disabled / Inactive</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Expiry Date &amp; Time (Optional)</label>
+                    <input type="datetime-local" id="e_expiresAt" />
+                    <div class="field-subtext">Clear to remove expiry</div>
+                </div>
+
+                <!-- Edit Install Verification Card -->
+                <div class="toggle-switch-card" id="e_installCard">
+                    <div class="toggle-header" onclick="toggleInstallSwitch('edit')">
+                        <div class="toggle-label">
+                            <i class="fa-solid fa-mobile-screen-button" style="color: #7c3aed; font-size:16px;"></i>
+                            <div>
+                                <div>Install App & Timer Verification</div>
+                                <div class="field-subtext">Step 1 install & usage timer before reward</div>
+                            </div>
+                        </div>
+                        <div class="switch-pill" id="e_installSwitchPill"></div>
+                    </div>
+                    <input type="hidden" id="e_installRequired" value="false">
+
+                    <div class="collapsible-box" id="e_installConfigBox">
+                        <div class="field">
+                            <label>Initial Time / Timer (Seconds) *</label>
+                            <input type="number" id="e_timerSeconds" min="5" value="30" />
+                        </div>
+
+                        <div class="field">
+                            <label>Target App Package Name (Optional)</label>
+                            <input type="text" id="e_targetPackage" placeholder="e.g. com.game.sample" />
+                        </div>
+
+                        <div class="field">
+                            <label>Direct Install / Tracker URL (Optional)</label>
+                            <input type="text" id="e_installUrl" placeholder="https://play.google.com/..." />
+                        </div>
+
+                        <div class="field">
+                            <label><i class="fa-solid fa-rectangle-ad" style="margin-right: 4px;"></i> Select Ad Type</label>
+                            <select id="e_adProvider">
+                                <option value="rewarded">Rewarded Video Ad (Default)</option>
+                                <option value="interstitial">Interstitial Fullscreen Ad</option>
+                            </select>
+                        </div>
+
+                        <div class="toggle-header" style="margin-top: 10px;" onclick="toggle2xSwitch('edit')">
+                            <div class="toggle-label">
+                                <i class="fa-solid fa-gem" style="color: var(--amber); font-size:15px;"></i>
+                                <div>
+                                    <div>Enable 2X Bonus Reward</div>
+                                    <div class="field-subtext">Allow 2X reward bonus with rewarded ad</div>
+                                </div>
+                            </div>
+                            <div class="switch-pill" id="e_enable2xPill"></div>
+                        </div>
+                        <input type="hidden" id="e_enable2x" value="false">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" style="margin-top: 8px;"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+                <div id="editMsg" style="margin-top: 10px; font-size: 13px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div class="modal-bg" id="deleteBg">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 style="color: var(--danger)"><i class="fa-solid fa-trash-can" style="margin-right: 6px;"></i> Delete Promo Code</h3>
+                <button type="button" class="btn-round" onclick="closeModals()">&times;</button>
+            </div>
+            <p style="font-size: 14px; color: #475569; margin-bottom: 20px;">
+                Are you sure you want to delete promo code <strong id="d_code_display"></strong>? This action cannot be undone.
+            </p>
+            <input type="hidden" id="d_code">
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn-round" style="width: auto; padding: 10px 18px; font-weight: 700;" onclick="closeModals()">Cancel</button>
+                <button type="button" class="btn-submit" style="width: auto; background: var(--danger);" onclick="confirmDelete()">Confirm Delete</button>
+            </div>
+            <div id="deleteMsg" style="margin-top: 10px; font-size: 13px;"></div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        const appSelect = document.getElementById("appSelect");
+        const rows = document.getElementById("promoRows");
+        const addMsg = document.getElementById("addMsg");
+        const editMsg = document.getElementById("editMsg");
+        const deleteMsg = document.getElementById("deleteMsg");
+
+        let currentPromos = [];
+
+        function getAppName() {
+            return appSelect.value;
+        }
+
+        function toggleInstallSwitch(mode) {
+            const prefix = mode === 'edit' ? 'e_' : '';
+            const hiddenInput = document.getElementById(prefix + "installRequired");
+            const pill = document.getElementById(prefix + "installSwitchPill");
+            const box = document.getElementById(prefix + "installConfigBox");
+            const card = document.getElementById(prefix + "installCard");
+
+            const isCurrentlyOn = hiddenInput.value === "true";
+            const newState = !isCurrentlyOn;
+
+            hiddenInput.value = newState ? "true" : "false";
+            if (newState) {
+                pill.classList.add("on");
+                box.classList.add("show");
+                card.classList.add("active");
+            } else {
+                pill.classList.remove("on");
+                box.classList.remove("show");
+                card.classList.remove("active");
+            }
+        }
+
+        function toggle2xSwitch(mode) {
+            const prefix = mode === 'edit' ? 'e_' : '';
+            const hiddenInput = document.getElementById(prefix + "enable2x");
+            const pill = document.getElementById(prefix + "enable2xPill");
+
+            const isCurrentlyOn = hiddenInput.value === "true";
+            const newState = !isCurrentlyOn;
+
+            hiddenInput.value = newState ? "true" : "false";
+            if (newState) {
+                pill.classList.add("on");
+            } else {
+                pill.classList.remove("on");
+            }
+        }
+
+        function setSwitchState(mode, isInstallOn, is2xOn) {
+            const prefix = mode === 'edit' ? 'e_' : '';
+            const installInput = document.getElementById(prefix + "installRequired");
+            const installPill = document.getElementById(prefix + "installSwitchPill");
+            const installBox = document.getElementById(prefix + "installConfigBox");
+            const installCard = document.getElementById(prefix + "installCard");
+
+            installInput.value = isInstallOn ? "true" : "false";
+            if (isInstallOn) {
+                installPill.classList.add("on");
+                installBox.classList.add("show");
+                installCard.classList.add("active");
+            } else {
+                installPill.classList.remove("on");
+                installBox.classList.remove("show");
+                installCard.classList.remove("active");
+            }
+
+            const twoXInput = document.getElementById(prefix + "enable2x");
+            const twoXPill = document.getElementById(prefix + "enable2xPill");
+            twoXInput.value = is2xOn ? "true" : "false";
+            if (is2xOn) {
+                twoXPill.classList.add("on");
+            } else {
+                twoXPill.classList.remove("on");
+            }
+        }
+
+        appSelect.addEventListener("change", () => {
+            loadPromos();
+            loadScheduler();
+        });
+
+        function openSchedulerModal() {
+            const msgEl = document.getElementById('schMsg');
+            if (msgEl) msgEl.textContent = '';
+            loadScheduler();
+            document.getElementById('schedulerBg')?.classList.add('show');
+        }
+
+        function toggleSchInstallBox() {
+            const val = document.getElementById('sch_installRequired')?.value === 'true';
+            const box = document.getElementById('sch_installBox');
+            if (box) box.style.display = val ? 'block' : 'none';
+        }
+
+        function getSchedulerPayload() {
+            const schExpVal = document.getElementById('sch_expiresAt').value;
+            return {
+                appName: getAppName(),
+                enabled: document.getElementById('sch_enabled').value === 'true',
+                scheduleTime: document.getElementById('sch_time').value || '18:00',
+                codePrefix: document.getElementById('sch_prefix').value.trim() || 'EG2',
+                reward: Number(document.getElementById('sch_reward').value) || 50,
+                maxRedemptions: Number(document.getElementById('sch_max').value) || 100,
+                expiresAt: schExpVal ? new Date(schExpVal).toISOString() : null,
+                installRequired: document.getElementById('sch_installRequired').value === 'true',
+                timerSeconds: Number(document.getElementById('sch_timerSeconds').value) || 30,
+                adProvider: document.getElementById('sch_adProvider').value || 'rewarded',
+                enable2x: document.getElementById('sch_enable2x').value === 'true',
+                targetPackage: document.getElementById('sch_targetPackage').value.trim(),
+                installUrl: document.getElementById('sch_installUrl').value.trim(),
+                telegramBotToken: document.getElementById('sch_botToken').value.trim(),
+                telegramChatId: document.getElementById('sch_chatId').value.trim(),
+                messageTemplate: document.getElementById('sch_template').value,
+            };
+        }
+
+        async function loadScheduler() {
+            try {
+                const res = await fetch('/api/promo-scheduler?appName=' + encodeURIComponent(getAppName()));
+                const data = await res.json();
+                if (!data.success || !data.scheduler) return;
+                const s = data.scheduler;
+                document.getElementById('sch_enabled').value = s.enabled === true ? 'true' : 'false';
+                document.getElementById('sch_time').value = s.scheduleTime || '18:00';
+                document.getElementById('sch_prefix').value = s.codePrefix || 'EG2';
+                document.getElementById('sch_reward').value = s.reward || 50;
+                document.getElementById('sch_max').value = s.maxRedemptions || 100;
+                document.getElementById('sch_expiresAt').value = toLocalDatetimeInput(s.expiresAt);
+                document.getElementById('sch_installRequired').value = s.installRequired === true ? 'true' : 'false';
+                document.getElementById('sch_timerSeconds').value = s.timerSeconds || 30;
+                document.getElementById('sch_adProvider').value = s.adProvider || 'rewarded';
+                document.getElementById('sch_enable2x').value = s.enable2x === true ? 'true' : 'false';
+                document.getElementById('sch_targetPackage').value = s.targetPackage || '';
+                document.getElementById('sch_installUrl').value = s.installUrl || '';
+                document.getElementById('sch_botToken').value = s.telegramBotToken || '';
+                document.getElementById('sch_chatId').value = s.telegramChatId || '';
+                document.getElementById('sch_template').value = s.messageTemplate || "🎁 New Promo Code Alert!\n\n🔑 Code: {code}\n🪙 Reward: {coins} Coins\n👥 Valid for: First {maxUsers} Users\n\nRedeem now in Game Dost app!";
+                toggleSchInstallBox();
+
+                const statusEl = document.getElementById('schedLastStatus');
+                if (statusEl) {
+                    if (s.lastGeneratedCode) {
+                        statusEl.textContent = `Last: ${s.lastGeneratedCode} (${s.lastRunStatus || 'ok'})`;
+                    } else {
+                        statusEl.textContent = s.enabled ? `Scheduled: ${s.scheduleTime} IST` : 'Paused';
+                    }
+                }
+            } catch (_) {}
+        }
+
+        async function saveScheduler() {
+            const msgEl = document.getElementById('schMsg');
+            msgEl.textContent = 'Saving...';
+            msgEl.style.color = 'var(--muted)';
+            try {
+                const res = await fetch('/api/promo-scheduler/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getSchedulerPayload())
+                });
+                const data = await res.json();
+                msgEl.textContent = data.message || (data.success ? 'Saved!' : 'Error');
+                msgEl.style.color = data.success ? '#16a34a' : '#dc2626';
+                if (data.success) loadScheduler();
+            } catch (_) {
+                msgEl.textContent = 'Failed to save scheduler.';
+                msgEl.style.color = '#dc2626';
+            }
+        }
+
+        async function runSchedulerNow() {
+            const msgEl = document.getElementById('schMsg');
+            msgEl.textContent = 'Creating promo & sending to Telegram...';
+            msgEl.style.color = 'var(--muted)';
+            try {
+                const res = await fetch('/api/promo-scheduler/run-now', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getSchedulerPayload())
+                });
+                const data = await res.json();
+                msgEl.textContent = data.message || (data.success ? 'Sent!' : 'Failed');
+                msgEl.style.color = data.success ? '#16a34a' : '#dc2626';
+                loadPromos();
+                loadScheduler();
+            } catch (_) {
+                msgEl.textContent = 'Failed to run scheduler.';
+                msgEl.style.color = '#dc2626';
+            }
+        }
+
+        function toLocalDatetimeInput(isoVal) {
+            if (!isoVal) return '';
+            const d = new Date(isoVal);
+            if (isNaN(d.getTime())) return '';
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function toggleSelectAllPromos(masterCb) {
+            document.querySelectorAll('.promo-row-cb').forEach(cb => {
+                cb.checked = masterCb.checked;
+            });
+            updateBulkDeleteBtn();
+        }
+
+        function updateBulkDeleteBtn() {
+            const cbs = Array.from(document.querySelectorAll('.promo-row-cb'));
+            const selected = cbs.filter(cb => cb.checked);
+            const btn = document.getElementById('bulkDeleteBtn');
+            const countEl = document.getElementById('selectedPromoCount');
+            const master = document.getElementById('selectAllPromos');
+            if (countEl) countEl.textContent = selected.length;
+            if (btn) btn.style.display = selected.length > 0 ? 'inline-flex' : 'none';
+            if (master) master.checked = cbs.length > 0 && selected.length === cbs.length;
+        }
+
+        async function bulkDeleteSelectedPromos() {
+            const codes = Array.from(document.querySelectorAll('.promo-row-cb:checked')).map(cb => cb.value);
+            if (!codes.length) return;
+            if (!confirm(`Delete ${codes.length} selected promo code(s)? This cannot be undone.`)) return;
+
+            const btn = document.getElementById('bulkDeleteBtn');
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch('/bulkDeletePromoCodes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ appName: getAppName(), codes })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadPromos();
+                } else {
+                    alert(data.message || 'Failed to delete selected promo codes.');
+                }
+            } catch (_) {
+                alert('Failed to delete selected promo codes.');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function loadPromos() {
+            const master = document.getElementById('selectAllPromos');
+            if (master) master.checked = false;
+            updateBulkDeleteBtn();
+            rows.innerHTML = "<tr><td colspan='11' style='text-align:center; padding: 24px;'>Loading promos...</td></tr>";
+
+            try {
+                const res = await fetch("/getPromoCodes", {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ appName: getAppName() })
+                });
+
+                const data = await res.json();
+                rows.innerHTML = "";
+
+                if (!data.success || !data.promos?.length) {
+                    rows.innerHTML = "<tr><td colspan='11' style='text-align:center; padding: 24px; color: var(--muted);'>No promo codes found for this app.</td></tr>";
+                    return;
+                }
+
+                currentPromos = data.promos;
+
+                data.promos.forEach(p => {
+                    const percent = Math.min(100, (p.redeemedCount / p.maxRedemptions) * 100).toFixed(1);
+                    const isActive = p.active;
+                    const isInstall = p.installRequired === true;
+                    const timerSec = p.timerSeconds || 30;
+                    const is2x = p.enable2x === true;
+                    const adProv = p.adProvider || 'rewarded';
+                    const expDate = p.expiresAt ? new Date(p.expiresAt) : null;
+                    const isExpired = expDate && !isNaN(expDate.getTime()) && expDate.getTime() <= Date.now();
+                    const expiryHtml = expDate && !isNaN(expDate.getTime())
+                        ? (isExpired
+                            ? `<span class="pill off"><i class="fa-solid fa-clock"></i> Expired</span><div style="font-size:11px; color:var(--muted); margin-top:2px;">${expDate.toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</div>`
+                            : `<span style="font-size:12px; font-weight:700; color:#0f172a;">${expDate.toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</span>`)
+                        : `<span style="font-size:12px; color:var(--muted);">No Expiry</span>`;
+
+                    rows.innerHTML += `
+                    <tr>
+                        <td style="text-align:center;">
+                            <input type="checkbox" class="promo-row-cb" value="${p.code}" onchange="updateBulkDeleteBtn()" style="width:16px; height:16px; cursor:pointer;">
+                        </td>
+                        <td>
+                            <strong style="font-size:14px; letter-spacing:0.04em; color:#0f172a;">${p.code}</strong>
+                        </td>
+                        <td>
+                            <span style="font-weight:800; color:#052e1f; font-size:14px;">
+                                <i class="fa-solid fa-coins" style="color:#d97706; margin-right:3px;"></i> ${p.reward}
+                            </span>
+                            ${is2x ? '<span class="pill badge-2x" style="margin-left:4px;">2X</span>' : ''}
+                        </td>
+                        <td>
+                            ${isInstall 
+                                ? `<span class="pill install-badge"><i class="fa-solid fa-mobile-screen"></i> Install (${timerSec}s)</span>`
+                                : `<span class="pill instant-badge"><i class="fa-solid fa-bolt"></i> Instant</span>`
+                            }
+                        </td>
+                        <td><strong style="color:#334155;">${p.redeemedCount}</strong></td>
+                        <td><span style="color:#64748b;">${p.maxRedemptions}</span></td>
+                        <td>
+                            <span style="font-size:12px; font-weight:700; background:${p.adProvider === 'interstitial' ? '#fef3c7' : '#f1f5f9'}; color:${p.adProvider === 'interstitial' ? '#b45309' : '#475569'}; padding:4px 8px; border-radius:6px;">
+                                <i class="fa-solid ${p.adProvider === 'interstitial' ? 'fa-window-maximize' : 'fa-film'}" style="margin-right:3px;"></i>
+                                ${p.adProvider === 'interstitial' ? 'Interstitial' : 'Rewarded'}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="pill ${isActive && !isExpired ? 'on' : 'off'}">
+                                ${isExpired ? '<i class="fa-solid fa-clock"></i> Expired' : (isActive ? '<i class="fa-solid fa-check"></i> Active' : '<i class="fa-solid fa-xmark"></i> Inactive')}
+                            </span>
+                        </td>
+                        <td>${expiryHtml}</td>
+                        <td>
+                            <div class="progress-container">
+                                <span style="font-size:12px; font-weight:700; width:45px;">${percent}%</span>
+                                <div class="progress-track">
+                                    <div class="progress-fill" style="width:${percent}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn-round" onclick="openEditModal('${p.code}')" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button class="btn-round danger" onclick="openDeleteModal('${p.code}')" title="Delete">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+                });
+                updateBulkDeleteBtn();
+            } catch (err) {
+                rows.innerHTML = "<tr><td colspan='11' style='text-align:center; padding: 24px; color: var(--danger);'>Error loading promo codes.</td></tr>";
+            }
+        }
+
+        function openAddModal() {
+            document.getElementById("createForm").reset();
+            setSwitchState('create', false, false);
+            addMsg.textContent = "";
+            document.getElementById("addBg").classList.add("show");
+        }
+
+        document.getElementById("createForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const code = document.getElementById("code").value.trim();
+            const reward = document.getElementById("reward").value;
+            const max = document.getElementById("max").value;
+            const installRequired = document.getElementById("installRequired").value === "true";
+            const timerSeconds = document.getElementById("timerSeconds").value;
+            const targetPackage = document.getElementById("targetPackage").value;
+            const installUrl = document.getElementById("installUrl").value;
+            const enable2x = document.getElementById("enable2x").value === "true";
+            const adProvider = document.getElementById("adProvider").value;
+            const expiresAtVal = document.getElementById("expiresAt").value;
+            const expiresAt = expiresAtVal ? new Date(expiresAtVal).toISOString() : null;
+
+            addMsg.textContent = "Creating promo code...";
+            addMsg.style.color = "var(--muted)";
+
+            try {
+                const res = await fetch("/createPromoCode", {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        appName: getAppName(),
+                        code,
+                        reward,
+                        maxRedemptions: max,
+                        installRequired,
+                        timerSeconds,
+                        targetPackage,
+                        installUrl,
+                        enable2x,
+                        adProvider,
+                        expiresAt
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    addMsg.innerHTML = '<i class="fa-solid fa-circle-check" style="color:var(--success); margin-right:4px;"></i> ' + data.message;
+                    addMsg.style.color = "var(--success)";
+                    setTimeout(() => {
+                        closeModals();
+                        loadPromos();
+                    }, 800);
+                } else {
+                    addMsg.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color:var(--danger); margin-right:4px;"></i> ' + data.message;
+                    addMsg.style.color = "var(--danger)";
+                }
+
+                setTimeout(() => { addMsg.textContent = ""; }, 3500);
+            } catch (err) {
+                addMsg.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color:var(--danger); margin-right:4px;"></i> Server error. Failed to create promo.';
+                addMsg.style.color = "var(--danger)";
+            }
+        });
+
+        function openEditModal(code) {
+            const promo = currentPromos.find(p => p.code === code);
+            if (!promo) return;
+
+            document.getElementById("e_code").value = promo.code;
+            document.getElementById("e_code_display").value = promo.code;
+            document.getElementById("e_reward").value = promo.reward;
+            document.getElementById("e_max").value = promo.maxRedemptions;
+            document.getElementById("e_active").value = promo.active ? "true" : "false";
+            document.getElementById("e_expiresAt").value = toLocalDatetimeInput(promo.expiresAt);
+
+            setSwitchState('edit', promo.installRequired === true, promo.enable2x === true);
+            document.getElementById("e_timerSeconds").value = promo.timerSeconds || 30;
+            document.getElementById("e_targetPackage").value = promo.targetPackage || "";
+            document.getElementById("e_installUrl").value = promo.installUrl || "";
+            document.getElementById("e_adProvider").value = promo.adProvider || "rewarded";
+
+            editMsg.textContent = "";
+            document.getElementById("editBg").classList.add("show");
+        }
+
+        document.getElementById("editForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const code = document.getElementById("e_code").value;
+            const reward = document.getElementById("e_reward").value;
+            const max = document.getElementById("e_max").value;
+            const isActive = document.getElementById("e_active").value === "true";
+            const installRequired = document.getElementById("e_installRequired").value === "true";
+            const timerSeconds = document.getElementById("e_timerSeconds").value;
+            const targetPackage = document.getElementById("e_targetPackage").value;
+            const installUrl = document.getElementById("e_installUrl").value;
+            const enable2x = document.getElementById("e_enable2x").value === "true";
+            const adProvider = document.getElementById("e_adProvider").value;
+            const expiresAtVal = document.getElementById("e_expiresAt").value;
+            const expiresAt = expiresAtVal ? new Date(expiresAtVal).toISOString() : null;
+
+            editMsg.textContent = "Saving changes...";
+            editMsg.style.color = "var(--muted)";
+
+            try {
+                const res = await fetch("/updatePromoCode", {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        appName: getAppName(),
+                        code,
+                        reward,
+                        maxRedemptions: max,
+                        active: isActive,
+                        installRequired,
+                        timerSeconds,
+                        targetPackage,
+                        installUrl,
+                        enable2x,
+                        adProvider,
+                        expiresAt
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeModals();
+                    loadPromos();
+                } else {
+                    editMsg.textContent = data.message || "Failed to update promo.";
+                    editMsg.style.color = "var(--danger)";
+                }
+            } catch (err) {
+                editMsg.textContent = "Failed to update promo.";
+                editMsg.style.color = "var(--danger)";
+            }
+        });
+
+        function openDeleteModal(code) {
+            document.getElementById("d_code").value = code;
+            document.getElementById("d_code_display").textContent = code;
+            deleteMsg.textContent = "";
+            document.getElementById("deleteBg").classList.add("show");
+        }
+
+        async function confirmDelete() {
+            const code = document.getElementById("d_code").value;
+            deleteMsg.textContent = "Deleting promo code...";
+            deleteMsg.style.color = "var(--muted)";
+
+            try {
+                await fetch("/deletePromoCode", {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ appName: getAppName(), code })
+                });
+                closeModals();
+                loadPromos();
+            } catch (err) {
+                deleteMsg.textContent = "Failed to delete promo.";
+                deleteMsg.style.color = "var(--danger)";
+            }
+        }
+
+        function closeModals() {
+            document.querySelectorAll(".modal-bg").forEach(el => el.classList.remove("show"));
+        }
+
+        loadPromos();
+        loadScheduler();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Integrations Hub - Admin</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --surface-card: #ffffff;
+            --border-color: #cbd5e1;
+            --primary-dark: #052e1f;
+            --primary-emerald: #10b981;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .form-card {
+            flex: 1 1 350px;
+            background: var(--surface-card);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .list-card {
+            flex: 2 2 500px;
+            background: var(--surface-card);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: -0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-emerald);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-dark);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background: #042217;
+            transform: translateY(-1px);
+        }
+
+        .scope-checkbox-list {
+            background: #f8fafc;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .scope-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 6px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .scope-item:hover {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .scope-item input {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-emerald);
+        }
+
+        .scope-item-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .custom-table th {
+            padding: 14px 16px;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--text-secondary);
+            background: #f8fafc;
+        }
+
+        .custom-table td {
+            padding: 14px 16px;
+            border-bottom: 1.5px solid #f1f5f9;
+            font-size: 13.5px;
+            color: var(--text-main);
+        }
+
+        .badge-scope {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin: 2px;
+            text-transform: capitalize;
+        }
+
+        /* Scope Badge Colors */
+        .badge-tasks_manage { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+        .badge-tasks_read { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+        .badge-tasks_create { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .badge-tasks_update { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+        .badge-tasks_delete { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+        .badge-read_earn_manage { background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; }
+        .badge-giveaways_manage { background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; }
+        .badge-promo_codes_manage { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-app_analytics { background: #e6fffa; color: #00a389; border: 1px solid #b2f5ea; }
+        .badge-user_data { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; }
+        .badge-payout_history { background: #fffaf0; color: #dd6b20; border: 1px solid #feebc8; }
+        .badge-reward_history { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+        .badge-offerwall_history { background: #f7fafc; color: #4a5568; border: 1px solid #e2e8f0; }
+        .badge-referral_codes_manage { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+        .badge-super_offer_history { background: #faf5ff; color: #9333ea; border: 1px solid #d8b4fe; }
+        .badge-battle_arena_stats { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+        .badge-coins_manage { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
+        .badge-wallet_manage { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+        .badge-coins_deduct { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+        .badge-coins_credit { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
+
+        .scope-group-header {
+            font-size: 11px;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 10px 0 4px 0;
+            padding-bottom: 3px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .scope-group-header:first-child {
+            margin-top: 0;
+        }
+
+        .btn-scope-action {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #334155;
+            transition: all 0.15s ease;
+        }
+        .btn-scope-action:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .key-text-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            border: 1px solid #e2e8f0;
+            max-width: 250px;
+            overflow: hidden;
+        }
+
+        .key-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-grow: 1;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 2px;
+            color: var(--text-muted);
+            transition: color 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--text-main);
+        }
+
+        .action-btn-pill {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-edit { color: #7c3aed; border-color: #ddd6fe; background: #f5f3ff; }
+        .btn-edit:hover { background: #ede9fe; }
+        .btn-docs { color: #2563eb; border-color: #bfdbfe; background: #eff6ff; }
+        .btn-docs:hover { background: #dbeafe; }
+        .btn-delete { color: #dc2626; border-color: #fecaca; background: #fff5f5; }
+        .btn-delete:hover { background: #fee2e2; }
+
+        /* Switch Toggles */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-emerald);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px);
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 'api-integrations' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left" style="display: flex; align-items: center; gap: 12px;">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+                    <h2 style="margin: 0; font-size: 18px; font-weight: 800;">API Integrations Hub</h2>
+                </div>
+
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home" style="max-width: 1200px;">
+                <div class="flex-container">
+                    
+                    <!-- KEY CREATOR CARD -->
+                    <div class="form-card">
+                        <h3 class="section-title">Generate API Secret Key</h3>
+                        <form id="keyForm" onsubmit="generateApiKey(event)">
+                            <div class="form-group">
+                                <label for="keyName">Integration / Key Name</label>
+                                <input type="text" id="keyName" class="form-control" placeholder="e.g. Third Party Task Partner" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="allowedIps">IP Whitelist (Optional)</label>
+                                <input type="text" id="allowedIps" class="form-control" placeholder="e.g. 203.0.113.10, 198.51.100.0/24 (Leave empty to allow all IPs)">
+                                <small style="display:block; color:var(--text-muted); font-size:11px; margin-top:4px;">Comma separated IPv4/IPv6 addresses or IPv4 CIDR ranges (or <code>*</code>). Applied across all integration endpoints (403 Forbidden if unmatched).</small>
+                            </div>
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                    <label style="margin: 0;">Assign Scopes & Permissions</label>
+                                    <div style="display: flex; gap: 4px;">
+                                        <button type="button" class="btn-scope-action" onclick="selectAllTaskScopes()" title="Select all Task operations">⭐ Tasks (All)</button>
+                                        <button type="button" class="btn-scope-action" onclick="selectAllScopes()" title="Select all scopes">All</button>
+                                        <button type="button" class="btn-scope-action" onclick="clearAllScopes()" title="Clear selection">Clear</button>
+                                    </div>
+                                </div>
+                                <div class="scope-checkbox-list" style="max-height: 280px;">
+                                    <!-- WALLET & COIN TRANSACTIONS -->
+                                    <div class="scope-group-header">🪙 Wallet & Coin Balance (Credit / Debit)</div>
+                                    <label class="scope-item" style="background: #fefce8; border-radius: 8px;">
+                                        <input type="checkbox" name="scopes" value="coins_manage">
+                                        <span class="scope-item-text" style="color: #854d0e; font-weight: 750;">⭐ Full Coin Management (Both Debit & Credit)</span>
+                                    </label>
+                                    <label class="scope-item" style="background: #fff1f2; border-radius: 8px;">
+                                        <input type="checkbox" name="scopes" value="coins_deduct">
+                                        <span class="scope-item-text" style="color: #991b1b; font-weight: 700;">🔻 Deduct User Coins (POST /deduct-coins)</span>
+                                    </label>
+                                    <label class="scope-item" style="background: #f0fdf4; border-radius: 8px;">
+                                        <input type="checkbox" name="scopes" value="coins_credit">
+                                        <span class="scope-item-text" style="color: #166534; font-weight: 700;">🟢 Credit User Coins (POST /credit-coins)</span>
+                                    </label>
+                                    <label class="scope-item" style="background: #ecfdf5; border-radius: 8px;">
+                                        <input type="checkbox" name="scopes" value="wallet_manage">
+                                        <span class="scope-item-text" style="color: #065f46; font-weight: 750;">💳 Wallet Management (Methods, Denoms & Rules)</span>
+                                    </label>
+
+                                    <!-- TASKS A TO Z -->
+                                    <div class="scope-group-header">🎯 Tasks Operations (A to Z)</div>
+                                    <label class="scope-item" style="background: #f0fdf4; border-radius: 8px;">
+                                        <input type="checkbox" name="scopes" value="tasks_manage" class="task-scope">
+                                        <span class="scope-item-text" style="color: #15803d; font-weight: 750;">⭐ All Task Permissions (Add, Edit, Delete, Fetch)</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="tasks_read" class="task-scope">
+                                        <span class="scope-item-text">Fetch & List Tasks (GET /tasks)</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="tasks_create" class="task-scope">
+                                        <span class="scope-item-text">Add New Tasks (POST /tasks)</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="tasks_update" class="task-scope">
+                                        <span class="scope-item-text">Edit & Update Tasks (PUT /tasks/:id)</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="tasks_delete" class="task-scope">
+                                        <span class="scope-item-text">Delete Tasks (DELETE /tasks/:id)</span>
+                                    </label>
+
+                                    <!-- APP CONTENT MODULES -->
+                                    <div class="scope-group-header">📚 Content & Engagement</div>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="read_earn_manage">
+                                        <span class="scope-item-text">Articles / Read & Earn CRUD</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="giveaways_manage">
+                                        <span class="scope-item-text">Giveaways CRUD</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="promo_codes_manage">
+                                        <span class="scope-item-text">Promo Codes CRUD</span>
+                                    </label>
+                                    <label class="scope-item" style="background: #eff6ff; border-radius: 8px;">
+                                        <input type="checkbox" name="scopes" value="referral_codes_manage">
+                                        <span class="scope-item-text" style="color: #1d4ed8; font-weight: 750;">🤝 Referral Codes & Invite Hub Sync</span>
+                                    </label>
+
+                                    <!-- STATS & RECORDS -->
+                                    <div class="scope-group-header">📊 Stats, Users & Audit Logs</div>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="app_analytics">
+                                        <span class="scope-item-text">App Overview Stats (App Analytics)</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="user_data">
+                                        <span class="scope-item-text">User Accounts Details (User Data)</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="payout_history">
+                                        <span class="scope-item-text">Payout & Withdrawal Records</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="reward_history">
+                                        <span class="scope-item-text">User Task Reward Logs</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="offerwall_history">
+                                        <span class="scope-item-text">Offerwall Callback Postbacks</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="super_offer_history">
+                                        <span class="scope-item-text">Super Offer Screenshot Proofs</span>
+                                    </label>
+                                    <label class="scope-item">
+                                        <input type="checkbox" name="scopes" value="battle_arena_stats">
+                                        <span class="scope-item-text">Battle Arena Match Stats</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-submit">Generate API Key</button>
+                        </form>
+                    </div>
+
+                    <!-- ACTIVE KEYS LIST CARD -->
+                    <div class="list-card">
+                        <h3 class="section-title">Active Developer Integration Keys</h3>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Key Name</th>
+                                        <th>API Secret Key</th>
+                                        <th>Allowed Scopes</th>
+                                        <th>Security & Usage</th>
+                                        <th>Active</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% if (apiKeys.length === 0) { %>
+                                        <tr>
+                                            <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No integration keys generated yet.</td>
+                                        </tr>
+                                    <% } %>
+                                    <% apiKeys.forEach(k => { %>
+                                        <tr>
+                                            <td style="font-weight: 700; color: var(--text-main);"><%= k.name %></td>
+                                            <td>
+                                                <div class="key-text-wrapper">
+                                                    <span class="key-text" id="key-<%= k._id %>" data-raw="<%= k.apiKey %>">dp_sec_••••••••••••••••••••</span>
+                                                    <button class="icon-btn" onclick="toggleKeyVisibility('<%= k._id %>')"><i class="fa-solid fa-eye"></i></button>
+                                                    <button class="icon-btn" onclick="copyKeyText('<%= k._id %>')"><i class="fa-solid fa-copy"></i></button>
+                                                </div>
+                                            </td>
+                                            <td style="max-width: 240px;">
+                                                <% (k.scopes || []).forEach(s => { %>
+                                                    <span class="badge-scope badge-<%= s %>"><%= s.replace(/_/g, ' ') %></span>
+                                                <% }) %>
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <% if (k.allowedIps && k.allowedIps.length > 0) { %>
+                                                        <span style="display:inline-block; font-size:11px; background:#eff6ff; color:#1d4ed8; padding:2px 6px; border-radius:6px; font-weight:700;" title="<%= k.allowedIps.join(', ') %>">🛡️ <%= k.allowedIps.length %> Whitelisted IP(s)</span>
+                                                    <% } else { %>
+                                                        <span style="display:inline-block; font-size:11px; background:#f0fdf4; color:#166534; padding:2px 6px; border-radius:6px; font-weight:600;">🌐 All IPs Allowed</span>
+                                                    <% } %>
+                                                </div>
+                                                <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">
+                                                    Calls: <strong><%= k.usageCount || 0 %></strong>
+                                                    <% if (k.lastUsedAt) { %>
+                                                        • Last: <%= new Date(k.lastUsedAt).toLocaleDateString() %>
+                                                    <% } %>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <label class="switch">
+                                                    <input type="checkbox" <%= k.isActive ? 'checked' : '' %> onclick="toggleApiKey('<%= k._id %>')">
+                                                    <span class="slider"></span>
+                                                </label>
+                                            </td>
+                                            <td>
+                                                <div style="display: flex; gap: 6px;">
+                                                    <button type="button" class="action-btn-pill btn-edit" data-id="<%= k._id %>" data-name="<%= k.name %>" data-ips="<%= (k.allowedIps || []).join(', ') %>" data-scopes="<%= (k.scopes || []).join(',') %>" onclick="handleEditBtn(this)"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                                                    <button type="button" class="action-btn-pill btn-docs" data-name="<%= k.name %>" data-key="<%= k.apiKey %>" data-scopes="<%= (k.scopes || []).join(',') %>" onclick="handleDocsBtn(this)">Docs</button>
+                                                    <button type="button" class="action-btn-pill btn-delete" onclick="deleteApiKey('<%= k._id %>')">Delete</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- EDIT API KEY & SCOPES MODAL PANEL -->
+    <div id="editKeyModal" style="display: none; position: fixed; z-index: 20000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5);">
+        <div style="background-color: #ffffff; margin: 3% auto; padding: 28px; border: 1px solid var(--border-color); width: 92%; max-width: 620px; border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
+                <div>
+                    <h3 style="margin: 0; color: var(--primary-dark); font-weight: 800; font-size: 18px;">Edit API Key & Allowed Scopes</h3>
+                    <p style="margin: 3px 0 0 0; color: var(--text-secondary); font-size: 12.5px;">Update permissions and allowed actions for this integration key</p>
+                </div>
+                <span onclick="closeEditKeyModal()" style="color: var(--text-muted); font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1;">&times;</span>
+            </div>
+            
+            <form onsubmit="updateApiKey(event)">
+                <input type="hidden" id="editKeyId">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="editKeyName" style="font-weight: 600; font-size: 13px; color: var(--text-main); margin-bottom: 6px; display: block;">Integration Name / Partner</label>
+                    <input type="text" id="editKeyName" class="form-control" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 14px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="editAllowedIps" style="font-weight: 600; font-size: 13px; color: var(--text-main); margin-bottom: 6px; display: block;">IP Whitelist (Optional)</label>
+                    <input type="text" id="editAllowedIps" class="form-control" placeholder="e.g. 192.168.1.1, 10.0.0.1 (Leave empty for any IP)" style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 14px;">
+                    <small style="display:block; color:var(--text-muted); font-size:11px; margin-top:4px;">Comma separated IP addresses. Leave empty to allow any incoming IP.</small>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label style="margin: 0; font-weight: 600; font-size: 13px; color: var(--text-main);">Allowed Scopes & Permissions</label>
+                        <div style="display: flex; gap: 4px;">
+                            <button type="button" class="btn-scope-action" onclick="selectAllEditTaskScopes()" title="Select all Task operations">⭐ Tasks (All)</button>
+                            <button type="button" class="btn-scope-action" onclick="selectAllEditScopes()" title="Select all scopes">All</button>
+                            <button type="button" class="btn-scope-action" onclick="clearAllEditScopes()" title="Clear selection">Clear</button>
+                        </div>
+                    </div>
+                    <div class="scope-checkbox-list" style="max-height: 280px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px;">
+                        <!-- WALLET & COIN TRANSACTIONS -->
+                        <div class="scope-group-header">🪙 Wallet & Coin Balance (Credit / Debit)</div>
+                        <label class="scope-item" style="background: #fefce8; border-radius: 8px;">
+                            <input type="checkbox" name="editScopes" value="coins_manage">
+                            <span class="scope-item-text" style="color: #854d0e; font-weight: 750;">⭐ Full Coin Management (Both Debit & Credit)</span>
+                        </label>
+                        <label class="scope-item" style="background: #fff1f2; border-radius: 8px;">
+                            <input type="checkbox" name="editScopes" value="coins_deduct">
+                            <span class="scope-item-text" style="color: #991b1b; font-weight: 700;">🔻 Deduct User Coins (POST /deduct-coins)</span>
+                        </label>
+                        <label class="scope-item" style="background: #f0fdf4; border-radius: 8px;">
+                            <input type="checkbox" name="editScopes" value="coins_credit">
+                            <span class="scope-item-text" style="color: #166534; font-weight: 700;">🟢 Credit User Coins (POST /credit-coins)</span>
+                        </label>
+                        <label class="scope-item" style="background: #ecfdf5; border-radius: 8px;">
+                            <input type="checkbox" name="editScopes" value="wallet_manage">
+                            <span class="scope-item-text" style="color: #065f46; font-weight: 750;">💳 Wallet Management (Methods, Denoms & Rules)</span>
+                        </label>
+
+                        <!-- TASKS A TO Z -->
+                        <div class="scope-group-header">🎯 Tasks Operations (A to Z)</div>
+                        <label class="scope-item" style="background: #f0fdf4; border-radius: 8px;">
+                            <input type="checkbox" name="editScopes" value="tasks_manage" class="edit-task-scope">
+                            <span class="scope-item-text" style="color: #15803d; font-weight: 750;">⭐ All Task Permissions (Add, Edit, Delete, Fetch)</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="tasks_read" class="edit-task-scope">
+                            <span class="scope-item-text">Fetch & List Tasks (GET /tasks)</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="tasks_create" class="edit-task-scope">
+                            <span class="scope-item-text">Add New Tasks (POST /tasks)</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="tasks_update" class="edit-task-scope">
+                            <span class="scope-item-text">Edit & Update Tasks (PUT /tasks/:id)</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="tasks_delete" class="edit-task-scope">
+                            <span class="scope-item-text">Delete Tasks (DELETE /tasks/:id)</span>
+                        </label>
+
+                        <!-- APP CONTENT MODULES -->
+                        <div class="scope-group-header">📚 Content & Engagement</div>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="read_earn_manage">
+                            <span class="scope-item-text">Articles / Read & Earn CRUD</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="giveaways_manage">
+                            <span class="scope-item-text">Giveaways CRUD</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="promo_codes_manage">
+                            <span class="scope-item-text">Promo Codes CRUD</span>
+                        </label>
+                        <label class="scope-item" style="background: #eff6ff; border-radius: 8px;">
+                            <input type="checkbox" name="editScopes" value="referral_codes_manage">
+                            <span class="scope-item-text" style="color: #1d4ed8; font-weight: 750;">🤝 Referral Codes & Invite Hub Sync</span>
+                        </label>
+
+                        <!-- STATS & RECORDS -->
+                        <div class="scope-group-header">📊 Stats, Users & Audit Logs</div>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="app_analytics">
+                            <span class="scope-item-text">App Overview Stats (App Analytics)</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="user_data">
+                            <span class="scope-item-text">User Accounts Details (User Data)</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="payout_history">
+                            <span class="scope-item-text">Payout & Withdrawal Records</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="reward_history">
+                            <span class="scope-item-text">User Task Reward Logs</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="offerwall_history">
+                            <span class="scope-item-text">Offerwall Callback Postbacks</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="super_offer_history">
+                            <span class="scope-item-text">Super Offer Screenshot Proofs</span>
+                        </label>
+                        <label class="scope-item">
+                            <input type="checkbox" name="editScopes" value="battle_arena_stats">
+                            <span class="scope-item-text">Battle Arena Match Stats</span>
+                        </label>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" onclick="closeEditKeyModal()" style="padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border-color); background: #f8fafc; font-weight: 600; cursor: pointer; color: var(--text-secondary);">Cancel</button>
+                    <button type="submit" class="btn-submit" style="width: auto; padding: 10px 24px;">Save Scopes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DOCUMENTATION MODAL PANEL -->
+    <div id="docsModal" style="display: none; position: fixed; z-index: 20000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5);">
+        <div style="background-color: #ffffff; margin: 3% auto; padding: 28px; border: 1px solid var(--border-color); width: 92%; max-width: 820px; border-radius: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
+                <div>
+                    <h3 style="margin: 0; color: var(--primary-dark); font-weight: 800; font-size: 18px;" id="docTitle">Integration Documentation</h3>
+                    <p style="margin: 3px 0 0 0; color: var(--text-secondary); font-size: 12.5px;">Complete REST API endpoints reference & cURL examples</p>
+                </div>
+                <span onclick="closeDocsModal()" style="color: var(--text-muted); font-size: 28px; font-weight: bold; cursor: pointer; line-height: 1;">&times;</span>
+            </div>
+            
+            <div id="docContent" style="max-height: 600px; overflow-y: auto; padding-right: 4px;">
+                <!-- Filled dynamically by javascript -->
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/user_lookup') %>
+    <script src="/js/admin.js"></script>
+    <script src="/js/user_lookup.js"></script>
+    <script>
+        function selectAllTaskScopes() {
+            document.querySelectorAll('.task-scope').forEach(cb => cb.checked = true);
+        }
+
+        function selectAllScopes() {
+            document.querySelectorAll('input[name="scopes"]').forEach(cb => cb.checked = true);
+        }
+
+        function clearAllScopes() {
+            document.querySelectorAll('input[name="scopes"]').forEach(cb => cb.checked = false);
+        }
+
+        function handleEditBtn(btn) {
+            const id = btn.getAttribute('data-id');
+            const name = btn.getAttribute('data-name');
+            const ips = btn.getAttribute('data-ips') || '';
+            const scopes = btn.getAttribute('data-scopes');
+            openEditKeyModal(id, name, scopes, ips);
+        }
+
+        function handleDocsBtn(btn) {
+            const name = btn.getAttribute('data-name');
+            const key = btn.getAttribute('data-key');
+            const scopes = btn.getAttribute('data-scopes');
+            viewDocs(name, key, scopes);
+        }
+
+        function openEditKeyModal(id, name, scopesStr, ipsStr) {
+            document.getElementById('editKeyId').value = id;
+            document.getElementById('editKeyName').value = name;
+            document.getElementById('editAllowedIps').value = ipsStr || '';
+            const scopes = scopesStr ? scopesStr.split(',').map(s => s.trim()).filter(Boolean) : [];
+            document.querySelectorAll('input[name="editScopes"]').forEach(cb => {
+                cb.checked = scopes.includes(cb.value);
+            });
+            document.getElementById('editKeyModal').style.display = 'block';
+        }
+
+        function closeEditKeyModal() {
+            document.getElementById('editKeyModal').style.display = 'none';
+        }
+
+        function selectAllEditTaskScopes() {
+            document.querySelectorAll('.edit-task-scope').forEach(cb => cb.checked = true);
+        }
+
+        function selectAllEditScopes() {
+            document.querySelectorAll('input[name="editScopes"]').forEach(cb => cb.checked = true);
+        }
+
+        function clearAllEditScopes() {
+            document.querySelectorAll('input[name="editScopes"]').forEach(cb => cb.checked = false);
+        }
+
+        async function updateApiKey(e) {
+            e.preventDefault();
+            const id = document.getElementById('editKeyId').value;
+            const name = document.getElementById('editKeyName').value;
+            const allowedIps = document.getElementById('editAllowedIps').value;
+            const checkboxes = document.querySelectorAll('input[name="editScopes"]:checked');
+            const scopes = Array.from(checkboxes).map(cb => cb.value);
+
+            if (scopes.length === 0) {
+                alert('Please select at least one scope/permission for this API key.');
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api-integrations/key/update/${id}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, scopes, allowedIps })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert('API Key & Allowed Scopes updated successfully!');
+                    window.location.reload();
+                } else {
+                    alert(result.message || 'Failed to update key scopes');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error');
+            }
+        }
+
+        // Close modals on window click outside or ESC key
+        window.onclick = function(event) {
+            const editModal = document.getElementById('editKeyModal');
+            const docsModal = document.getElementById('docsModal');
+            if (event.target === editModal) {
+                closeEditKeyModal();
+            }
+            if (event.target === docsModal) {
+                closeDocsModal();
+            }
+        };
+
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeEditKeyModal();
+                closeDocsModal();
+            }
+        });
+
+        async function generateApiKey(e) {
+            e.preventDefault();
+            const name = document.getElementById('keyName').value;
+            const allowedIps = document.getElementById('allowedIps').value;
+            const checkboxes = document.querySelectorAll('input[name="scopes"]:checked');
+            const scopes = Array.from(checkboxes).map(cb => cb.value);
+
+            if (scopes.length === 0) {
+                alert('Please select at least one scope/permission for this API key.');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api-integrations/key/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, scopes, allowedIps })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert('Developer API Key generated successfully!');
+                    window.location.reload();
+                } else {
+                    alert(result.message || 'Failed to generate key');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error');
+            }
+        }
+
+        async function deleteApiKey(id) {
+            if (!confirm('Are you sure you want to revoke and delete this API Key? Any third-party panel using it will lose access immediately.')) return;
+            try {
+                const res = await fetch(`/api-integrations/key/delete/${id}`, {
+                    method: 'POST'
+                });
+                const result = await res.json();
+                if (result.success) {
+                    window.location.reload();
+                } else {
+                    alert(result.message || 'Failed to delete key');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error');
+            }
+        }
+
+        async function toggleApiKey(id) {
+            try {
+                const res = await fetch(`/api-integrations/key/toggle/${id}`, {
+                    method: 'POST'
+                });
+                const result = await res.json();
+                if (!result.success) {
+                    alert(result.message || 'Failed to update key status');
+                    window.location.reload();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error');
+                window.location.reload();
+            }
+        }
+
+        function toggleKeyVisibility(id) {
+            const keyEl = document.getElementById(`key-${id}`);
+            const rawVal = keyEl.getAttribute('data-raw');
+            if (keyEl.textContent.includes('•')) {
+                keyEl.textContent = rawVal;
+            } else {
+                keyEl.textContent = 'dp_sec_' + '•'.repeat(24);
+            }
+        }
+
+        function copyKeyText(id) {
+            const keyEl = document.getElementById(`key-${id}`);
+            const rawVal = keyEl.getAttribute('data-raw');
+            navigator.clipboard.writeText(rawVal).then(() => {
+                alert('API Key copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        function closeDocsModal() {
+            document.getElementById('docsModal').style.display = 'none';
+        }
+
+        let _lastDocArgs = { name: '', apiKey: '', scopesStr: '' };
+
+        function viewDocs(name, apiKey, scopesStr, showAll = false) {
+            _lastDocArgs = { name, apiKey, scopesStr };
+            const scopes = scopesStr ? scopesStr.split(',').map(s => s.trim()).filter(Boolean) : [];
+            const effectiveScopes = showAll ? ['*'] : scopes;
+            const docModal = document.getElementById('docsModal');
+            const docTitle = document.getElementById('docTitle');
+            const docContent = document.getElementById('docContent');
+
+            docTitle.textContent = `API Docs - ${name}`;
+
+            let origin = window.location.origin;
+            origin = origin.replace('://admingamedost.', '://gamedost.').replace('://admin.', '://');
+
+            let html = `
+                <div style="margin-bottom: 16px;">
+                    <p style="margin: 0 0 6px 0; color:var(--text-secondary); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">Base URL</p>
+                    <div style="background:#f8fafc; border:1px solid var(--border-color); padding:10px 14px; border-radius:10px; font-family:monospace; font-size:12.5px; color:var(--text-main);">
+                        ${origin}/api/integrations
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 22px;">
+                    <p style="margin: 0 0 6px 0; color:var(--text-secondary); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">Authentication (Pass any one)</p>
+                    <div style="background:#f8fafc; border:1px solid var(--border-color); padding:12px 14px; border-radius:10px; font-family:monospace; font-size:12px; color:var(--text-main); display:flex; flex-direction:column; gap:6px;">
+                        <div><strong>Header:</strong> <code>x-api-key: <span style="color:#2563eb;">${apiKey}</span></code></div>
+                        <div><strong>Bearer:</strong> <code>Authorization: Bearer <span style="color:#2563eb;">${apiKey}</span></code></div>
+                        <div><strong>Query:</strong> <code>?api_key=<span style="color:#2563eb;">${apiKey}</span></code></div>
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin: 0 0 16px 0; border-bottom:2px solid #f1f5f9; padding-bottom:8px;">
+                    <h4 style="margin: 0; color:var(--primary-dark); font-size:14px; font-weight:800; letter-spacing:-0.2px;">${showAll ? 'ALL AVAILABLE ENDPOINTS (FULL REFERENCE)' : 'AVAILABLE ENDPOINTS (BASED ON KEY SCOPES)'}</h4>
+                    <button type="button" onclick="viewDocs(_lastDocArgs.name, _lastDocArgs.apiKey, _lastDocArgs.scopesStr, ${!showAll})" style="background:${showAll ? '#f1f5f9' : '#eff6ff'}; color:${showAll ? '#334155' : '#1d4ed8'}; border:1px solid ${showAll ? '#cbd5e1' : '#bfdbfe'}; padding:5px 10px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;">
+                        ${showAll ? 'Filter by Key Scopes' : 'Show All API Docs'}
+                    </button>
+                </div>
+            `;
+
+            if (effectiveScopes.length === 0) {
+                html += `
+                    <div style="padding: 24px; text-align: center; color: var(--text-muted); font-weight: 550; font-size: 13.5px;">
+                        <p style="margin:0 0 12px 0;">No permissions/scopes assigned to this key.</p>
+                        <button type="button" onclick="viewDocs(_lastDocArgs.name, _lastDocArgs.apiKey, _lastDocArgs.scopesStr, true)" style="background:#2563eb; color:#fff; border:none; padding:8px 16px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer;">
+                            View All API Documentation
+                        </button>
+                    </div>
+                `;
+            } else {
+                const hasCoinsManage = effectiveScopes.includes('coins_manage') || effectiveScopes.includes('*');
+                const hasCoinDeduct = hasCoinsManage || effectiveScopes.includes('coins_deduct');
+                const hasCoinCredit = hasCoinsManage || effectiveScopes.includes('coins_credit');
+                const hasWalletManage = effectiveScopes.includes('wallet_manage') || effectiveScopes.includes('*');
+
+                if (hasWalletManage) {
+                    html += `
+                        <!-- W1. WALLET: GET CATALOG & SETTINGS -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #6ee7b7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ecfdf5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#0284c7; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/catalog</code>
+                                <span style="margin-left:auto; font-size:11px; color:#065f46; font-weight:700;">Fetch Wallet Settings &amp; Methods</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Returns global wallet payout settings (daily max payout, instant threshold, premium pay, redeem check rules, hide denomination rules) along with all payment methods and their denominations.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>appName</code> or <code>selectedApp</code> (optional, string): Filter methods by app name e.g. <code>gamedost</code></li>
+                                    <li><code>methodId</code> (optional, string): Filter to a single payment method e.g. <code>UPI</code></li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/wallet/catalog?appName=gamedost" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (200 OK):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{
+  "success": true,
+  "settings": { "dailyMaxPayout": 200, "masterForcePendingWithdraw": false, "instantThreshold": { "enabled": true, "limit": 50 } },
+  "count": 1,
+  "methods": [ { "appName": "gamedost", "methodId": "UPI", "title": "UPI Instant", "enabled": true, "symbol": "₹", "denominations": [...] } ]
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- W2. WALLET: UPDATE GLOBAL SETTINGS -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #6ee7b7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ecfdf5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#059669; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/settings</code>
+                                <span style="margin-left:auto; font-size:11px; color:#065f46; font-weight:700;">Update Global Wallet Limits &amp; Rules</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Updates global wallet payout settings (partial updates supported — only pass the fields you want to change) and automatically clears wallet caches.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Optional JSON Body Fields:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>dailyMaxPayout</code> (number): Max daily payout amount (0 = unlimited)</li>
+                                    <li><code>masterForcePendingWithdraw</code> (boolean): Force all withdrawals to pending</li>
+                                    <li><code>instantThreshold</code> (object): <code>{ enabled: boolean, limit: number }</code></li>
+                                    <li><code>premiumPay</code> (object): <code>{ enabled: boolean, minSuccessRedeems: number }</code></li>
+                                    <li><code>redeemCheck</code> (object): <code>{ enabled: boolean, rules: [{ taskKey, taskName, minCount, errorMessage, enabled }] }</code></li>
+                                    <li><code>hideDenomination</code> (object): <code>{ enabled: boolean, thresholdPercent, hideCount, hideMode: "hide"|"out_of_stock", redeemCondition, targetRedeemCount }</code></li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/wallet/settings" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "dailyMaxPayout": 500,
+    "masterForcePendingWithdraw": false,
+    "instantThreshold": { "enabled": true, "limit": 50 },
+    "premiumPay": { "enabled": true, "minSuccessRedeems": 3 }
+  }'</pre>
+                            </div>
+                        </div>
+
+                        <!-- W3. WALLET: CREATE / UPDATE METHOD -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #6ee7b7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ecfdf5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#059669; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/method</code>
+                                <span style="margin-left:auto; font-size:11px; color:#065f46; font-weight:700;">Create or Update Payment Method</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Creates a new wallet payment method or updates an existing one by <code>selectedApp</code> + <code>methodId</code>.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">JSON Body Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>methodId</code> (required, string): Unique method ID e.g. <code>UPI</code>, <code>PAYPAL</code>, <code>GCASH</code></li>
+                                    <li><code>selectedApp</code> or <code>appName</code> (optional, string): App name (defaults to <code>gamedost</code>)</li>
+                                    <li><code>title</code> (optional, string): Display title e.g. <code>UPI Instant</code></li>
+                                    <li><code>enabled</code> (optional, boolean): Show/hide method in app</li>
+                                    <li><code>autoPayment</code> (optional, boolean): Enable instant auto-payout</li>
+                                    <li><code>instantThresholdEnabled</code> / <code>instantThresholdLimit</code>: Per-method instant payout limit</li>
+                                    <li><code>symbol</code> (optional, string): Currency symbol e.g. <code>₹</code> or <code>$</code></li>
+                                    <li><code>image</code> (optional, string): Icon URL</li>
+                                    <li><code>rank</code> (optional, number): Sort order (0, 1, 2...)</li>
+                                    <li><code>country</code> / <code>ex_country</code> (optional, string[] or CSV): Included/excluded ISO-2 country codes e.g. <code>["IN"]</code> or <code>["GLOBAL"]</code></li>
+                                    <li><code>validators</code> (optional, string[]) &amp; <code>hints</code> (optional, object)</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/wallet/method" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "selectedApp": "gamedost",
+    "methodId": "UPI",
+    "title": "UPI Instant",
+    "enabled": true,
+    "autoPayment": true,
+    "symbol": "₹",
+    "rank": 1,
+    "country": ["IN"],
+    "validators": ["upi"]
+  }'</pre>
+                            </div>
+                        </div>
+
+                        <!-- W4. WALLET: DUPLICATE METHOD -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #6ee7b7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ecfdf5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#059669; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/method/duplicate</code>
+                                <span style="margin-left:auto; font-size:11px; color:#065f46; font-weight:700;">Duplicate Payment Method</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Clones an existing wallet method along with all its denominations and settings into a new <code>targetMethodId</code>.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Required JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>selectedApp</code> or <code>appName</code> (optional, string): Defaults to <code>gamedost</code></li>
+                                    <li><code>sourceMethodId</code> (required, string): Existing method ID to copy from</li>
+                                    <li><code>targetMethodId</code> (required, string): New unique method ID</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/wallet/method/duplicate" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "selectedApp": "gamedost",
+    "sourceMethodId": "UPI",
+    "targetMethodId": "UPI_VIP"
+  }'</pre>
+                            </div>
+                        </div>
+
+                        <!-- W5. WALLET: DELETE METHOD -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #fca5a5; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fff5f5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#dc2626; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/method/delete</code>
+                                <span style="margin-left:auto; font-size:11px; color:#b91c1c; font-weight:700;">Delete Payment Method</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Permanently removes a wallet payment method and its denominations for the selected app.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>selectedApp</code> or <code>appName</code> (optional, string): Defaults to <code>gamedost</code></li>
+                                    <li><code>methodId</code> (required, string): Method ID to delete</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/wallet/method/delete" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "selectedApp": "gamedost", "methodId": "UPI_VIP" }'</pre>
+                            </div>
+                        </div>
+
+                        <!-- W6. WALLET: ADD / UPDATE / DELETE DENOMINATION -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #6ee7b7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ecfdf5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#059669; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/denomination</code>
+                                <span style="margin-left:auto; font-size:11px; color:#065f46; font-weight:700;">Add, Update, or Delete Denomination</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Adds a new denomination pack to a wallet method, updates an existing one (pass <code>oldDenominationId</code>), or deletes it (pass <code>delete: true</code>).</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">JSON Body Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>methodId</code> (required, string): Target payment method ID e.g. <code>UPI</code></li>
+                                    <li><code>selectedApp</code> or <code>appName</code> (optional, string): Defaults to <code>gamedost</code></li>
+                                    <li><code>amount</code> (required for add/update, number &gt; 0): Payout amount e.g. <code>10</code></li>
+                                    <li><code>coins</code> (required for add/update, number &gt; 0): Required coins e.g. <code>1500</code></li>
+                                    <li><code>enabled</code> (optional, boolean): Defaults to <code>true</code></li>
+                                    <li><code>subtitle</code> (optional, string): Subtitle badge text e.g. <code>"Instant"</code></li>
+                                    <li><code>oldDenominationId</code> (optional, string): Existing <code>denomId</code> (e.g. <code>UPI_10</code>) when editing or deleting</li>
+                                    <li><code>delete</code> (optional, boolean): Set <code>true</code> with <code>oldDenominationId</code> or <code>denominationId</code> to delete</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Examples (Add &amp; Delete):</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;"># Add / Update Denomination
+curl -X POST "${origin}/api/integrations/wallet/denomination" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{ "selectedApp": "gamedost", "methodId": "UPI", "amount": 10, "coins": 1500, "enabled": true, "subtitle": "Popular" }'
+
+# Delete Denomination
+curl -X POST "${origin}/api/integrations/wallet/denomination" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{ "selectedApp": "gamedost", "methodId": "UPI", "oldDenominationId": "UPI_10", "delete": true }'</pre>
+                            </div>
+                        </div>
+
+                        <!-- W7. WALLET: BULK SAVE DENOMINATIONS -->
+                        <div style="margin-bottom: 20px; border:1.5px solid #6ee7b7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ecfdf5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#059669; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/wallet/denominations/save-all</code>
+                                <span style="margin-left:auto; font-size:11px; color:#065f46; font-weight:700;">Bulk Save Denominations</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Bulk creates or updates multiple denomination packs for a wallet method in one request.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Required JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>methodId</code> (required, string): Target payment method ID</li>
+                                    <li><code>denominations</code> (required, array): Array of <code>{ amount, coins, enabled, subtitle, oldDenominationId }</code></li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/wallet/denominations/save-all" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{
+    "selectedApp": "gamedost",
+    "methodId": "UPI",
+    "denominations": [
+      { "amount": 10, "coins": 1500, "enabled": true, "subtitle": "Starter" },
+      { "amount": 50, "coins": 7500, "enabled": true, "subtitle": "Best Value" }
+    ]
+  }'</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 0A. WALLET: DEDUCT COINS
+                if (hasCoinDeduct) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #fca5a5; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fff5f5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#dc2626; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/deduct-coins</code>
+                                <span style="margin-left:auto; font-size:11px; color:#b91c1c; font-weight:700;">Debit / Deduct User Coins</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Atomically debits coins from a user's wallet with balance validation, passbook history logging, and duplicate prevention via orderId idempotency.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Required JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>userId</code> (required, string): User's <code>userId</code> from <code>GET /user-data</code></li>
+                                    <li><code>coins</code> (required, positive integer): Amount of coins to deduct (1 - 1,000,000)</li>
+                                    <li><code>remark</code> or <code>reason</code> (optional, string): Transaction note shown in user passbook history</li>
+                                    <li><code>orderId</code> or <code>transId</code> (optional, string): Unique transaction ID (409 Conflict returned if repeated)</li>
+                                    <li><code>offerId</code> (optional, string): Offer ID associated with deduction</li>
+                                    <li><code>appName</code> (optional, string): Calling partner or app name</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/deduct-coins" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "userId": "YOUR_USER_ID",
+    "coins": 100,
+    "remark": "Item Purchase / Debit",
+    "orderId": "TXN_DEBIT_1001"
+  }'</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 0B. WALLET: CREDIT COINS
+                if (hasCoinCredit) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #86efac; border-radius:14px; overflow:hidden;">
+                            <div style="background:#f0fdf4; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#16a34a; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/credit-coins</code>
+                                <span style="margin-left:auto; font-size:11px; color:#15803d; font-weight:700;">Credit / Add User Coins</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Atomically credits coins to a user's wallet and totalCoins with passbook history logging and duplicate prevention via orderId idempotency.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Required JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>userId</code> (required, string): User's <code>userId</code> from <code>GET /user-data</code></li>
+                                    <li><code>coins</code> (required, positive integer): Amount of coins to credit (1 - 1,000,000)</li>
+                                    <li><code>remark</code> or <code>reason</code> (optional, string): Description shown in user passbook history</li>
+                                    <li><code>orderId</code> or <code>transId</code> (optional, string): Unique transaction ID (409 Conflict returned if repeated)</li>
+                                    <li><code>offerId</code> (optional, string): Offer ID associated with credit</li>
+                                    <li><code>appName</code> (optional, string): Calling partner or app name</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/credit-coins" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "userId": "YOUR_USER_ID",
+    "coins": 250,
+    "remark": "Partner Reward Bonus",
+    "orderId": "TXN_CREDIT_1001"
+  }'</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const hasTaskManage = effectiveScopes.includes('tasks_manage') || effectiveScopes.includes('*');
+                const hasTaskRead = hasTaskManage || effectiveScopes.includes('tasks_read');
+                const hasTaskCreate = hasTaskManage || effectiveScopes.includes('tasks_create');
+                const hasTaskUpdate = hasTaskManage || effectiveScopes.includes('tasks_update');
+                const hasTaskDelete = hasTaskManage || effectiveScopes.includes('tasks_delete');
+
+                // 1. TASKS: FETCH
+                if (hasTaskRead) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #7dd3fc; border-radius:14px; overflow:hidden;">
+                            <div style="background:#f0f9ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#0284c7; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/tasks</code>
+                                <span style="margin-left:auto; font-size:11px; color:#0369a1; font-weight:700;">Fetch & Search Tasks</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Returns paginated list of all active/configured tasks. Filterable by category, provider, country, or search term.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> (optional): Page number (defaults to 1)</li>
+                                    <li><code>limit</code> (optional): Items per page (defaults to 20, max 100)</li>
+                                    <li><code>search</code> or <code>q</code> (optional): Search by offerName, offerId, or provider</li>
+                                    <li><code>offerType</code> (optional): Filter e.g. 'DailyTask'</li>
+                                    <li><code>offerCategory</code> (optional): Filter e.g. 'App', 'Game', 'Web'</li>
+                                    <li><code>country</code> (optional): ISO-2 code e.g. 'IN', 'US'</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/tasks?limit=10&search=telegram" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px; border:1.5px solid #7dd3fc; border-radius:14px; overflow:hidden;">
+                            <div style="background:#f0f9ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#0284c7; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/tasks/:id</code>
+                                <span style="margin-left:auto; font-size:11px; color:#0369a1; font-weight:700;">Get Single Task</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Fetch single task details using either MongoDB <code>_id</code> or unique <code>offerId</code>.</p>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/tasks/dt_12345" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 2. TASKS: CREATE
+                if (hasTaskCreate) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #fde68a; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fffbeb; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#d97706; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/tasks</code>
+                                <span style="margin-left:auto; font-size:11px; color:#b45309; font-weight:700;">Add New Task</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Creates a new task in the app database and automatically invalidates the app cache.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Required Fields:</strong>
+                                <span style="color:#b45309; font-size:12px; font-weight:600;">offerName, imagePath</span> (offerId is auto-generated if omitted).
+                                <strong style="display:block; margin-top:8px; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X POST "${origin}/api/integrations/tasks" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "offerName": "Join Telegram Community",
+    "imagePath": "https://example.com/icon.png",
+    "clickUrl": "https://t.me/example_channel",
+    "coins": 250,
+    "payout": 2.5,
+    "provider": "DailyTask",
+    "offerType": "DailyTask",
+    "offerCategory": "Community",
+    "offerDescription": [
+      "Open Telegram app",
+      "Join channel and stay active for 24h"
+    ],
+    "countries": ["ALL"],
+    "trackingTime": 30
+  }'</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 3. TASKS: UPDATE
+                if (hasTaskUpdate) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #d8b4fe; border-radius:14px; overflow:hidden;">
+                            <div style="background:#faf5ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#7e22ce; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">PUT / PATCH</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/tasks/:id</code>
+                                <span style="margin-left:auto; font-size:11px; color:#7e22ce; font-weight:700;">Edit & Update Task</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Updates any field of an existing task by Mongo <code>_id</code> or <code>offerId</code>.</p>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X PUT "${origin}/api/integrations/tasks/dt_12345" \\
+  -H "x-api-key: ${apiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "coins": 350,
+    "offerName": "Updated Task Name",
+    "clickUrl": "https://example.com/new-link"
+  }'</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 4. TASKS: DELETE
+                if (hasTaskDelete) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #fca5a5; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fff5f5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#dc2626; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">DELETE</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/tasks/:id</code>
+                                <span style="margin-left:auto; font-size:11px; color:#b91c1c; font-weight:700;">Delete Task</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Permanently removes task from app database and refreshes app cache.</p>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X DELETE "${origin}/api/integrations/tasks/dt_12345" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 5. READ & EARN
+                if (effectiveScopes.includes('read_earn_manage') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #c7d2fe; border-radius:14px; overflow:hidden;">
+                            <div style="background:#eef2ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#4338ca; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET / POST / DELETE</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/read-earn</code>
+                                <span style="margin-left:auto; font-size:11px; color:#4338ca; font-weight:700;">Articles / Read &amp; Earn</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Manage Read &amp; Earn article URLs. Automatically clears app cache on add/delete.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">POST /read-earn JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>url</code> (required, string): Article URL e.g. <code>https://example.com/news-1</code></li>
+                                    <li><code>payout</code> (optional, number): Coins reward for reading e.g. <code>25</code></li>
+                                    <li><code>trackingTime</code> (optional, number): Required read time in seconds e.g. <code>30</code></li>
+                                    <li><code>verificationEnabled</code> (optional, boolean): Enable domain verification</li>
+                                    <li><code>verificationTitle</code> / <code>verificationDomain</code> (optional, string): Verification title &amp; domain</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Examples (List, Add, Delete):</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;"># 1. List all Read &amp; Earn URLs
+curl -X GET "${origin}/api/integrations/read-earn" -H "x-api-key: ${apiKey}"
+
+# 2. Add a new Read &amp; Earn URL
+curl -X POST "${origin}/api/integrations/read-earn" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{ "url": "https://example.com/article", "payout": 25, "trackingTime": 30 }'
+
+# 3. Delete by item _id
+curl -X DELETE "${origin}/api/integrations/read-earn/ARTICLE_ID" -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (GET 200 OK):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{ "success": true, "limits": 10, "enabled": true, "data": [ { "_id": "...", "url": "https://example.com/article", "payout": 25, "trackingTime": 30 } ] }</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 6. GIVEAWAYS
+                if (effectiveScopes.includes('giveaways_manage') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #fbcfe8; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fdf2f8; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#be185d; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET / POST / DELETE</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/giveaways</code>
+                                <span style="margin-left:auto; font-size:11px; color:#be185d; font-weight:700;">Giveaways Management</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">List, create, or delete app giveaways.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">POST /giveaways JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>title</code> (required, string): Giveaway title</li>
+                                    <li><code>giveawayId</code> (optional, string): Custom ID (auto-generated if omitted)</li>
+                                    <li><code>description</code> (optional, string): Giveaway details</li>
+                                    <li><code>image</code> (optional, string): Banner image URL</li>
+                                    <li><code>prizeCoins</code> (optional, number): Prize pool in coins (default 100)</li>
+                                    <li><code>totalSlots</code> (optional, number): Max participants (default 100)</li>
+                                    <li><code>endDate</code> (optional, ISO date string): Defaults to +7 days</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Examples (List, Create, Delete):</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;"># 1. List Giveaways
+curl -X GET "${origin}/api/integrations/giveaways" -H "x-api-key: ${apiKey}"
+
+# 2. Create Giveaway
+curl -X POST "${origin}/api/integrations/giveaways" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{ "title": "Weekend 5000 Coins Giveaway", "prizeCoins": 5000, "totalSlots": 200 }'
+
+# 3. Delete by _id or giveawayId
+curl -X DELETE "${origin}/api/integrations/giveaways/gw_12345" -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (POST 201 Created):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{ "success": true, "message": "Giveaway created", "data": { "giveawayId": "gw_...", "title": "Weekend 5000 Coins Giveaway", "prizeCoins": 5000, "status": "active" } }</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 7. PROMO CODES
+                if (effectiveScopes.includes('promo_codes_manage') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #bbf7d0; border-radius:14px; overflow:hidden;">
+                            <div style="background:#f0fdf4; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#166534; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET / POST / DELETE</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/promo-codes</code>
+                                <span style="margin-left:auto; font-size:11px; color:#166534; font-weight:700;">Promo Codes Management</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">List, create, or delete redeemable promo codes.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">POST /promo-codes JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>code</code> (required, string): Promo code (auto-uppercased) e.g. <code>BONUS100</code></li>
+                                    <li><code>reward</code> or <code>coins</code> (optional, number): Coins awarded on redeem</li>
+                                    <li><code>maxRedemptions</code> (optional, number): Max total claims (default 100)</li>
+                                    <li><code>appName</code> (optional, string): Target app name (auto-detects active app if omitted)</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Examples (List, Create, Delete):</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;"># 1. List Promo Codes
+curl -X GET "${origin}/api/integrations/promo-codes" -H "x-api-key: ${apiKey}"
+
+# 2. Create Promo Code
+curl -X POST "${origin}/api/integrations/promo-codes" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{ "code": "BONUS100", "reward": 100, "maxRedemptions": 500 }'
+
+# 3. Delete by _id or code
+curl -X DELETE "${origin}/api/integrations/promo-codes/BONUS100" -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (POST 201 Created):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{ "success": true, "message": "Promo code created", "data": { "code": "BONUS100", "reward": 100, "maxRedemptions": 500, "active": true } }</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 7.5 REFERRAL CODES / INVITE HUB SYNC
+                if (effectiveScopes.includes('referral_codes_manage') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #93c5fd; border-radius:14px; overflow:hidden;">
+                            <div style="background:#eff6ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#2563eb; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">POST / GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/referral-codes</code>
+                                <span style="margin-left:auto; font-size:11px; color:#1d4ed8; font-weight:700;">Invite Hub Sync &amp; Stats</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Registers or links a creator referral code into Promoters and fetches referral install stats.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">POST /referral-codes JSON Body:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>referCode</code> (required, string): 3–20 chars (<code>A-Z, 0-9, _, -</code>) e.g. <code>TECH100</code></li>
+                                    <li><code>creatorName</code> (optional, string): Creator display name</li>
+                                    <li><code>email</code> (optional, string): Creator email (auto-generated if omitted)</li>
+                                    <li><code>channelName</code> (optional, string): Promoter channel name</li>
+                                    <li><code>appName</code> (optional, string): Target app name</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Examples (Create/Sync &amp; Get Stats):</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;"># 1. Sync / Create Creator Referral Code
+curl -X POST "${origin}/api/integrations/referral-codes" \\
+  -H "x-api-key: ${apiKey}" -H "Content-Type: application/json" \\
+  -d '{ "creatorName": "Techy", "referCode": "TECH100", "channelName": "Techy YT" }'
+
+# 2. Fetch Referral Install Stats
+curl -X GET "${origin}/api/integrations/referral-codes/TECH100/stats" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (GET Stats 200 OK):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{ "success": true, "referCode": "TECH100", "userId": "creator_tech100_...", "totalInstalls": 42, "creatorName": "Techy" }</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 8. APP ANALYTICS
+                if (effectiveScopes.includes('app_analytics') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #b2f5ea; border-radius:14px; overflow:hidden;">
+                            <div style="background:#e6fffa; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#319795; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/app-analytics</code>
+                                <span style="margin-left:auto; font-size:11px; color:#234e52; font-weight:700;">App Overview &amp; Aggregates</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Returns overall app metrics: total users, signups today, active users today, coins/gems in circulation, and payout breakdown by status.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/app-analytics" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (200 OK):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{ "success": true, "summary": { "totalUsers": 12500, "usersRegisteredToday": 120, "activeUsersToday": 890, "coinsInCirculation": 450000, "payoutsPendingCount": 14 } }</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 9. USER DATA
+                if (effectiveScopes.includes('user_data') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #bee3f8; border-radius:14px; overflow:hidden;">
+                            <div style="background:#ebf8ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#3182ce; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/user-data</code>
+                                <span style="margin-left:auto; font-size:11px; color:#2c5282; font-weight:700;">Query User Profiles</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Queries registered user profiles (userId, displayName, email, coins, gems, isBlocked, gaid, device, signup date).</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> / <code>limit</code> (optional): Pagination (max limit 200)</li>
+                                    <li><code>userId</code> (optional, string): Filter by user <code>userId</code></li>
+                                    <li><code>gaid</code> (optional, string): Filter by Google Advertising ID</li>
+                                    <li><code>isBlocked</code> (optional, boolean): Filter <code>true</code> or <code>false</code></li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0 0 10px 0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/user-data?limit=50&page=1&isBlocked=false" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Sample Response (200 OK):</strong>
+                                <pre style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">{ "success": true, "page": 1, "limit": 50, "total": 1, "data": [ { "userId": "u_12345", "displayName": "Player", "email": "user@example.com", "coins": 500, "gems": 10, "isBlocked": false } ] }</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 10. PAYOUT HISTORY
+                if (effectiveScopes.includes('payout_history') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #feebc8; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fffaf0; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#dd6b20; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/payout-history</code>
+                                <span style="margin-left:auto; font-size:11px; color:#9c4221; font-weight:700;">Withdrawal Records</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Queries withdrawal / redemption transaction records.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> / <code>limit</code> (optional): Pagination (max limit 200)</li>
+                                    <li><code>userId</code> (optional, string): Filter by user UID</li>
+                                    <li><code>status</code> (optional, string): e.g. <code>pending</code>, <code>completed</code>, <code>rejected</code></li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/payout-history?status=pending&limit=50" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 11. REWARD HISTORY
+                if (effectiveScopes.includes('reward_history') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #fed7d7; border-radius:14px; overflow:hidden;">
+                            <div style="background:#fff5f5; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#e53e3e; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/reward-history</code>
+                                <span style="margin-left:auto; font-size:11px; color:#9b2c2c; font-weight:700;">Coin Reward Logs</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Queries user task, offer, and integration coin reward logs.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> / <code>limit</code> (optional): Pagination (max limit 200)</li>
+                                    <li><code>userId</code> (optional, string): Filter by user UID</li>
+                                    <li><code>provider</code> (optional, string): Filter by reward provider</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/reward-history?limit=20&page=1" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 12. OFFERWALL HISTORY
+                if (effectiveScopes.includes('offerwall_history') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #e2e8f0; border-radius:14px; overflow:hidden;">
+                            <div style="background:#f8fafc; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#475569; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/offerwall-history</code>
+                                <span style="margin-left:auto; font-size:11px; color:#334155; font-weight:700;">Offerwall Postbacks</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Queries third-party offerwall postback logs received by the app.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> / <code>limit</code> (optional): Pagination (max limit 200)</li>
+                                    <li><code>userId</code> (optional, string): Filter by user UID</li>
+                                    <li><code>offerId</code> (optional, string): Filter by offer ID</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/offerwall-history?limit=10" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 13. SUPER OFFER HISTORY
+                if (effectiveScopes.includes('super_offer_history') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #d8b4fe; border-radius:14px; overflow:hidden;">
+                            <div style="background:#faf5ff; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#9333ea; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/super-offer-history</code>
+                                <span style="margin-left:auto; font-size:11px; color:#6b21a8; font-weight:700;">Super Offer Proofs</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Queries Super Offer screenshot proof submissions.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> / <code>limit</code> (optional): Pagination (max limit 200)</li>
+                                    <li><code>userId</code> (optional, string): Filter by user UID</li>
+                                    <li><code>status</code> (optional, string): e.g. <code>pending</code>, <code>approved</code>, <code>rejected</code></li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/super-offer-history?status=pending&limit=20" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 14. BATTLE ARENA STATS
+                if (effectiveScopes.includes('battle_arena_stats') || effectiveScopes.includes('*')) {
+                    html += `
+                        <div style="margin-bottom: 20px; border:1.5px solid #cbd5e1; border-radius:14px; overflow:hidden;">
+                            <div style="background:#f1f5f9; padding:10px 16px; display:flex; align-items:center; gap:8px;">
+                                <span style="background:#0f172a; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">GET</span>
+                                <code style="font-size:13px; font-weight:700; color:var(--text-main);">/battle-arena-stats</code>
+                                <span style="margin-left:auto; font-size:11px; color:#334155; font-weight:700;">Battle Arena Matches</span>
+                            </div>
+                            <div style="padding:14px 16px; background:#fff; font-size:13px;">
+                                <p style="margin:0 0 10px 0; color:var(--text-secondary); line-height:1.5;">Queries Battle Arena matches, scores, and winner distributions.</p>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">Query Parameters:</strong>
+                                <ul style="margin:0 0 10px 0; padding-left:20px; color:var(--text-secondary); font-size:12px; line-height:1.6;">
+                                    <li><code>page</code> / <code>limit</code> (optional): Pagination (max limit 200)</li>
+                                    <li><code>status</code> (optional, string): Filter by match status</li>
+                                </ul>
+                                <strong style="display:block; margin-bottom:4px; font-size:12px; color:var(--text-main);">cURL Example:</strong>
+                                <pre style="background:#1e293b; color:#f8fafc; padding:10px; border-radius:8px; margin:0; overflow-x:auto; font-family:monospace; font-size:11px;">curl -X GET "${origin}/api/integrations/battle-arena-stats?limit=20" \\
+  -H "x-api-key: ${apiKey}"</pre>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            docContent.innerHTML = html;
+            docModal.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

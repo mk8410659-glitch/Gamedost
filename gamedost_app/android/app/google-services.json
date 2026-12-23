@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "500566104598",
+    "project_id": "gamedost-7c24c",
+    "storage_bucket": "gamedost-7c24c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:500566104598:android:6e9c28a1c626fe12cff337",
+        "android_client_info": {
+          "package_name": "com.gamedost.game"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "500566104598-3rm07i64lgfsl1i4vecj7jvgpldjkan2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gamedost.game",
+            "certificate_hash": "9dd8b3d30dd4a2f28d7343b0954f9d185913ed74"
+          }
+        },
+        {
+          "client_id": "500566104598-a1i8seirmo1fis0c3n5oce5lrkjl4fea.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLoYfzRpjBLaNjuWGFVMcV2rVhw7TE21E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "500566104598-a1i8seirmo1fis0c3n5oce5lrkjl4fea.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

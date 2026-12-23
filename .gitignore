@@ -1,0 +1,144 @@
+# ========================================================
+# Gitignore for Game Dost (Flutter App + Node.js Backend)
+# ========================================================
+
+# --------------------------------------------------------
+# 1. Operating System Files
+# --------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# --------------------------------------------------------
+# 2. IDE & Editor Files
+# --------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# --------------------------------------------------------
+# 3. Environment Variables & Secret Keys (CRITICAL)
+# --------------------------------------------------------
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+serviceAccountKey.json
+**/serviceAccountKey*.json
+*serviceAccountKey*.json
+*firebase*adminsdk*.json
+**/*firebase*adminsdk*.json
+*service-account*.json
+**/*service-account*.json
+secrets.json
+credentials.json
+*.pem
+*.key
+*.pfx
+*.p12
+
+# --------------------------------------------------------
+# 4. Node.js / Backend (gamedost_backend)
+# --------------------------------------------------------
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs/
+*.log
+hs_err_pid*.log
+**/hs_err_pid*.log
+uploads/
+**/uploads/
+temp/
+tmp/
+dist/
+**/dist/
+gamedost_backend/backend/keys/server_private.pem
+**/keys/*.pem
+
+# --------------------------------------------------------
+# 5. Flutter & Dart (gamedost_app)
+# --------------------------------------------------------
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins
+**/.flutter-plugins
+.flutter-plugins-dependencies
+**/.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/macos/Flutter/ephemeral/
+lib/generated_plugin_registrant.dart
+flutter_*.png
+
+# --------------------------------------------------------
+# 6. Android Platform & Gradle
+# --------------------------------------------------------
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+local.properties
+**/local.properties
+key.properties
+**/key.properties
+*.jks
+*.keystore
+**/android/captures/
+**/android/gradleBuild/
+**/android/app/build/
+**/android/app/intermediates/
+**/android/app/generated/
+**/android/app/outputs/
+**/android/app/tmp/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+.cxx/
+**/.cxx/
+
+# --------------------------------------------------------
+# 7. Releases, Zips & Scratch / Temp Folders
+# --------------------------------------------------------
+release/
+release.zip
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+scratch/
+**/scratch/

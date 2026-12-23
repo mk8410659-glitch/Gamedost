@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Notification Manager - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <style>
+        .nm-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+        .nm-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .nm-card h3 {
+            margin: 0 0 4px;
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .nm-sub {
+            margin: 0;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .nm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+        .btn-primary {
+            background: #052e1f;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .btn-sky {
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .btn-sm {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-sm.danger {
+            color: #dc2626;
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+        .cat-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 14px 0;
+        }
+        .cat-tab {
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            cursor: pointer;
+        }
+        .cat-tab.active {
+            background: #052e1f;
+            color: #fff;
+            border-color: #052e1f;
+        }
+        .nm-table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        table.nm-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .nm-table th, .nm-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+        .nm-table th {
+            background: #f8fafc;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 800;
+        }
+        .pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: capitalize;
+        }
+        .pill-morning { background: #fef3c7; color: #b45309; }
+        .pill-afternoon { background: #ffedd5; color: #c2410c; }
+        .pill-evening { background: #ede9fe; color: #6d28d9; }
+        .pill-night { background: #e0e7ff; color: #3730a3; }
+        .pill-general { background: #dcfce7; color: #166534; }
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .modal-bg.show { display: flex; }
+        .modal-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            width: 95%;
+            max-width: 520px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('partials/sidebar', { activePage: 'notification-manager' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+                    <h2>Notification Manager (Cron)</h2>
+                </div>
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home">
+                <div class="nm-wrap">
+                    <!-- HORIZONTAL 2-TAB SWITCHER -->
+                    <div style="display:flex; gap:10px; background:#ffffff; padding:8px; border-radius:14px; border:1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(15,23,42,0.03); flex-wrap:wrap;">
+                        <button type="button" id="tabBtnNormal" onclick="switchNmTab('normal')" style="flex:1; min-width:220px; padding:12px 18px; border-radius:10px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; background:#052e1f; color:#ffffff; display:flex; align-items:center; justify-content:center; gap:8px;">
+                            <i class="fa-solid fa-bell"></i> Normal Cron Notifications
+                        </button>
+                        <button type="button" id="tabBtnLink" onclick="switchNmTab('link')" style="flex:1; min-width:220px; padding:12px 18px; border-radius:10px; border:none; font-weight:800; font-size:13.5px; cursor:pointer; background:#f1f5f9; color:#334155; display:flex; align-items:center; justify-content:center; gap:8px;">
+                            <i class="fa-solid fa-link"></i> Bulk Link Notifications (Cron)
+                        </button>
+                    </div>
+
+                    <div id="nmTabNormal" style="display:grid; gap:20px;">
+                    <!-- CRON SETTINGS CARD -->
+                    <div class="nm-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <h3><i class="fa-solid fa-clock" style="color:#0284c7; margin-right:6px;"></i> Auto Push Notification Cron Settings</h3>
+                                <p class="nm-sub">Har scheduled interval par Firebase FCM (`all` topic) par time-slot ke hisab se notification bhejta hai.</p>
+                            </div>
+                            <span id="nmLastSentBadge" style="font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; background:#f1f5f9; color:#475569;">Loading...</span>
+                        </div>
+
+                        <div class="nm-grid">
+                            <div class="field">
+                                <label>Cron Status</label>
+                                <select id="nm_enabled">
+                                    <option value="true">ON (Active)</option>
+                                    <option value="false">OFF (Paused)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Quick Schedule Preset</label>
+                                <select id="nm_preset" onchange="applyCronPreset(this.value)">
+                                    <option value="0 * * * *">Every 1 Hour (0 * * * *)</option>
+                                    <option value="0 */2 * * *">Every 2 Hours (0 */2 * * *)</option>
+                                    <option value="0 */3 * * *">Every 3 Hours (0 */3 * * *)</option>
+                                    <option value="0 */4 * * *">Every 4 Hours (0 */4 * * *)</option>
+                                    <option value="0 */6 * * *">Every 6 Hours (0 */6 * * *)</option>
+                                    <option value="0 */12 * * *">Every 12 Hours (0 */12 * * *)</option>
+                                    <option value="0 9 * * *">Daily at 9 AM (0 9 * * *)</option>
+                                    <option value="custom">Custom Cron Pattern</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Cron Pattern</label>
+                                <input type="text" id="nm_pattern" value="0 */3 * * *" placeholder="0 */3 * * *" />
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px;">
+                            <button type="button" class="btn-primary" onclick="saveCronSettings()">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Cron Settings
+                            </button>
+                            <button type="button" class="btn-sky" onclick="sendNextCronNow()">
+                                <i class="fa-solid fa-paper-plane"></i> Send Next Scheduled Now
+                            </button>
+                            <span id="nmSettingsMsg" style="font-size:13px; font-weight:700;"></span>
+                        </div>
+                    </div>
+
+                    <!-- SCHEDULED NOTIFICATIONS LIST -->
+                    <div class="nm-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                            <div>
+                                <h3><i class="fa-solid fa-bell" style="color:#d97706; margin-right:6px;"></i> Scheduled Cron Notifications (<span id="nmTotalCount">0</span>)</h3>
+                                <p class="nm-sub">Morning (5-12), Afternoon (12-16), Evening (16-20), Night (20-5) &amp; General slots me rotate hone wali notifications.</p>
+                            </div>
+                            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                <input type="text" id="nmSearch" placeholder="Search title/body..." oninput="renderList()" style="padding:8px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px;" />
+                                <button type="button" class="btn-primary" onclick="openItemModal()">
+                                    <i class="fa-solid fa-plus"></i> Add Notification
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="cat-tabs">
+                            <button type="button" class="cat-tab active" onclick="setCatFilter('all', this)">All</button>
+                            <button type="button" class="cat-tab" onclick="setCatFilter('morning', this)">🌅 Morning</button>
+                            <button type="button" class="cat-tab" onclick="setCatFilter('afternoon', this)">☀️ Afternoon</button>
+                            <button type="button" class="cat-tab" onclick="setCatFilter('evening', this)">🌇 Evening</button>
+                            <button type="button" class="cat-tab" onclick="setCatFilter('night', this)">🌙 Night</button>
+                            <button type="button" class="cat-tab" onclick="setCatFilter('general', this)">⚡ General</button>
+                        </div>
+
+                        <div class="nm-table-wrap">
+                            <table class="nm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Slot / Category</th>
+                                        <th>Title &amp; Message Body</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="nmTableBody">
+                                    <tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b;">Loading notifications...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div id="nmTabLink" style="display:none; gap:20px;">
+                    <!-- SECTION 2: BULK LINK NOTIFICATIONS (CRON) -->
+                    <div class="nm-card" style="border: 1.5px solid #bae6fd;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <h3><i class="fa-solid fa-link" style="color:#0284c7; margin-right:6px;"></i> Bulk Link Notifications (Cron)</h3>
+                                <p class="nm-sub">Multiple links add karein &amp; bulk me notifications add karein. Jab dono section ON honge to 1 Normal aur 1 Link notification alternate jayegi!</p>
+                            </div>
+                            <span id="lsLastSentBadge" style="font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; background:#f1f5f9; color:#475569;">Paused</span>
+                        </div>
+
+                        <div class="nm-grid">
+                            <div class="field">
+                                <label>Link Cron Status</label>
+                                <select id="ls_enabled">
+                                    <option value="false">OFF (Paused)</option>
+                                    <option value="true">ON (Active)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Schedule Preset</label>
+                                <select id="ls_preset" onchange="if(this.value!=='custom') document.getElementById('ls_pattern').value=this.value;">
+                                    <option value="0 * * * *">Every 1 Hour (0 * * * *)</option>
+                                    <option value="0 */2 * * *">Every 2 Hours (0 */2 * * *)</option>
+                                    <option value="0 */3 * * *">Every 3 Hours (0 */3 * * *)</option>
+                                    <option value="0 */4 * * *">Every 4 Hours (0 */4 * * *)</option>
+                                    <option value="0 */6 * * *">Every 6 Hours (0 */6 * * *)</option>
+                                    <option value="0 */12 * * *">Every 12 Hours (0 */12 * * *)</option>
+                                    <option value="0 9 * * *">Daily at 9 AM (0 9 * * *)</option>
+                                    <option value="custom">Custom Cron Pattern</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Cron Pattern</label>
+                                <input type="text" id="ls_pattern" value="0 */3 * * *" placeholder="0 */3 * * *" />
+                            </div>
+                        </div>
+
+                        <div class="field" style="margin-top:14px;">
+                            <label>Multiple Links Pool (Ek link per line daalein — har notification me random 1 link pick hoga)</label>
+                            <textarea id="ls_links" rows="4" placeholder="https://example.com/offer1&#10;https://example.com/offer2&#10;https://t.me/yourchannel"></textarea>
+                        </div>
+
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+                            <button type="button" class="btn-primary" onclick="saveLinkSectionSettings()">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Link Cron &amp; Links
+                            </button>
+                            <button type="button" class="btn-sky" onclick="sendLinkNow()">
+                                <i class="fa-solid fa-paper-plane"></i> Send Link Notification Now
+                            </button>
+                            <button type="button" class="btn-sm" onclick="openBulkAddModal()" style="padding:10px 14px; font-size:13px;">
+                                <i class="fa-solid fa-layer-group" style="color:#7c3aed;"></i> Bulk Add Notifications
+                            </button>
+                            <span id="lsSettingsMsg" style="font-size:13px; font-weight:700;"></span>
+                        </div>
+
+                        <div style="margin-top:18px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <strong style="font-size:14px; color:#0f172a;">Link Notifications List (<span id="lsTotalCount">0</span>)</strong>
+                                <button type="button" class="btn-sm" onclick="openLinkItemModal()">
+                                    <i class="fa-solid fa-plus"></i> Add Single
+                                </button>
+                            </div>
+                            <div class="nm-table-wrap">
+                                <table class="nm-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Title &amp; Message Body <span style="font-weight:500; text-transform:none;">(use <code>{link}</code> or link auto-appends)</span></th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lsTableBody">
+                                        <tr><td colspan="3" style="text-align:center; padding:20px; color:#64748b;">No link notifications added yet.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- BULK ADD LINK NOTIFICATIONS MODAL -->
+    <div class="modal-bg" id="bulkAddModalBg" onclick="if(event.target===this) closeBulkAddModal()">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="margin:0; font-size:17px; font-weight:800;"><i class="fa-solid fa-layer-group" style="color:#7c3aed; margin-right:6px;"></i> Bulk Add Link Notifications</h3>
+                <button type="button" class="btn-sm" onclick="closeBulkAddModal()">&times;</button>
+            </div>
+            <p style="font-size:12.5px; color:#64748b; margin:0 0 10px;">Har line me <b>Title | Message Body</b> ya <b>Title | Message Body | Button Text</b> likhein (<code>{link}</code> optional hai):</p>
+            <div class="field" style="margin-bottom:14px;">
+                <textarea id="bulk_text" rows="7" placeholder="Special Loot Offer! 🔥 | Click here to claim bonus: {link}&#10;New Task Live! ⚡ | Complete fast and earn extra coins! {link}&#10;Join Telegram! 🎁 | Get daily promo codes here: {link}"></textarea>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" class="btn-sm" onclick="closeBulkAddModal()">Cancel</button>
+                <button type="button" class="btn-primary" onclick="submitBulkAdd()">
+                    <i class="fa-solid fa-plus"></i> Add All Notifications
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SINGLE LINK NOTIFICATION MODAL -->
+    <div class="modal-bg" id="lsItemModalBg" onclick="if(event.target===this) closeLinkItemModal()">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 id="lsItemModalTitle" style="margin:0; font-size:17px; font-weight:800;">Add Link Notification</h3>
+                <button type="button" class="btn-sm" onclick="closeLinkItemModal()">&times;</button>
+            </div>
+            <input type="hidden" id="ls_item_id" />
+            <div class="field" style="margin-bottom:12px;">
+                <label>Notification Title *</label>
+                <input type="text" id="ls_item_title" placeholder="e.g. Special Loot Alert! 🔥" />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+                <label>Notification Body * <span style="font-weight:500; color:#64748b;">({link} optional)</span></label>
+                <textarea id="ls_item_body" rows="3" placeholder="Tap to claim now: {link}"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+                <label>Button Text (Optional)</label>
+                <input type="text" id="ls_item_buttonText" placeholder="e.g. Claim Now, Open Link" />
+            </div>
+            <div class="field" style="margin-bottom:16px;">
+                <label>Status</label>
+                <select id="ls_item_enabled">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                </select>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" class="btn-sm" onclick="closeLinkItemModal()">Cancel</button>
+                <button type="button" class="btn-primary" onclick="saveLinkItem()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD / EDIT NOTIFICATION MODAL -->
+    <div class="modal-bg" id="nmModalBg" onclick="if(event.target===this) closeItemModal()">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 id="nmModalTitle" style="margin:0; font-size:17px; font-weight:800;">Add Notification</h3>
+                <button type="button" class="btn-sm" onclick="closeItemModal()">&times;</button>
+            </div>
+            <input type="hidden" id="item_id" />
+            <div class="field" style="margin-bottom:12px;">
+                <label>Time Slot / Category</label>
+                <select id="item_category">
+                    <option value="general">General (All Time Slots)</option>
+                    <option value="morning">Morning (5 AM - 12 PM)</option>
+                    <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                    <option value="evening">Evening (4 PM - 8 PM)</option>
+                    <option value="night">Night (8 PM - 5 AM)</option>
+                </select>
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+                <label>Notification Title *</label>
+                <input type="text" id="item_title" placeholder="e.g. Morning Arrow Wave! 🎮" />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+                <label>Notification Body *</label>
+                <textarea id="item_body" rows="3" placeholder="e.g. Play Arrow Wave and win gems!"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:16px;">
+                <label>Status</label>
+                <select id="item_enabled">
+                    <option value="true">Enabled (Active in Cron)</option>
+                    <option value="false">Disabled (Paused)</option>
+                </select>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" class="btn-sm" onclick="closeItemModal()">Cancel</button>
+                <button type="button" class="btn-primary" onclick="saveItem()">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Notification
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        let allItems = [];
+        let activeCat = 'all';
+
+        function switchNmTab(tab) {
+            const normalPanel = document.getElementById('nmTabNormal');
+            const linkPanel = document.getElementById('nmTabLink');
+            const btnNormal = document.getElementById('tabBtnNormal');
+            const btnLink = document.getElementById('tabBtnLink');
+            if (tab === 'link') {
+                normalPanel.style.display = 'none';
+                linkPanel.style.display = 'grid';
+                btnLink.style.background = '#0284c7';
+                btnLink.style.color = '#ffffff';
+                btnNormal.style.background = '#f1f5f9';
+                btnNormal.style.color = '#334155';
+            } else {
+                normalPanel.style.display = 'grid';
+                linkPanel.style.display = 'none';
+                btnNormal.style.background = '#052e1f';
+                btnNormal.style.color = '#ffffff';
+                btnLink.style.background = '#f1f5f9';
+                btnLink.style.color = '#334155';
+            }
+        }
+
+        function applyCronPreset(val) {
+            if (val !== 'custom') {
+                document.getElementById('nm_pattern').value = val;
+            }
+        }
+
+        function setCatFilter(cat, btn) {
+            activeCat = cat;
+            document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderList();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        async function loadNotificationManager() {
+            try {
+                const res = await fetch('/api/notification-manager/config');
+                const data = await res.json();
+                if (!data.success || !data.config) return;
+                const c = data.config;
+
+                document.getElementById('nm_enabled').value = c.enabled === false ? 'false' : 'true';
+                const pat = c.cronPattern || '0 */3 * * *';
+                document.getElementById('nm_pattern').value = pat;
+                const presetEl = document.getElementById('nm_preset');
+                const hasPreset = Array.from(presetEl.options).some(o => o.value === pat);
+                presetEl.value = hasPreset ? pat : 'custom';
+
+                const badge = document.getElementById('nmLastSentBadge');
+                if (badge) {
+                    if (c.lastSentAt) {
+                        const dt = new Date(c.lastSentAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' });
+                        badge.textContent = `Last: ${c.lastSentTitle || 'Sent'} (${dt})`;
+                        badge.style.background = '#dcfce7';
+                        badge.style.color = '#166534';
+                    } else {
+                        badge.textContent = c.enabled === false ? 'Cron Paused' : 'Cron Active';
+                    }
+                }
+
+                allItems = Array.isArray(c.notifications) ? c.notifications : [];
+                renderList();
+
+                // Section 2: Link Notifications
+                const ls = c.linkSection || {};
+                document.getElementById('ls_enabled').value = ls.enabled === true ? 'true' : 'false';
+                const lsPat = ls.cronPattern || '0 */3 * * *';
+                document.getElementById('ls_pattern').value = lsPat;
+                const lsPresetEl = document.getElementById('ls_preset');
+                const lsHasPreset = Array.from(lsPresetEl.options).some(o => o.value === lsPat);
+                lsPresetEl.value = lsHasPreset ? lsPat : 'custom';
+                document.getElementById('ls_links').value = Array.isArray(ls.links) ? ls.links.join('\n') : '';
+
+                const lsBadge = document.getElementById('lsLastSentBadge');
+                if (lsBadge) {
+                    if (ls.lastSentAt) {
+                        const dt = new Date(ls.lastSentAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' });
+                        lsBadge.textContent = `Last: ${ls.lastSentTitle || 'Sent'} (${dt})`;
+                        lsBadge.style.background = '#dcfce7';
+                        lsBadge.style.color = '#166534';
+                    } else {
+                        lsBadge.textContent = ls.enabled ? 'Link Cron Active' : 'Link Cron Paused';
+                        lsBadge.style.background = ls.enabled ? '#dcfce7' : '#f1f5f9';
+                        lsBadge.style.color = ls.enabled ? '#166534' : '#475569';
+                    }
+                }
+
+                linkItems = Array.isArray(ls.notifications) ? ls.notifications : [];
+                renderLinkList();
+            } catch (_) {}
+        }
+
+        let linkItems = [];
+
+        function renderLinkList() {
+            const tbody = document.getElementById('lsTableBody');
+            document.getElementById('lsTotalCount').textContent = linkItems.length;
+            if (!linkItems.length) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:20px; color:#64748b;">No link notifications added yet. Click "Bulk Add Notifications" to add!</td></tr>';
+                return;
+            }
+            tbody.innerHTML = linkItems.map(item => `
+                <tr>
+                    <td>
+                        <div style="font-weight:800; color:#0f172a; margin-bottom:3px;">${escapeHtml(item.title)}</div>
+                        <div style="font-size:12.5px; color:#475569;">${escapeHtml(item.body)}</div>
+                        ${item.buttonText ? `<div style="margin-top:5px;"><span class="pill" style="background:#e0f2fe; color:#0369a1;"><i class="fa-solid fa-hand-pointer"></i> ${escapeHtml(item.buttonText)}</span></div>` : ''}
+                    </td>
+                    <td>
+                        <span class="pill" style="background:${item.enabled !== false ? '#dcfce7' : '#fee2e2'}; color:${item.enabled !== false ? '#166534' : '#991b1b'};">
+                            ${item.enabled !== false ? 'Active' : 'Paused'}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn-sm" onclick="sendLinkNow('${item._id}')" title="Send This Now">
+                                <i class="fa-solid fa-paper-plane" style="color:#0284c7;"></i>
+                            </button>
+                            <button type="button" class="btn-sm" onclick="openLinkItemModal('${item._id}')" title="Edit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button type="button" class="btn-sm danger" onclick="deleteLinkItem('${item._id}')" title="Delete">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function saveLinkSectionSettings() {
+            const msg = document.getElementById('lsSettingsMsg');
+            msg.textContent = 'Saving...';
+            msg.style.color = '#64748b';
+            try {
+                const res = await fetch('/api/notification-manager/link-section/save-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        enabled: document.getElementById('ls_enabled').value === 'true',
+                        cronPattern: document.getElementById('ls_pattern').value.trim(),
+                        linksText: document.getElementById('ls_links').value,
+                    })
+                });
+                const data = await res.json();
+                msg.textContent = data.message || (data.success ? 'Saved!' : 'Error');
+                msg.style.color = data.success ? '#16a34a' : '#dc2626';
+                if (data.success) loadNotificationManager();
+            } catch (_) {
+                msg.textContent = 'Failed to save link settings.';
+                msg.style.color = '#dc2626';
+            }
+        }
+
+        async function sendLinkNow(itemId = '') {
+            if (itemId && !confirm('Send this link notification to all users right now?')) return;
+            const msg = document.getElementById('lsSettingsMsg');
+            msg.textContent = 'Sending link notification...';
+            msg.style.color = '#64748b';
+            try {
+                const res = await fetch('/api/notification-manager/link-section/send-now', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(itemId ? { itemId } : {})
+                });
+                const data = await res.json();
+                msg.textContent = data.message || (data.success ? 'Sent!' : 'Failed');
+                msg.style.color = data.success ? '#16a34a' : '#dc2626';
+                if (data.success) loadNotificationManager();
+            } catch (_) {
+                msg.textContent = 'Failed to send.';
+                msg.style.color = '#dc2626';
+            }
+        }
+
+        function openBulkAddModal() {
+            document.getElementById('bulk_text').value = '';
+            document.getElementById('bulkAddModalBg').classList.add('show');
+        }
+        function closeBulkAddModal() {
+            document.getElementById('bulkAddModalBg').classList.remove('show');
+        }
+        async function submitBulkAdd() {
+            const bulkText = document.getElementById('bulk_text').value.trim();
+            if (!bulkText) { alert('Please enter at least one notification.'); return; }
+            const res = await fetch('/api/notification-manager/link-section/bulk-add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ bulkText })
+            });
+            const data = await res.json();
+            if (data.success) {
+                closeBulkAddModal();
+                loadNotificationManager();
+            } else {
+                alert(data.message || 'Failed to add');
+            }
+        }
+
+        function openLinkItemModal(id = '') {
+            document.getElementById('ls_item_id').value = id || '';
+            if (id) {
+                const item = linkItems.find(x => String(x._id) === String(id));
+                if (!item) return;
+                document.getElementById('lsItemModalTitle').textContent = 'Edit Link Notification';
+                document.getElementById('ls_item_title').value = item.title || '';
+                document.getElementById('ls_item_body').value = item.body || '';
+                document.getElementById('ls_item_buttonText').value = item.buttonText || '';
+                document.getElementById('ls_item_enabled').value = item.enabled === false ? 'false' : 'true';
+            } else {
+                document.getElementById('lsItemModalTitle').textContent = 'Add Link Notification';
+                document.getElementById('ls_item_title').value = '';
+                document.getElementById('ls_item_body').value = '';
+                document.getElementById('ls_item_buttonText').value = '';
+                document.getElementById('ls_item_enabled').value = 'true';
+            }
+            document.getElementById('lsItemModalBg').classList.add('show');
+        }
+        function closeLinkItemModal() {
+            document.getElementById('lsItemModalBg').classList.remove('show');
+        }
+        async function saveLinkItem() {
+            const id = document.getElementById('ls_item_id').value.trim();
+            const title = document.getElementById('ls_item_title').value.trim();
+            const body = document.getElementById('ls_item_body').value.trim();
+            const buttonText = document.getElementById('ls_item_buttonText').value.trim();
+            const enabled = document.getElementById('ls_item_enabled').value === 'true';
+            if (!title || !body) { alert('Title and Body are required.'); return; }
+            const res = await fetch('/api/notification-manager/link-section/save-item', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, title, body, buttonText, enabled })
+            });
+            const data = await res.json();
+            if (data.success) {
+                closeLinkItemModal();
+                loadNotificationManager();
+            } else {
+                alert(data.message || 'Failed to save.');
+            }
+        }
+        async function deleteLinkItem(id) {
+            if (!confirm('Delete this link notification?')) return;
+            const res = await fetch('/api/notification-manager/link-section/delete-item', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id })
+            });
+            const data = await res.json();
+            if (data.success) loadNotificationManager();
+        }
+
+        function renderList() {
+            const tbody = document.getElementById('nmTableBody');
+            const q = (document.getElementById('nmSearch')?.value || '').trim().toLowerCase();
+            const filtered = allItems.filter(item => {
+                if (activeCat !== 'all' && item.category !== activeCat) return false;
+                if (q && !String(item.title || '').toLowerCase().includes(q) && !String(item.body || '').toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            document.getElementById('nmTotalCount').textContent = filtered.length;
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b;">No notifications found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr>
+                    <td><span class="pill pill-${escapeHtml(item.category || 'general')}">${escapeHtml(item.category || 'general')}</span></td>
+                    <td>
+                        <div style="font-weight:800; color:#0f172a; margin-bottom:3px;">${escapeHtml(item.title)}</div>
+                        <div style="font-size:12.5px; color:#475569;">${escapeHtml(item.body)}</div>
+                        ${item.buttonText ? `<div style="margin-top:5px;"><span class="pill" style="background:#e0f2fe; color:#0369a1;"><i class="fa-solid fa-hand-pointer"></i> ${escapeHtml(item.buttonText)}</span></div>` : ''}
+                    </td>
+                    <td>
+                        <span class="pill" style="background:${item.enabled !== false ? '#dcfce7' : '#fee2e2'}; color:${item.enabled !== false ? '#166534' : '#991b1b'};">
+                            ${item.enabled !== false ? 'Active' : 'Paused'}
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn-sm" onclick="sendItemNow('${item._id}')" title="Send This Now">
+                                <i class="fa-solid fa-paper-plane" style="color:#0284c7;"></i>
+                            </button>
+                            <button type="button" class="btn-sm" onclick="openItemModal('${item._id}')" title="Edit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button type="button" class="btn-sm danger" onclick="deleteItem('${item._id}')" title="Delete">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function saveCronSettings() {
+            const msg = document.getElementById('nmSettingsMsg');
+            msg.textContent = 'Saving...';
+            msg.style.color = '#64748b';
+            try {
+                const res = await fetch('/api/notification-manager/save-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        enabled: document.getElementById('nm_enabled').value === 'true',
+                        cronPattern: document.getElementById('nm_pattern').value.trim(),
+                    })
+                });
+                const data = await res.json();
+                msg.textContent = data.message || (data.success ? 'Saved!' : 'Error');
+                msg.style.color = data.success ? '#16a34a' : '#dc2626';
+                if (data.success) loadNotificationManager();
+            } catch (_) {
+                msg.textContent = 'Failed to save cron settings.';
+                msg.style.color = '#dc2626';
+            }
+        }
+
+        async function sendNextCronNow() {
+            const msg = document.getElementById('nmSettingsMsg');
+            msg.textContent = 'Sending notification...';
+            msg.style.color = '#64748b';
+            try {
+                const res = await fetch('/api/notification-manager/send-now', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await res.json();
+                msg.textContent = data.message || (data.success ? 'Sent!' : 'Failed');
+                msg.style.color = data.success ? '#16a34a' : '#dc2626';
+                if (data.success) loadNotificationManager();
+            } catch (_) {
+                msg.textContent = 'Failed to send.';
+                msg.style.color = '#dc2626';
+            }
+        }
+
+        async function sendItemNow(id) {
+            if (!confirm('Send this push notification to all users right now?')) return;
+            const msg = document.getElementById('nmSettingsMsg');
+            msg.textContent = 'Sending selected notification...';
+            try {
+                const res = await fetch('/api/notification-manager/send-now', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ itemId: id })
+                });
+                const data = await res.json();
+                msg.textContent = data.message || (data.success ? 'Sent!' : 'Failed');
+                msg.style.color = data.success ? '#16a34a' : '#dc2626';
+                if (data.success) loadNotificationManager();
+            } catch (_) {}
+        }
+
+        function openItemModal(id = '') {
+            document.getElementById('item_id').value = id || '';
+            if (id) {
+                const item = allItems.find(x => String(x._id) === String(id));
+                if (!item) return;
+                document.getElementById('nmModalTitle').textContent = 'Edit Notification';
+                document.getElementById('item_category').value = item.category || 'general';
+                document.getElementById('item_title').value = item.title || '';
+                document.getElementById('item_body').value = item.body || '';
+                document.getElementById('item_enabled').value = item.enabled === false ? 'false' : 'true';
+            } else {
+                document.getElementById('nmModalTitle').textContent = 'Add Notification';
+                document.getElementById('item_category').value = 'general';
+                document.getElementById('item_title').value = '';
+                document.getElementById('item_body').value = '';
+                document.getElementById('item_enabled').value = 'true';
+            }
+            document.getElementById('nmModalBg').classList.add('show');
+        }
+
+        function closeItemModal() {
+            document.getElementById('nmModalBg').classList.remove('show');
+        }
+
+        async function saveItem() {
+            const id = document.getElementById('item_id').value.trim();
+            const category = document.getElementById('item_category').value;
+            const title = document.getElementById('item_title').value.trim();
+            const body = document.getElementById('item_body').value.trim();
+            const enabled = document.getElementById('item_enabled').value === 'true';
+            if (!title || !body) {
+                alert('Title and Body are required.');
+                return;
+            }
+            try {
+                const res = await fetch('/api/notification-manager/save-item', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, category, title, body, enabled })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeItemModal();
+                    loadNotificationManager();
+                } else {
+                    alert(data.message || 'Failed to save notification.');
+                }
+            } catch (_) {
+                alert('Failed to save notification.');
+            }
+        }
+
+        async function deleteItem(id) {
+            if (!confirm('Delete this notification from cron rotation?')) return;
+            try {
+                const res = await fetch('/api/notification-manager/delete-item', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+                const data = await res.json();
+                if (data.success) loadNotificationManager();
+            } catch (_) {}
+        }
+
+        loadNotificationManager();
+    </script>
+</body>
+
+</html>

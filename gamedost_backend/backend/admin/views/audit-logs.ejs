@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Audit Logs - Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --primary: #052e1f;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); }
+        .glass-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .table-container {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: auto;
+            margin-top: 16px;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        th {
+            background: #052e1f;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-align: left;
+        }
+        .btn-edit-sm {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-edit-sm:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-delete-sm {
+            background: #fff1f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .form-control {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            font-weight: 600;
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            display: none;
+            z-index: 1000000;
+        }
+        .toast.success { background-color: #16a34a; display: block; }
+        .toast.error { background-color: #dc2626; display: block; }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div id="toast" class="toast"></div>
+
+    <div class="dashboard-shell">
+        <%- include('partials/sidebar', { activePage: 'audit-logs' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left" style="display: flex; align-items: center; gap: 12px; white-space: nowrap;">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+                    <h2 style="margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap;">Admin Audit Logs</h2>
+                </div>
+
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home">
+                <section class="glass-card" id="audit-logs-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+                        <div>
+                            <h2 style="margin: 0 0 4px 0; font-size: 20px; font-weight: 800; color: #052e1f;">Admin Audit Logs</h2>
+                            <p style="color: var(--muted); font-size: 13px; margin: 0;">Tracks all real changes made across the admin panel (who, what, when)</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <input type="text" id="audit-search-input" class="form-control" style="width: 240px; padding: 8px 12px; font-size: 13px;" placeholder="Search admin, action, route..." onkeydown="if(event.key==='Enter') loadAuditLogs(1)">
+                            <button type="button" class="btn-edit-sm" onclick="loadAuditLogs(1)">Search</button>
+                            <button type="button" class="btn-edit-sm" onclick="document.getElementById('audit-search-input').value=''; loadAuditLogs(1)">Refresh</button>
+                            <button type="button" class="btn-delete-sm" onclick="clearAuditLogs()">Clear Logs</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time (IST)</th>
+                                    <th>Admin</th>
+                                    <th>Action & Route</th>
+                                    <th>Change Details</th>
+                                    <th>Status & IP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-logs-tbody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--muted); padding: 24px; font-weight: 600;">Loading audit logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="audit-logs-pagination" style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 12.5px; color: var(--muted); font-weight: 600;">
+                        <span id="audit-logs-summary">Showing 0 logs</span>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button type="button" id="audit-prev-btn" class="btn-edit-sm" onclick="loadAuditLogs(currentAuditPage - 1)" disabled>← Prev</button>
+                            <span id="audit-page-label">Page 1 / 1</span>
+                            <button type="button" id="audit-next-btn" class="btn-edit-sm" onclick="loadAuditLogs(currentAuditPage + 1)" disabled>Next →</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        let currentAuditPage = 1;
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.className = 'toast ' + type;
+            setTimeout(() => { toast.className = 'toast'; }, 3000);
+        }
+
+        function escapeAuditHtml(val) {
+            return String(val || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatAuditDetails(details) {
+            if (!details || typeof details !== 'object' || Object.keys(details).length === 0) {
+                return '<span style="color: var(--muted); font-style: italic;">No payload</span>';
+            }
+            const jsonStr = JSON.stringify(details.body || details, null, 0);
+            const preview = jsonStr.length > 140 ? jsonStr.slice(0, 140) + '...' : jsonStr;
+            return `<details style="cursor: pointer;"><summary style="font-size: 12px; color: #334155; font-weight: 600;">${escapeAuditHtml(preview)}</summary><pre style="margin: 6px 0 0 0; padding: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 11px; max-width: 380px; overflow-x: auto; white-space: pre-wrap;">${escapeAuditHtml(JSON.stringify(details, null, 2))}</pre></details>`;
+        }
+
+        async function loadAuditLogs(page = 1) {
+            currentAuditPage = Math.max(1, page);
+            const tbody = document.getElementById('audit-logs-tbody');
+            const search = String(document.getElementById('audit-search-input')?.value || '').trim();
+            if (!tbody) return;
+
+            try {
+                const res = await fetch(`/admin-manager/audit-logs?page=${currentAuditPage}&limit=25&search=${encodeURIComponent(search)}`);
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Failed to load logs');
+
+                const logs = Array.isArray(data.logs) ? data.logs : [];
+                if (logs.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--muted); padding: 24px; font-weight: 600;">No audit logs found yet.</td></tr>';
+                } else {
+                    tbody.innerHTML = logs.map(log => {
+                        const istTime = log.createdAt ? new Date(log.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'N/A';
+                        const statusOk = Number(log.statusCode) < 400;
+                        const statusBadge = `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${statusOk ? '#dcfce7' : '#fee2e2'};color:${statusOk ? '#15803d' : '#b91c1c'};">${escapeAuditHtml(log.statusCode || 200)}</span>`;
+                        return `
+                            <tr>
+                                <td style="white-space: nowrap; font-size: 12px; color: var(--muted); font-weight: 600;">${escapeAuditHtml(istTime)}</td>
+                                <td>
+                                    <div style="font-weight: 700; color: #0f172a;">${escapeAuditHtml(log.adminName)}</div>
+                                    <div style="font-size: 11.5px; color: var(--muted);">${escapeAuditHtml(log.adminEmail)}</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 700; color: #052e1f;">${escapeAuditHtml(log.action)}</div>
+                                    <div style="font-size: 11.5px; color: #64748b; font-family: monospace;">${escapeAuditHtml(log.method)} ${escapeAuditHtml(log.path)}</div>
+                                </td>
+                                <td>${formatAuditDetails(log.details)}</td>
+                                <td>
+                                    ${statusBadge}
+                                    <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">${escapeAuditHtml(log.ipAddress || '-')}</div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                const total = Number(data.total || 0);
+                const totalPages = Number(data.totalPages || 1);
+                document.getElementById('audit-logs-summary').textContent = `Total: ${total} log(s)`;
+                document.getElementById('audit-page-label').textContent = `Page ${currentAuditPage} / ${totalPages}`;
+                document.getElementById('audit-prev-btn').disabled = currentAuditPage <= 1;
+                document.getElementById('audit-next-btn').disabled = currentAuditPage >= totalPages;
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #dc2626; padding: 24px; font-weight: 600;">${escapeAuditHtml(err.message)}</td></tr>`;
+            }
+        }
+
+        async function clearAuditLogs() {
+            if (!confirm('Are you sure you want to clear all admin audit logs?')) return;
+            try {
+                const res = await fetch('/admin-manager/audit-logs/clear', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Audit logs cleared.');
+                    loadAuditLogs(1);
+                } else {
+                    showToast(data.message || 'Failed to clear logs.', 'error');
+                }
+            } catch (_) {
+                showToast('Failed to clear logs.', 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => loadAuditLogs(1));
+    </script>
+</body>
+
+</html>

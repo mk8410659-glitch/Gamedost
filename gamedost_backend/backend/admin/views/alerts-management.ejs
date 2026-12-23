@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Alerts Management - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <style>
+        .alerts-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+        .alert-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .alert-card h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .alert-card p.sub {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        .field label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            box-sizing: border-box;
+        }
+        .alert-toggle-row {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+            margin-bottom: 12px;
+        }
+        .alert-toggle-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .tpl-toggle-btn {
+            margin-top: 8px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tpl-box {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .tpl-box textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12.5px;
+            line-height: 1.45;
+            box-sizing: border-box;
+            background: #ffffff;
+        }
+        .tpl-hint {
+            font-size: 11.5px;
+            color: #64748b;
+            margin-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .alert-toggle-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .alert-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .alert-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .alert-desc {
+            font-size: 12.5px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .25s;
+            border-radius: 26px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .25s;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        input:checked + .slider {
+            background-color: #16a34a;
+        }
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+        .btn-primary {
+            background: #052e1f;
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary {
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('partials/sidebar', { activePage: 'alerts-management' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()">☰</button>
+                    <h2>Alerts Management</h2>
+                </div>
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="container dashboard-home">
+                <div class="alerts-wrap">
+                    <div class="alert-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                            <div>
+                                <h3><i class="fa-brands fa-telegram" style="color:#0284c7; margin-right:6px;"></i> Telegram Group / Channel Connection</h3>
+                                <p class="sub" style="margin-bottom:0;">Admin events hone par isi Telegram group/channel me formatted alert jayega.</p>
+                            </div>
+                            <span id="lastAlertBadge" class="status-pill">No alerts sent yet</span>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Telegram Bot Token</label>
+                                <input type="text" id="tg_botToken" placeholder="7646965799:AAE..." />
+                            </div>
+                            <div class="field">
+                                <label>Telegram Group / Channel Chat ID</label>
+                                <input type="text" id="tg_chatId" placeholder="-1002545180792 or @channel" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-card">
+                        <h3><i class="fa-solid fa-bell" style="color:#d97706; margin-right:6px;"></i> Event Alert Triggers (ON / OFF)</h3>
+                        <p class="sub">Jis event ka toggle ON rahega, woh hone par turant Telegram group me decorated alert message bheja jayega.</p>
+
+                        <div class="alert-toggle-row">
+                            <div class="alert-toggle-top">
+                                <div class="alert-toggle-info">
+                                    <div class="alert-icon" style="background:#eef2ff; color:#4f46e5;">
+                                        <i class="fa-solid fa-list-check"></i>
+                                    </div>
+                                    <div>
+                                        <div class="alert-title">New Daily Task Added</div>
+                                        <div class="alert-desc">Jab naya Daily Task add hoga, task name, coins reward, category, package aur country ke saath alert bhejega.</div>
+                                        <button type="button" class="tpl-toggle-btn" onclick="toggleTplBox('dailyTaskAdded')">
+                                            <i class="fa-solid fa-code"></i> Customize HTML Template
+                                        </button>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="al_dailyTaskAdded">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="tpl-box" id="tplBox_dailyTaskAdded">
+                                <textarea id="tpl_dailyTaskAdded" rows="7"></textarea>
+                                <div class="tpl-hint">
+                                    <span>Placeholders: <code>{taskName}</code> <code>{coins}</code> <code>{category}</code> <code>{package}</code> <code>{countries}</code> <code>{status}</code> <code>{time}</code> | HTML: <code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;code&gt;</code> <code>&lt;a href=""&gt;</code></span>
+                                    <button type="button" class="tpl-toggle-btn" style="margin-top:0;" onclick="resetTpl('dailyTaskAdded')">Reset Default</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-toggle-row">
+                            <div class="alert-toggle-top">
+                                <div class="alert-toggle-info">
+                                    <div class="alert-icon" style="background:#ecfdf5; color:#16a34a;">
+                                        <i class="fa-solid fa-money-check-dollar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="alert-title">All Pending Payments Cleared</div>
+                                        <div class="alert-desc">Jab saare pending payouts approve/reject hokar queue 0 ho jayegi, tab completion alert bhejega.</div>
+                                        <button type="button" class="tpl-toggle-btn" onclick="toggleTplBox('pendingPaymentsCleared')">
+                                            <i class="fa-solid fa-code"></i> Customize HTML Template
+                                        </button>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="al_pendingPaymentsCleared">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="tpl-box" id="tplBox_pendingPaymentsCleared">
+                                <textarea id="tpl_pendingPaymentsCleared" rows="6"></textarea>
+                                <div class="tpl-hint">
+                                    <span>Placeholders: <code>{action}</code> <code>{time}</code> | HTML: <code>&lt;b&gt;</code> <code>&lt;i&gt;</code> <code>&lt;code&gt;</code> <code>&lt;a href=""&gt;</code></span>
+                                    <button type="button" class="tpl-toggle-btn" style="margin-top:0;" onclick="resetTpl('pendingPaymentsCleared')">Reset Default</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-toggle-row">
+                            <div class="alert-toggle-top">
+                                <div class="alert-toggle-info">
+                                    <div class="alert-icon" style="background:#fef2f2; color:#dc2626;">
+                                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                                    </div>
+                                    <div>
+                                        <div class="alert-title">Maintenance Mode ON / OFF</div>
+                                        <div class="alert-desc">App Settings se Maintenance Mode ON ya OFF karne par live status alert bhejega.</div>
+                                        <button type="button" class="tpl-toggle-btn" onclick="toggleTplBox('maintenanceToggled')">
+                                            <i class="fa-solid fa-code"></i> Customize HTML Template
+                                        </button>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="al_maintenanceToggled">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="tpl-box" id="tplBox_maintenanceToggled">
+                                <textarea id="tpl_maintenanceToggled" rows="6"></textarea>
+                                <div class="tpl-hint">
+                                    <span>Placeholders: <code>{statusBadge}</code> <code>{statusText}</code> <code>{excludedCount}</code> <code>{completedAt}</code> <code>{time}</code> | HTML supported</span>
+                                    <button type="button" class="tpl-toggle-btn" style="margin-top:0;" onclick="resetTpl('maintenanceToggled')">Reset Default</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert-toggle-row" style="margin-bottom:18px;">
+                            <div class="alert-toggle-top">
+                                <div class="alert-toggle-info">
+                                    <div class="alert-icon" style="background:#fffbeb; color:#d97706;">
+                                        <i class="fa-solid fa-rocket"></i>
+                                    </div>
+                                    <div>
+                                        <div class="alert-title">New App Update Published</div>
+                                        <div class="alert-desc">Jab App Version ya Build Number update kiya jayega, version details ke saath alert bhejega.</div>
+                                        <button type="button" class="tpl-toggle-btn" onclick="toggleTplBox('appUpdatePublished')">
+                                            <i class="fa-solid fa-code"></i> Customize HTML Template
+                                        </button>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="al_appUpdatePublished">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="tpl-box" id="tplBox_appUpdatePublished">
+                                <textarea id="tpl_appUpdatePublished" rows="6"></textarea>
+                                <div class="tpl-hint">
+                                    <span>Placeholders: <code>{version}</code> <code>{buildNumber}</code> <code>{message}</code> <code>{time}</code> | HTML: <code>&lt;b&gt;</code> <code>&lt;code&gt;</code> <code>&lt;a href=""&gt;</code></span>
+                                    <button type="button" class="tpl-toggle-btn" style="margin-top:0;" onclick="resetTpl('appUpdatePublished')">Reset Default</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" class="btn-primary" onclick="saveAlertsConfig()">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Alert Settings
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="sendTestAlert()">
+                                <i class="fa-solid fa-paper-plane"></i> Send Test Alert
+                            </button>
+                            <span id="alertSaveMsg" style="font-size:13px; font-weight:700;"></span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        let defaultAlertTemplates = {};
+
+        function toggleTplBox(key) {
+            const el = document.getElementById('tplBox_' + key);
+            if (!el) return;
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function resetTpl(key) {
+            const ta = document.getElementById('tpl_' + key);
+            if (ta && defaultAlertTemplates[key]) {
+                ta.value = defaultAlertTemplates[key];
+            }
+        }
+
+        async function loadAlertsConfig() {
+            try {
+                const res = await fetch('/api/alerts-config');
+                const data = await res.json();
+                if (!data.success || !data.config) return;
+                const c = data.config;
+                defaultAlertTemplates = data.defaultTemplates || {};
+                document.getElementById('tg_botToken').value = c.telegramBotToken || '';
+                document.getElementById('tg_chatId').value = c.telegramChatId || '';
+                const a = c.alerts || {};
+                document.getElementById('al_dailyTaskAdded').checked = Boolean(a.dailyTaskAdded);
+                document.getElementById('al_pendingPaymentsCleared').checked = Boolean(a.pendingPaymentsCleared);
+                document.getElementById('al_maintenanceToggled').checked = Boolean(a.maintenanceToggled);
+                document.getElementById('al_appUpdatePublished').checked = Boolean(a.appUpdatePublished);
+
+                const t = c.templates || {};
+                ['dailyTaskAdded', 'pendingPaymentsCleared', 'maintenanceToggled', 'appUpdatePublished'].forEach(k => {
+                    const ta = document.getElementById('tpl_' + k);
+                    if (ta) ta.value = (t[k] && t[k].trim()) ? t[k] : (defaultAlertTemplates[k] || '');
+                });
+
+                const badge = document.getElementById('lastAlertBadge');
+                if (badge && c.lastAlertAt) {
+                    const dt = new Date(c.lastAlertAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' });
+                    badge.textContent = `Last (${c.lastAlertType || 'alert'}): ${c.lastAlertStatus || 'ok'} • ${dt}`;
+                    badge.style.background = c.lastAlertStatus === 'success' ? '#dcfce7' : '#fee2e2';
+                    badge.style.color = c.lastAlertStatus === 'success' ? '#166534' : '#991b1b';
+                }
+            } catch (_) {}
+        }
+
+        async function saveAlertsConfig() {
+            const msgEl = document.getElementById('alertSaveMsg');
+            msgEl.textContent = 'Saving...';
+            msgEl.style.color = '#64748b';
+            try {
+                const res = await fetch('/api/alerts-config/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        telegramBotToken: document.getElementById('tg_botToken').value.trim(),
+                        telegramChatId: document.getElementById('tg_chatId').value.trim(),
+                        alerts: {
+                            dailyTaskAdded: document.getElementById('al_dailyTaskAdded').checked,
+                            pendingPaymentsCleared: document.getElementById('al_pendingPaymentsCleared').checked,
+                            maintenanceToggled: document.getElementById('al_maintenanceToggled').checked,
+                            appUpdatePublished: document.getElementById('al_appUpdatePublished').checked,
+                        },
+                        templates: {
+                            dailyTaskAdded: document.getElementById('tpl_dailyTaskAdded').value,
+                            pendingPaymentsCleared: document.getElementById('tpl_pendingPaymentsCleared').value,
+                            maintenanceToggled: document.getElementById('tpl_maintenanceToggled').value,
+                            appUpdatePublished: document.getElementById('tpl_appUpdatePublished').value,
+                        }
+                    })
+                });
+                const data = await res.json();
+                msgEl.textContent = data.message || (data.success ? 'Saved!' : 'Error');
+                msgEl.style.color = data.success ? '#16a34a' : '#dc2626';
+            } catch (_) {
+                msgEl.textContent = 'Failed to save alert settings.';
+                msgEl.style.color = '#dc2626';
+            }
+        }
+
+        async function sendTestAlert() {
+            const msgEl = document.getElementById('alertSaveMsg');
+            msgEl.textContent = 'Sending test alert...';
+            msgEl.style.color = '#64748b';
+            try {
+                await saveAlertsConfig();
+                const res = await fetch('/api/alerts-config/test', { method: 'POST' });
+                const data = await res.json();
+                msgEl.textContent = data.message || (data.success ? 'Test alert sent!' : 'Failed');
+                msgEl.style.color = data.success ? '#16a34a' : '#dc2626';
+                loadAlertsConfig();
+            } catch (_) {
+                msgEl.textContent = 'Failed to send test alert.';
+                msgEl.style.color = '#dc2626';
+            }
+        }
+
+        loadAlertsConfig();
+    </script>
+</body>
+
+</html>

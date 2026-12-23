@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Super Offer Verification - Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #f4f7fa;
+            --bg-card: #ffffff;
+            --primary: #052e1f;
+            --primary-hover: #042418;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --radius-card: 16px;
+            --radius-input: 10px;
+        }
+
+        body.dashboard-body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+        }
+
+        .super-offer-container {
+            padding: 24px 32px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Top Page Header Bar */
+        .page-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 20px 24px;
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0 0 4px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .page-subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .config-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+            margin-bottom: 24px;
+        }
+
+        .proofs-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .proof-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .proof-thumb:hover {
+            transform: scale(1.08);
+            border-color: var(--primary);
+        }
+
+        .btn-approve {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-approve:hover {
+            background: #15803d;
+        }
+
+        .btn-reject {
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reject:hover {
+            background: #dc2626;
+        }
+
+        .btn-add-step {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-step:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .quick-reason-pill {
+            padding: 5px 11px;
+            border-radius: 14px;
+            font-size: 11.5px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quick-reason-pill:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fca5a5;
+        }
+
+        /* Modal Styles */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .field-input {
+            padding: 9px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-input);
+            font-size: 13.5px;
+            font-weight: 600;
+            background: #f8fafc;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .field-input:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .lang-tab-btn {
+            padding: 5px 12px;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .lang-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 'super-offer-verification' }) %>
+
+        <div class="dashboard-main">
+            <header class="navbar dashboard-navbar">
+                <div class="nav-left" style="display: flex; align-items: center; gap: 12px; white-space: nowrap;">
+                    <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+                    <h2 style="margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap;">Super Offer Verification</h2>
+                </div>
+                <div class="nav-right" onclick="toggleDropdown()">
+                    <div class="avatar"><%- typeof photo !== 'undefined' && photo ? photo : 'A' %></div>
+                    <div class="dropdown" id="dropdown">
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="super-offer-container">
+                <!-- Page Header -->
+                <div class="page-header-bar">
+                    <div>
+                        <h1 class="page-title"><i class="fa-solid fa-camera" style="margin-right: 8px;"></i> Super Offer Verification</h1>
+                        <p class="page-subtitle">Review submitted screenshot proofs, approve coins, and unlock subsequent usage steps for users</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <button type="button" class="btn-add-step" onclick="deleteApprovedScreenshots(this)" style="background: #dc2626; border-color: #b91c1c; color: white; display: inline-flex; align-items: center; gap: 6px;" title="Free up disk space">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Delete Approved Screenshots</span>
+                            <span id="approvedScreenshotsBadge" style="background: rgba(255,255,255,0.25); color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 800; margin-left: 2px;"><%= typeof approvedScreenshotsCount !== 'undefined' ? approvedScreenshotsCount : 0 %></span>
+                        </button>
+                        <button type="button" class="btn-add-step" onclick="fetchPendingProofs()">
+                            <i class="fa-solid fa-rotate-right" style="margin-right: 6px;"></i> Refresh List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Proofs Container Card -->
+                <div class="config-card">
+                    <div class="proofs-toolbar">
+                        <div>
+                            <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 2px 0; color: #052e1f;">Submitted Proofs</h3>
+                            <p style="font-size: 12.5px; color: var(--text-muted); margin: 0;">Approve or reject submitted proof screenshots</p>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                            <input type="text" id="proofSearchInput" placeholder="Search User ID / App..." style="padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px;" oninput="fetchPendingProofs()">
+                            <select id="proofStatusFilter" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; font-weight: 700; background: white;" onchange="fetchPendingProofs()">
+                                <option value="pending" selected>Pending Only</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="all">All</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="table-directory" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1.5px solid #e2e8f0; text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase;">
+                                    <th style="padding: 12px 10px;">User</th>
+                                    <th style="padding: 12px 10px;">App Name</th>
+                                    <th style="padding: 12px 10px;">Method</th>
+                                    <th style="padding: 12px 10px;">Screenshot</th>
+                                    <th style="padding: 12px 10px;">Coins</th>
+                                    <th style="padding: 12px 10px;">Status</th>
+                                    <th style="padding: 12px 10px;">Submitted Date</th>
+                                    <th style="padding: 12px 10px; text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="proofsTableBody">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 36px;">Loading proofs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPROVE CONFIRMATION MODAL -->
+    <div id="approveModal" class="modal-backdrop" onclick="if(event.target === this) closeApproveModal()">
+        <div class="modal-box">
+            <h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 800; color: #16a34a;"><i class="fa-solid fa-circle-check" style="margin-right: 6px;"></i> Approve Screenshot Proof</h3>
+            <p id="approveModalText" style="font-size: 13.5px; color: #475569; margin: 0 0 18px 0; line-height: 1.5;">Are you sure you want to approve this screenshot proof? Coins will be credited to the user's wallet.</p>
+            <input type="hidden" id="approveProofId">
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn-add-step" onclick="closeApproveModal()">Cancel</button>
+                <button type="button" id="btnConfirmApprove" class="btn-approve" onclick="confirmApproveProof()"><i class="fa-solid fa-check" style="margin-right: 4px;"></i> Confirm Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REJECTION MODAL -->
+    <div id="rejectModal" class="modal-backdrop" onclick="if(event.target === this) closeRejectModal()">
+        <div class="modal-box" style="max-width: 550px; width: 92%; padding: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                <div>
+                    <h3 id="rejectModalTitle" style="margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: #dc2626; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-circle-xmark"></i> Reject Screenshot Proof
+                    </h3>
+                    <p id="rejectModalDesc" style="font-size: 12.5px; color: var(--text-muted); margin: 0;">
+                        Reject karne ka reason select ya type karein. User ko notification me yehi reason dikhega.
+                    </p>
+                </div>
+                <button type="button" onclick="closeRejectModal()" style="border: none; background: #f1f5f9; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; cursor: pointer; color: #64748b; font-size: 13px; display: flex; align-items: center; justify-content: center;">✕</button>
+            </div>
+
+            <input type="hidden" id="rejectProofId">
+            <input type="hidden" id="rejectProofAppName">
+
+            <div id="rejectModalAppContext" style="display: none; align-items: center; justify-content: space-between; background: #fef2f2; border: 1px solid #fecaca; padding: 6px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; color: #991b1b;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>Offer App: <strong id="rejectModalAppNameText">-</strong></span>
+                </div>
+                <div id="rejectModalExtraInfo" style="display: none; align-items: center; gap: 10px; font-size: 11.5px;">
+                    <span id="rejectModalUserText" style="color: #64748b;"></span>
+                    <span id="rejectModalCoinsText" style="font-weight: 700; color: #b45309;"></span>
+                </div>
+            </div>
+
+            <!-- Language & Preset Selectors -->
+            <div style="display: grid; grid-template-columns: 145px 1fr; gap: 10px; margin-bottom: 12px;">
+                <div>
+                    <label class="field-label" style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px; display: block; color: #475569;">
+                        <i class="fa-solid fa-language" style="color: #6366f1;"></i> Language
+                    </label>
+                    <select id="rejectReasonLang" onchange="onRejectLangChanged()" class="field-input" style="font-size: 12px; font-weight: 600; padding: 7px 10px; height: 38px; cursor: pointer; background: #f8fafc; border-radius: 8px; width: 100%;">
+                        <option value="hinglish">Hinglish (Default)</option>
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi (हिंदी)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" style="font-size: 11.5px; font-weight: 700; margin-bottom: 4px; display: block; color: #475569;">
+                        <i class="fa-solid fa-list-check" style="color: #059669;"></i> Select Reason Preset
+                    </label>
+                    <select id="rejectPresetSelect" onchange="applyRejectPreset()" class="field-input" style="font-size: 12px; font-weight: 600; padding: 7px 10px; height: 38px; cursor: pointer; background: #ffffff; border-radius: 8px; width: 100%;">
+                        <option value="">-- Choose Rejection Reason --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quick Pill Chips for 1-Click Selection -->
+            <div style="margin-bottom: 12px;">
+                <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">
+                    ⚡ Quick 1-Click Select:
+                </div>
+                <div id="rejectQuickPills" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+            </div>
+
+            <div class="field-group" style="margin-bottom: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                    <label class="field-label" style="font-size: 12px; font-weight: 700; color: #334155; margin: 0;">Rejection Reason (Editable)</label>
+                    <span style="font-size: 11px; color: #94a3b8;">User will see this message</span>
+                </div>
+                <textarea class="field-input" id="rejectReasonInput" rows="3"
+                    style="resize: vertical; min-height: 80px; font-size: 13px; line-height: 1.5; padding: 10px; font-family: inherit; width: 100%; border-radius: 8px;"
+                    placeholder="Select preset above or type custom reason..."></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn-add-step" onclick="closeRejectModal()" style="padding: 8px 16px;">Cancel</button>
+                <button type="button" id="btnConfirmRejectProof" class="btn-reject" onclick="confirmRejectProof()" style="padding: 8px 18px; font-weight: 700;">
+                    <i class="fa-solid fa-xmark" style="margin-right: 4px;"></i> Confirm Rejection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE PROOF MODAL (REFUND & DEDUCT OR DIRECT DELETE) -->
+    <div id="deleteProofModal" class="modal-backdrop" onclick="if(event.target === this) closeDeleteProofModal()">
+        <div class="modal-box" style="max-width: 540px; width: 92%; padding: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 18px; font-weight: 800; color: #0f172a;">Delete Proof & Take Action</h3>
+                        <p style="font-size: 12.5px; color: var(--text-muted); margin: 2px 0 0 0;">Choose how you want to handle this Super Offer proof</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDeleteProofModal()" style="background: none; border: none; font-size: 18px; color: #94a3b8; cursor: pointer;">&times;</button>
+            </div>
+
+            <!-- Target Summary -->
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: #64748b;">Target App:</span>
+                    <strong id="delModalAppName" style="color: #0f172a;">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: #64748b;">Coins:</span>
+                    <strong id="delModalCoins" style="color: #b45309;">-</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: #64748b;">Proof Status:</span>
+                    <strong id="delModalStatus" style="text-transform: uppercase;">-</strong>
+                </div>
+            </div>
+
+            <input type="hidden" id="delModalProofId">
+
+            <!-- Action Options -->
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;">
+                <label style="border: 2px solid #bbf7d0; background: #f0fdf4; border-radius: 12px; padding: 14px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start;">
+                    <input type="radio" name="deleteActionType" value="refund_deduct" checked style="margin-top: 3px; accent-color: #052e1f;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 14px; color: #166534; margin-bottom: 3px;">
+                            Option 1: Wrong App Installed (Refund Gems & Deduct Coins)
+                        </div>
+                        <div style="font-size: 12px; color: #15803d; line-height: 1.4;">
+                            Deducts all coins earned by this user for this offer, refunds required gems back to user's wallet, rejects any pending payouts if wallet balance is insufficient, sends notification, and deletes proof.
+                        </div>
+                    </div>
+                </label>
+
+                <label style="border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 14px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start;">
+                    <input type="radio" name="deleteActionType" value="direct_delete" style="margin-top: 3px; accent-color: #052e1f;">
+                    <div>
+                        <div style="font-weight: 800; font-size: 14px; color: #334155; margin-bottom: 3px;">
+                            Option 2: Delete Only (Free Disk Storage)
+                        </div>
+                        <div style="font-size: 12px; color: #64748b; line-height: 1.4;">
+                            Deletes physical screenshot file and proof record. Keeps coin balance and user progress intact.
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Optional reason -->
+            <div class="field-group" style="margin-bottom: 20px;">
+                <label class="field-label" style="font-size: 12px; font-weight: 700;">Rejection / Deduction Note</label>
+                <input type="text" class="field-input" id="delModalReasonInput" value="Wrong App Installed" placeholder="e.g. Wrong App Installed / Fake screenshot">
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn-add-step" onclick="closeDeleteProofModal()">Cancel</button>
+                <button type="button" class="btn-reject" onclick="executeDeleteProofAction()" style="background: #dc2626;"><i class="fa-solid fa-trash-can" style="margin-right: 4px;"></i> Proceed with Action</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE PREVIEW MODAL -->
+    <div id="imagePreviewModal" class="modal-backdrop" onclick="closeImageModal()">
+        <div style="position: relative; max-width: 90vw; max-height: 90vh;">
+            <img id="modalPreviewImg" src="" style="max-width: 100%; max-height: 85vh; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        let isActionProcessing = false;
+
+        async function fetchPendingProofs() {
+            const search = document.getElementById('proofSearchInput').value.trim();
+            const status = document.getElementById('proofStatusFilter').value;
+            const tbody = document.getElementById('proofsTableBody');
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 36px;">Loading proofs...</td></tr>';
+
+            try {
+                const res = await fetch(`/admin/super-offer/pending-proofs?search=${encodeURIComponent(search)}&status=${encodeURIComponent(status)}`);
+                const data = await res.json();
+
+                if (data.approvedScreenshotsCount !== undefined) {
+                    const badge = document.getElementById('approvedScreenshotsBadge');
+                    if (badge) badge.innerText = data.approvedScreenshotsCount;
+                }
+
+                if (data.success && data.proofs && data.proofs.length > 0) {
+                    window.proofsDataMap = new Map();
+                    data.proofs.forEach(p => {
+                        window.proofsDataMap.set(String(p._id), p);
+                    });
+                    tbody.innerHTML = data.proofs.map(p => {
+                        const statusColor = p.status === 'approved' ? '#15803d' : (p.status === 'rejected' ? '#dc2626' : '#d97706');
+                        const statusBg = p.status === 'approved' ? '#dcfce7' : (p.status === 'rejected' ? '#fee2e2' : '#fef3c7');
+                        const dateStr = p.createdAt ? new Date(p.createdAt).toLocaleString('en-IN') : '-';
+
+                        let rawImg = p.imageUrl || p.proofImageUrl || '';
+                        let imgUrl = rawImg;
+                        if (imgUrl && !imgUrl.startsWith('http') && !imgUrl.startsWith('/') && !imgUrl.startsWith('data:')) {
+                            imgUrl = '/' + imgUrl;
+                        }
+                        const isInvalidLocalPath = rawImg.includes('/data/user/') || rawImg.includes('/cache/');
+
+                        let imgHtml = '<span style="color: #94a3b8; font-size: 11.5px;">No Image</span>';
+                        if (isInvalidLocalPath) {
+                            imgHtml = '<span style="color: #ef4444; font-size: 11px; font-weight: 700; background: #fee2e2; padding: 2px 6px; border-radius: 4px;">Old Path (Unreadable)</span>';
+                        } else if (imgUrl) {
+                            imgHtml = `<img src="${imgUrl}" class="proof-thumb" onclick="openImageModal('${imgUrl}')" alt="Proof" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"><span style="display:none; color: #ef4444; font-size: 11px;">Image failed</span>`;
+                        }
+
+                        const pkg = p.packageName || (p.offerId ? p.offerId.replace(/^super_offer_/, '') : '');
+                        const storeUrl = pkg ? `https://play.google.com/store/apps/details?id=${encodeURIComponent(pkg)}` : '#';
+
+                        return `
+                            <tr style="border-bottom: 1px solid #f1f5f9; font-size: 13px;">
+                                <td style="padding: 12px 10px;">
+                                    <strong style="color: #0f172a;">${p.userId}</strong><br>
+                                    <span style="font-size: 11.5px; color: #64748b;">${p.userEmail || '-'}</span>
+                                </td>
+                                <td style="padding: 12px 10px;">
+                                    <strong style="color: #0f172a; font-size: 13.5px;">${p.appName || 'Super Offer'}</strong><br>
+                                    ${pkg ? `
+                                        <a href="${storeUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 11.5px; color: #2563eb; text-decoration: underline; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; margin-top: 3px;" title="Open in Play Store">
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i> ${pkg}
+                                        </a>
+                                    ` : '<span style="font-size: 11.5px; color: #94a3b8;">No package</span>'}
+                                    <div style="margin-top: 4px;">
+                                        <span style="display: inline-flex; align-items: center; gap: 4px; background: ${(p.installCount || 1) > 1 ? '#fef3c7' : '#f1f5f9'}; color: ${(p.installCount || 1) > 1 ? '#b45309' : '#475569'}; border: 1px solid ${(p.installCount || 1) > 1 ? '#fde68a' : '#e2e8f0'}; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;">
+                                            <i class="fa-solid fa-download" style="font-size: 9.5px;"></i> Install: <b>${p.installCount || 1}</b>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td style="padding: 12px 10px;">
+                                    <span style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
+                                        <i class="fa-solid fa-camera" style="font-size: 9px;"></i> Method 4
+                                    </span>
+                                </td>
+                                <td style="padding: 12px 10px;">
+                                    ${imgHtml}
+                                </td>
+                                <td style="padding: 12px 10px; font-weight: 800; color: #b45309;"><i class="fa-solid fa-coins" style="color: #eab308; margin-right: 4px;"></i> ${p.coins || 0}</td>
+                                <td style="padding: 12px 10px;">
+                                    <span style="background: ${statusBg}; color: ${statusColor}; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
+                                        ${p.status}
+                                    </span>
+                                </td>
+                                <td style="padding: 12px 10px; color: #64748b; font-size: 12px;">${dateStr}</td>
+                                <td style="padding: 12px 10px; text-align: right;">
+                                    <div style="display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end;">
+                                        ${p.status === 'pending' ? `
+                                            <button type="button" class="btn-approve" onclick="openApproveModal('${p._id}', '${escapeHtml(p.appName || '')}', ${p.coins || 0}, '${escapeHtml(p.userId || '')}')"><i class="fa-solid fa-check" style="margin-right: 4px;"></i> Approve</button>
+                                            <button type="button" class="btn-reject" onclick="openRejectModal('${p._id}', '${escapeHtml(p.appName || '')}', ${p.coins || 0}, '${escapeHtml(p.userId || '')}')"><i class="fa-solid fa-xmark" style="margin-right: 4px;"></i> Reject</button>
+                                        ` : `<span style="color: #94a3b8; font-size: 12px; font-weight: 600;">Reviewed</span>`}
+                                        <button type="button" class="btn-reject" onclick="openDeleteProofModal('${p._id}', '${escapeHtml(p.appName || '')}', ${p.coins || 0}, '${p.status}')" style="padding: 6px 10px; font-size: 12px; background: #fee2e2; color: #dc2626; border-color: #fca5a5;" title="Delete proof / Refund gems"><i class="fa-solid fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 36px;">No proof records found</td></tr>';
+                }
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #ef4444; padding: 36px;">Error loading proofs</td></tr>';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        function openApproveModal(id, appName, coins, userId) {
+            document.getElementById('approveProofId').value = id;
+            const txt = document.getElementById('approveModalText');
+            if (txt) {
+                txt.innerHTML = `Are you sure you want to approve screenshot proof for <strong>${appName || 'Super Offer'}</strong>?<br><span style="color: #16a34a; font-weight: 700; margin-top: 5px; display: inline-block;">+${coins || 0} Coins</span> will be credited to user <code>${userId || ''}</code>.`;
+            }
+            document.getElementById('approveModal').style.display = 'flex';
+        }
+
+        function closeApproveModal() {
+            document.getElementById('approveModal').style.display = 'none';
+        }
+
+        async function confirmApproveProof() {
+            if (isActionProcessing) return;
+            const id = document.getElementById('approveProofId').value;
+            const btn = document.getElementById('btnConfirmApprove');
+            isActionProcessing = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right: 4px;"></i> Approving...';
+            }
+            try {
+                const res = await fetch(`/admin/super-offer/approve-proof/${id}`, { method: 'POST' });
+                const data = await res.json();
+                closeApproveModal();
+                fetchPendingProofs();
+            } catch (err) {
+                console.error('Approve failed:', err);
+            } finally {
+                isActionProcessing = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-check" style="margin-right: 4px;"></i> Confirm Approve';
+                }
+            }
+        }
+
+        // REJECTION PRESETS (Op Diamond Match)
+        const SO_REJECT_PRESETS = [
+            {
+                id: 'wrong_app',
+                shortLabel: {
+                    hinglish: '📱 Galat App ({appName})',
+                    english: '📱 Wrong App ({appName})',
+                    hindi: '📱 गलत ऐप ({appName})'
+                },
+                title: {
+                    hinglish: 'Galat screenshot hai (Open {appName} & screenshot lein)',
+                    english: 'Wrong screenshot (Open {appName} & take screenshot)',
+                    hindi: 'गलत स्क्रीनशॉट है ({appName} खोलकर स्क्रीनशॉट लें)'
+                },
+                text: {
+                    hinglish: 'Galat screenshot hai! Kripya {appName} app open karke uska screenshot upload karein.',
+                    english: 'Wrong screenshot! Please open the {appName} app and upload its correct screenshot.',
+                    hindi: 'गलत स्क्रीनशॉट है! कृपया {appName} ऐप खोलकर उसका सही स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'upload_new_screenshot',
+                shortLabel: {
+                    hinglish: '📸 New / Current Screenshot',
+                    english: '📸 Current New Screenshot',
+                    hindi: '📸 नया स्क्रीनशॉट'
+                },
+                title: {
+                    hinglish: 'Current new screenshot upload karein (Purana manjur nahi)',
+                    english: 'Upload fresh new screenshot (Old proof rejected)',
+                    hindi: 'नया स्क्रीनशॉट अपलोड करें (पुराना अमान्य है)'
+                },
+                text: {
+                    hinglish: 'Purana screenshot reject kiya gaya hai. Kripya {appName} app open karke abhi ka bilkul naya (current) screenshot upload karein.',
+                    english: 'Old screenshot has been rejected. Please open {appName} and upload a fresh new screenshot taken right now.',
+                    hindi: 'पुराना स्क्रीनशॉट अमान्य है। कृपया {appName} ऐप खोलकर अभी का बिल्कुल नया स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'login_profile',
+                shortLabel: {
+                    hinglish: '👤 Login & Profile',
+                    english: '👤 Login & Profile',
+                    hindi: '👤 लॉगिन और प्रोफाइल'
+                },
+                title: {
+                    hinglish: 'Login/Register karke Profile section ka screenshot dalein',
+                    english: 'Login/Register then upload Profile section screenshot',
+                    hindi: 'लॉगिन/रजिस्टर करके प्रोफाइल सेक्शन का स्क्रीनशॉट डालें'
+                },
+                text: {
+                    hinglish: 'App me Login / Register karein aur Profile section ka screenshot upload karein.',
+                    english: 'Please Login / Register in the app and upload a screenshot of your Profile section.',
+                    hindi: 'ऐप में लॉगिन/रजिस्टर करें और प्रोफाइल सेक्शन का स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'menu_3dots',
+                shortLabel: {
+                    hinglish: '🔘 3 Dot/Line Menu',
+                    english: '🔘 3 Dots/Lines Menu',
+                    hindi: '🔘 3 डॉट/लाइन मेनू'
+                },
+                title: {
+                    hinglish: '3 dot ya 3 line menu click karke Profile section submit karein',
+                    english: 'Click 3 dots or 3 lines menu and submit Profile section',
+                    hindi: '3 डॉट या 3 लाइन मेनू पर क्लिक करके प्रोफाइल सेक्शन सबमिट करें'
+                },
+                text: {
+                    hinglish: 'App me 3 dot ya 3 line menu par click karke Profile section ka screenshot upload karein.',
+                    english: 'Click on the 3 dots or 3 lines menu in the app and upload a screenshot of the Profile section.',
+                    hindi: 'ऐप में 3 डॉट या 3 लाइन मेनू पर क्लिक करके प्रोफाइल सेक्शन का स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'full_screenshot_time',
+                shortLabel: {
+                    hinglish: '🕒 Full Screen + Time',
+                    english: '🕒 Full Screen + Time',
+                    hindi: '🕒 फुल स्क्रीन + समय'
+                },
+                title: {
+                    hinglish: 'Full screenshot upload karein (Time & Status Bar ke sath)',
+                    english: 'Upload full screenshot showing time & status bar',
+                    hindi: 'फुल स्क्रीनशॉट अपलोड करें (वर्तमान समय और स्टेटस बार के साथ)'
+                },
+                text: {
+                    hinglish: 'Full screenshot upload karein jisme notification bar aur current time saaf dikhe.',
+                    english: 'Please upload a full screen screenshot clearly showing notification bar and current time.',
+                    hindi: 'फुल स्क्रीनशॉट अपलोड करें जिसमें नोटिफिकेशन बार और वर्तमान समय साफ दिखे।'
+                }
+            },
+            {
+                id: 'blurry_unreadable',
+                shortLabel: {
+                    hinglish: '🌫️ Blurry / Saaf nahi',
+                    english: '🌫️ Blurry / Unreadable',
+                    hindi: '🌫️ धुंधला / साफ नहीं'
+                },
+                title: {
+                    hinglish: 'Screenshot saaf nahi hai (Blur / Unreadable)',
+                    english: 'Screenshot is blurry or unreadable',
+                    hindi: 'स्क्रीनशॉट साफ नहीं दिख रहा है (धुंधला है)'
+                },
+                text: {
+                    hinglish: 'Screenshot saaf nahi dikh raha hai (Blur hai). Kripya clear screenshot upload karein.',
+                    english: 'Screenshot is blurry or unreadable. Please upload a clear and high-resolution screenshot.',
+                    hindi: 'स्क्रीनशॉट साफ नहीं दिख रहा है (धुंधला है)। कृपया साफ स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'only_playstore',
+                shortLabel: {
+                    hinglish: '🛒 Sirf Play Store',
+                    english: '🛒 Play Store Only',
+                    hindi: '🛒 सिर्फ प्ले स्टोर'
+                },
+                title: {
+                    hinglish: 'Sirf Play Store ka screenshot nahi chalega ({appName} open karein)',
+                    english: 'Play Store screen not accepted (Open {appName})',
+                    hindi: 'सिर्फ प्ले स्टोर का स्क्रीनशॉट मान्य नहीं है ({appName} ऐप खोलें)'
+                },
+                text: {
+                    hinglish: 'Sirf Play Store ka screenshot nahi chalega. {appName} app ko open karke andar ka screenshot dalein.',
+                    english: 'Play Store screen is not accepted. Please open {appName} app and upload an in-app screenshot.',
+                    hindi: 'सिर्फ प्ले स्टोर का स्क्रीनशॉट मान्य नहीं है। कृपया {appName} ऐप खोलकर अंदर का स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'old_account',
+                shortLabel: {
+                    hinglish: '⚠️ Purana Account',
+                    english: '⚠️ Existing Account',
+                    hindi: '⚠️ पुराना अकाउंट'
+                },
+                title: {
+                    hinglish: 'Purana account detect hua hai (Naya account banayein)',
+                    english: 'Old / existing account detected (Register new account)',
+                    hindi: 'पुराना अकाउंट पाया गया (नया अकाउंट रजिस्टर करें)'
+                },
+                text: {
+                    hinglish: 'Purana account detect hua hai. Kripya naya (fresh) account register karke proof dalein.',
+                    english: 'Old or existing account detected. Please register a brand new fresh account and submit proof.',
+                    hindi: 'पुराना अकाउंट पाया गया है। कृपया नया (फ्रेश) अकाउंट रजिस्टर करके प्रूफ सबमिट करें।'
+                }
+            },
+            {
+                id: 'steps_incomplete',
+                shortLabel: {
+                    hinglish: '⏳ Incomplete Steps',
+                    english: '⏳ Incomplete Steps',
+                    hindi: '⏳ टास्क अधूरा'
+                },
+                title: {
+                    hinglish: 'Task steps / usage time pura nahi hua hai',
+                    english: 'Task steps or usage time not completed',
+                    hindi: 'टास्क स्टेप्स या यूसेज टाइम पूरा नहीं हुआ है'
+                },
+                text: {
+                    hinglish: 'App me required steps / usage time complete nahi hua hai. Steps complete karke proof dalein.',
+                    english: 'Required task steps or app usage time not completed. Please complete all steps and submit.',
+                    hindi: 'ऐप में जरूरी स्टेप्स या यूसेज पूरा नहीं हुआ है। सभी स्टेप्स पूरे करके प्रूफ अपलोड करें।'
+                }
+            },
+            {
+                id: 'fake_internet',
+                shortLabel: {
+                    hinglish: '🚫 Fake / Internet Pic',
+                    english: '🚫 Fake / Downloaded',
+                    hindi: '🚫 फेक / डाउनलोड'
+                },
+                title: {
+                    hinglish: 'Fake ya Internet se downloaded image manjur nahi',
+                    english: 'Fake or internet downloaded screenshot rejected',
+                    hindi: 'फेक या इंटरनेट से डाउनलोड किया गया स्क्रीनशॉट अमान्य'
+                },
+                text: {
+                    hinglish: 'Fake ya internet se download kiya gaya screenshot manjur nahi hai. Real app screenshot upload karein.',
+                    english: 'Fake or internet downloaded screenshot is not accepted. Please upload an authentic app screenshot.',
+                    hindi: 'फेक या इंटरनेट से डाउनलोड किया गया स्क्रीनशॉट अमान्य है। कृपया असली स्क्रीनशॉट अपलोड करें।'
+                }
+            },
+            {
+                id: 'duplicate_proof',
+                shortLabel: {
+                    hinglish: '📑 Duplicate Proof',
+                    english: '📑 Duplicate Proof',
+                    hindi: '📑 डुप्लीकेट प्रूफ'
+                },
+                title: {
+                    hinglish: 'Duplicate screenshot (Pehle se used)',
+                    english: 'Duplicate screenshot (Already used earlier)',
+                    hindi: 'डुप्लीकेट स्क्रीनशॉट (पहले इस्तेमाल किया जा चुका है)'
+                },
+                text: {
+                    hinglish: 'Duplicate screenshot detect hua hai. Aapne ye screenshot pehle bhi submit kiya tha.',
+                    english: 'Duplicate screenshot detected. You have already submitted this screenshot previously.',
+                    hindi: 'डुप्लीकेट स्क्रीनशॉट पाया गया है। आपने यह स्क्रीनशॉट पहले भी सबमिट किया था।'
+                }
+            }
+        ];
+
+        let currentRejectPresetId = '';
+        let currentRejectAppName = '';
+
+        function getRejectLang() {
+            return localStorage.getItem('so_reject_reason_lang') || 'hinglish';
+        }
+
+        function setRejectLang(lang) {
+            localStorage.setItem('so_reject_reason_lang', lang);
+        }
+
+        function formatPresetText(rawText, appName, lang) {
+            if (!rawText) return '';
+            let displayAppName = (appName && appName.trim()) ? appName.trim() : '';
+            if (!displayAppName) {
+                if (lang === 'hindi') displayAppName = 'ऐप';
+                else if (lang === 'english') displayAppName = 'the app';
+                else displayAppName = 'App';
+            }
+            return rawText.replace(/\{appName\}/g, displayAppName);
+        }
+
+        function renderRejectPresets() {
+            const lang = getRejectLang();
+            const langSelect = document.getElementById('rejectReasonLang');
+            if (langSelect) langSelect.value = lang;
+
+            const select = document.getElementById('rejectPresetSelect');
+            if (select) {
+                let defaultLabel = '-- Choose Rejection Reason --';
+                if (lang === 'hindi') defaultLabel = '-- रिजेक्शन कारण चुनें --';
+                else if (lang === 'hinglish') defaultLabel = '-- Rejection Reason Select Karein --';
+
+                let opts = `<option value="">${defaultLabel}</option>`;
+                SO_REJECT_PRESETS.forEach(p => {
+                    const title = formatPresetText(p.title[lang] || p.title.hinglish, currentRejectAppName, lang);
+                    const isSel = p.id === currentRejectPresetId ? 'selected' : '';
+                    opts += `<option value="${p.id}" ${isSel}>${title}</option>`;
+                });
+                select.innerHTML = opts;
+            }
+
+            const pillsContainer = document.getElementById('rejectQuickPills');
+            if (pillsContainer) {
+                let pillsHtml = '';
+                SO_REJECT_PRESETS.slice(0, 6).forEach(p => {
+                    const label = formatPresetText(p.shortLabel[lang] || p.shortLabel.hinglish, currentRejectAppName, lang);
+                    const isSelected = p.id === currentRejectPresetId;
+                    const style = isSelected 
+                        ? 'background: #fee2e2; border-color: #ef4444; color: #b91c1c; font-weight: 700; box-shadow: 0 1px 3px rgba(239,68,68,0.2);' 
+                        : 'background: #f8fafc; border-color: #cbd5e1; color: #475569; font-weight: 600;';
+                    pillsHtml += `<button type="button" onclick="selectRejectPresetById('${p.id}')" style="border: 1px solid; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer; transition: all 0.15s; ${style}">${label}</button>`;
+                });
+                pillsContainer.innerHTML = pillsHtml;
+            }
+        }
+
+        function selectRejectPresetById(presetId) {
+            currentRejectPresetId = presetId;
+            const lang = getRejectLang();
+            const select = document.getElementById('rejectPresetSelect');
+            if (select) select.value = presetId;
+
+            const preset = SO_REJECT_PRESETS.find(p => p.id === presetId);
+            if (preset) {
+                const text = formatPresetText(preset.text[lang] || preset.text.hinglish, currentRejectAppName, lang);
+                const reasonInput = document.getElementById('rejectReasonInput');
+                if (reasonInput) reasonInput.value = text;
+            }
+            renderRejectPresets();
+        }
+
+        function applyRejectPreset() {
+            const select = document.getElementById('rejectPresetSelect');
+            const presetId = select ? select.value : '';
+            if (!presetId) {
+                currentRejectPresetId = '';
+                renderRejectPresets();
+                return;
+            }
+            selectRejectPresetById(presetId);
+        }
+
+        function onRejectLangChanged() {
+            const langSelect = document.getElementById('rejectReasonLang');
+            const newLang = langSelect ? langSelect.value : 'hinglish';
+            setRejectLang(newLang);
+
+            if (currentRejectPresetId) {
+                const preset = SO_REJECT_PRESETS.find(p => p.id === currentRejectPresetId);
+                if (preset) {
+                    const text = formatPresetText(preset.text[newLang] || preset.text.hinglish, currentRejectAppName, newLang);
+                    const reasonInput = document.getElementById('rejectReasonInput');
+                    if (reasonInput) reasonInput.value = text;
+                }
+            }
+            renderRejectPresets();
+        }
+
+        function openRejectModal(id, appName = '', coins = 0, userId = '') {
+            let resolvedAppName = (appName || '').trim();
+            if (!resolvedAppName && window.proofsDataMap && window.proofsDataMap.has(String(id))) {
+                resolvedAppName = window.proofsDataMap.get(String(id)).appName || '';
+            }
+
+            currentRejectAppName = resolvedAppName;
+            currentRejectPresetId = '';
+
+            document.getElementById('rejectProofId').value = id;
+            const appNameInput = document.getElementById('rejectProofAppName');
+            if (appNameInput) appNameInput.value = currentRejectAppName;
+            document.getElementById('rejectReasonInput').value = '';
+            document.getElementById('rejectModalTitle').innerHTML = '<i class="fa-solid fa-circle-xmark" style="margin-right: 6px;"></i> Reject Screenshot Proof';
+            document.getElementById('rejectModalDesc').innerText = 'Reject karne ka reason select ya type karein. User ko notification me yehi reason dikhega.';
+
+            const appContext = document.getElementById('rejectModalAppContext');
+            const appNameText = document.getElementById('rejectModalAppNameText');
+            const extraInfo = document.getElementById('rejectModalExtraInfo');
+            const userText = document.getElementById('rejectModalUserText');
+            const coinsText = document.getElementById('rejectModalCoinsText');
+
+            if (currentRejectAppName) {
+                if (appNameText) appNameText.innerText = currentRejectAppName;
+                if (appContext) appContext.style.display = 'flex';
+            } else {
+                if (appContext) appContext.style.display = 'none';
+            }
+
+            if (extraInfo) {
+                if (userId || coins) {
+                    extraInfo.style.display = 'flex';
+                    if (userText) userText.innerText = userId ? `User: ${userId}` : '';
+                    if (coinsText) coinsText.innerText = coins ? `${coins} Coins` : '';
+                } else {
+                    extraInfo.style.display = 'none';
+                }
+            }
+
+            renderRejectPresets();
+            document.getElementById('rejectModal').style.display = 'flex';
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').style.display = 'none';
+        }
+
+        async function confirmRejectProof() {
+            if (isActionProcessing) return;
+            const id = document.getElementById('rejectProofId').value;
+            const reason = document.getElementById('rejectReasonInput').value.trim();
+
+            if (!reason) {
+                alert('Please select or enter a rejection reason.');
+                return;
+            }
+
+            const btn = document.getElementById('btnConfirmRejectProof') || document.getElementById('btnConfirmReject');
+            isActionProcessing = true;
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right: 6px;"></i> Rejecting...';
+            }
+
+            try {
+                const res = await fetch(`/admin/super-offer/reject-proof/${id}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reason })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeRejectModal();
+                    fetchPendingProofs();
+                } else {
+                    alert('Failed: ' + (data.message || 'Error'));
+                }
+            } catch (err) {
+                console.error('Reject failed:', err);
+                alert('Request failed');
+            } finally {
+                isActionProcessing = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
+        }
+
+        // DELETE PROOF MODAL (Option 1 vs Option 2)
+        function openDeleteProofModal(id, appName, coins, status) {
+            document.getElementById('delModalProofId').value = id;
+            document.getElementById('delModalAppName').innerText = appName || 'Super Offer';
+            document.getElementById('delModalCoins').innerText = `${coins || 0} Coins`;
+            document.getElementById('delModalStatus').innerText = status || 'pending';
+            document.getElementById('delModalReasonInput').value = 'Wrong App Installed';
+            document.getElementById('deleteProofModal').style.display = 'flex';
+        }
+
+        function closeDeleteProofModal() {
+            document.getElementById('deleteProofModal').style.display = 'none';
+        }
+
+        async function executeDeleteProofAction() {
+            const id = document.getElementById('delModalProofId').value;
+            const action = document.querySelector('input[name="deleteActionType"]:checked')?.value || 'refund_deduct';
+            const reason = document.getElementById('delModalReasonInput')?.value.trim() || 'Wrong App Installed';
+
+            const confirmMsg = (action === 'refund_deduct')
+                ? 'Proceed with Wrong App Installed? This will deduct coins, refund gems to user, reject pending payouts if coins are low, and send notification.'
+                : 'Delete proof record and image file only? Coin balances will not be changed.';
+
+            if (!confirm(confirmMsg)) return;
+
+            try {
+                const res = await fetch(`/admin/super-offer/delete-proof/${id}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action, reason })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeDeleteProofModal();
+                    alert(data.message || 'Action executed successfully!');
+                    fetchPendingProofs();
+                } else {
+                    alert('Failed: ' + (data.message || 'Error'));
+                }
+            } catch (err) {
+                alert('Request failed');
+            }
+        }
+
+        async function deleteApprovedScreenshots(btn) {
+            const badgeEl = document.getElementById('approvedScreenshotsBadge');
+            const currentCount = parseInt(badgeEl?.innerText || '0', 10) || 0;
+
+            if (currentCount <= 0) {
+                alert('ℹ️ Koi bhi approved screenshot delete hone ke liye available nahi hai (Count: 0).');
+                return;
+            }
+
+            const ok = confirm(`⚠️ Delete Approved Screenshots?\n\nKul ${currentCount} approved screenshots disk se permanently delete ho jayenge taaki server space free ho sake.\n\nUser coins aur verification records bilkul safe rahenge.\n\nKya aap in ${currentCount} screenshots ko delete karna chahte hain?`);
+            if (!ok) return;
+
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right: 6px;"></i> Deleting...';
+
+            try {
+                const res = await fetch('/admin/super-offer/delete-approved-screenshots', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    if (badgeEl) badgeEl.innerText = '0';
+                    alert(`✅ ${data.freedFiles !== undefined ? data.freedFiles : currentCount} approved screenshots successfully delete ho gaye! (${data.message || ''})`);
+                } else {
+                    alert('❌ Failed: ' + (data.message || 'Failed to delete'));
+                }
+                fetchPendingProofs();
+            } catch (e) {
+                alert('❌ Error: ' + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        function openImageModal(url) {
+            document.getElementById('modalPreviewImg').src = url;
+            document.getElementById('imagePreviewModal').style.display = 'flex';
+        }
+
+        function closeImageModal() {
+            document.getElementById('imagePreviewModal').style.display = 'none';
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeApproveModal();
+                closeImageModal();
+                closeRejectModal();
+                closeDeleteProofModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchPendingProofs();
+        });
+    </script>
+</body>
+
+</html>

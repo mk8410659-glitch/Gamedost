@@ -1,0 +1,3177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S2S Callbacks & Postbacks - Game Dost Games</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="icon" href="/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body.dashboard-body {
+            background-color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+        }
+
+        .dashboard-main {
+            padding: 32px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            margin: 6px 0 0 0;
+            font-size: 14px;
+        }
+
+        .tabs-container {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 6px;
+            display: inline-flex;
+            gap: 4px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 28px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 22px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-btn:hover {
+            color: #0f172a;
+            background: #f1f5f9;
+        }
+
+        .tab-btn.active {
+            background: #052e1f;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(5, 46, 31, 0.15);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            flex: 1 1 380px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        .list-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            flex: 2 2 600px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        .section-title {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+            border-left: 4px solid #10b981;
+            padding-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #0f172a;
+            outline: none;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: #10b981;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .task-checklist {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            background: #f8fafc;
+        }
+
+        .checklist-header {
+            font-size: 11px;
+            font-weight: 800;
+            color: #64748b;
+            margin: 14px 0 8px 0;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .checklist-header:first-child {
+            margin-top: 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+
+        .task-item:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .task-item input {
+            cursor: pointer;
+            accent-color: #10b981;
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-submit {
+            background: #052e1f;
+            color: #ffffff;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(5, 46, 31, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background: #042418;
+            transform: translateY(-1px);
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .custom-table th {
+            text-align: left;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .custom-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        .badge-code {
+            font-family: monospace;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+
+        .badge-success-glow {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid #fde68a;
+        }
+
+        .badge-attributed {
+            background: #dcfce7;
+            color: #166534;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid #86efac;
+        }
+
+        .badge-status-ok {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid #a7f3d0;
+        }
+
+        .badge-status-err {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid #fecaca;
+        }
+
+        .badge-status-none {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .action-btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-edit {
+            background: #f0f9ff;
+            color: #0284c7;
+            border: 1px solid #bae6fd;
+        }
+
+        .btn-edit:hover {
+            background: #e0f2fe;
+            transform: scale(1.03);
+        }
+
+        .btn-copy {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-copy:hover {
+            background: #dcfce7;
+            transform: scale(1.03);
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+            transform: scale(1.03);
+        }
+
+        .btn-test {
+            background: #faf5ff;
+            color: #7c3aed;
+            border: 1px solid #e9d5ff;
+        }
+
+        .btn-test:hover {
+            background: #f3e8ff;
+            transform: scale(1.03);
+        }
+
+        .btn-view {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-view:hover {
+            background: #dbeafe;
+            transform: scale(1.03);
+        }
+
+        /* ---------------------------------------------------- */
+        /* STATS OVERVIEW CARDS */
+        /* ---------------------------------------------------- */
+        .stats-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-metric-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        .stat-metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        .stat-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon-emerald {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .stat-icon-amber {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .stat-icon-blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .stat-icon-purple {
+            background: #faf5ff;
+            color: #7c3aed;
+        }
+
+        .stat-icon-rose {
+            background: #fff1f2;
+            color: #e11d48;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* CAMPAIGN CLICKS & ATTRIBUTIONS SEARCH & FILTERS UI */
+        /* ---------------------------------------------------- */
+        .filter-card-shell {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .filter-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-title-grp {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-title-grp h3 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .filter-count-badge {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .filter-actions-grp {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filter-refresh {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid #e2e8f0;
+            padding: 7px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-filter-refresh:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-clear-range {
+            background: #fff5f5;
+            color: #ef4444;
+            border: 1.5px solid #fecaca;
+            padding: 7px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-clear-range:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+        }
+
+        .btn-clear-all-link {
+            color: #dc2626;
+            text-decoration: underline;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 0 4px;
+            transition: color 0.2s;
+        }
+
+        .btn-clear-all-link:hover {
+            color: #991b1b;
+        }
+
+        .filters-inputs-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.4fr 1.1fr 1.1fr 1fr;
+            gap: 14px;
+            align-items: flex-end;
+        }
+
+        @media (max-width: 1024px) {
+            .filters-inputs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .filters-inputs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .filter-input-col label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .filter-field {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .filter-field:focus {
+            border-color: #052e1f;
+            box-shadow: 0 0 0 3px rgba(5, 46, 31, 0.08);
+        }
+
+        .search-box-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box-wrap input {
+            padding-left: 36px;
+        }
+
+        .search-box-wrap svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .btn-reset-filters {
+            width: 100%;
+            height: 42px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-reset-filters:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        .quick-date-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #f1f5f9;
+            flex-wrap: wrap;
+        }
+
+        .quick-date-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-date-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 5px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-date-btn:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .quick-date-btn.active {
+            background: #052e1f;
+            color: #ffffff;
+            border-color: #052e1f;
+        }
+
+        /* ---------------------------------------------------- */
+        /* CAMPAIGN CLICKS TABLE CARD */
+        /* ---------------------------------------------------- */
+        .clicks-table-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .clicks-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .clicks-table th {
+            text-align: left;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-bottom: 1.5px solid #e2e8f0;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .clicks-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .clicks-table tr:hover td {
+            background: #fbfcfe;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            margin: 0;
+        }
+
+        .modal-close-btn:hover {
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-shell">
+        <%- include('../partials/sidebar', { activePage: 's2s-postbacks' }) %>
+
+            <div class="dashboard-main">
+                <div class="page-header">
+                    <h1>S2S Callbacks & Postbacks</h1>
+                    <p>Manage server-to-server integrations, click tracking attribution, and outgoing callback
+                        dispatches</p>
+                </div>
+
+                <div class="tabs-container"
+                    style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <button type="button" class="tab-btn active" onclick="switchTab('incoming-tab', event)">Promote
+                            Other App in Game Dost</button>
+                        <button type="button" class="tab-btn" onclick="switchTab('outgoing-tab', event)">Promote Game Dost
+                            in Other App</button>
+                        <button type="button" class="tab-btn" onclick="switchTab('clicks-tab', event)">⚡ Campaign Clicks
+                            & Attributions</button>
+                    </div>
+                    <a href="/cpa-docs" class="tab-btn"
+                        style="background: #10b981; color: #ffffff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        CPA Postback Docs
+                    </a>
+                </div>
+
+                <!-- TAB 1: PROMOTE OTHER APP IN GAME DOST -->
+                <div id="incoming-tab" class="tab-content active">
+                    <!-- Active Configurations & Add Form -->
+                    <div class="flex-container" style="margin-bottom: 28px;">
+                        <!-- Add Form -->
+                        <div class="form-card">
+                            <h3 class="section-title">Configure (Promote Other App in Game Dost)</h3>
+                            <form id="incomingForm" onsubmit="saveIncomingPromo(event)">
+                                <div class="form-group">
+                                    <label for="trackerCode">Tracker / Refer Code</label>
+                                    <input type="text" id="trackerCode" name="trackerCode" class="form-control"
+                                        placeholder="e.g. dbunny_promo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="promoSecretKey">Shared Secret Key</label>
+                                    <input type="text" id="promoSecretKey" name="promoSecretKey" class="form-control"
+                                        placeholder="e.g. random_key_xyz" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="promoEventId">Event Identifier (Triggered by Clone)</label>
+                                    <input type="text" id="promoEventId" name="promoEventId" class="form-control"
+                                        placeholder="e.g. first_withdraw" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="promoCoins">Coins Mapped (Reward user in Game Dost)</label>
+                                    <input type="number" id="promoCoins" name="promoCoins" class="form-control"
+                                        placeholder="e.g. 200" required>
+                                </div>
+                                <button type="submit" class="btn-submit">Save Callback Config</button>
+                            </form>
+                        </div>
+
+                        <!-- Config List -->
+                        <div class="list-card">
+                            <h3 class="section-title">Active Configurations (Promote Other App in Game Dost)</h3>
+                            <div style="overflow-x: auto;">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tracker Code</th>
+                                            <th>Secret Key</th>
+                                            <th>Events & Rewards</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% if (!incomingPromos || incomingPromos.length===0) { %>
+                                            <tr>
+                                                <td colspan="4" style="text-align: center; color: #64748b;">No
+                                                    configurations added yet.</td>
+                                            </tr>
+                                            <% } else { %>
+                                                <% incomingPromos.forEach(promo=> { %>
+                                                    <tr>
+                                                        <td style="font-weight: 700; color: #0f172a;">
+                                                            <%= promo.trackerCode %>
+                                                        </td>
+                                                        <td><span style="font-family: monospace; font-size: 11.5px;">
+                                                                <%= promo.secretKey %>
+                                                            </span></td>
+                                                        <td>
+                                                            <ul
+                                                                style="margin: 0; padding-left: 14px; list-style-type: disc;">
+                                                                <% (promo.events || []).forEach(e=> { %>
+                                                                    <li style="margin-bottom: 12px; color: #475569;">
+                                                                        <code
+                                                                            style="font-weight:700;"><%= e.eventId %></code>
+                                                                        -> <span class="badge-success-glow">
+                                                                            <%= e.coins %> Coins
+                                                                        </span>
+                                                                        <div
+                                                                            style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+                                                                            <button type="button"
+                                                                                class="action-btn-pill btn-edit"
+                                                                                data-id="<%= promo._id %>"
+                                                                                data-tracker="<%= promo.trackerCode %>"
+                                                                                data-secret="<%= promo.secretKey %>"
+                                                                                data-event="<%= e.eventId %>"
+                                                                                data-coins="<%= e.coins %>"
+                                                                                onclick="handleEditPromo(this)">✏️ Edit
+                                                                                Event</button>
+                                                                            <button type="button"
+                                                                                class="action-btn-pill btn-copy"
+                                                                                data-tracker="<%= promo.trackerCode %>"
+                                                                                data-event="<%= e.eventId %>"
+                                                                                onclick="handleCopyPromoUrl(this)">Callback
+                                                                                URL</button>
+                                                                        </div>
+                                                                    </li>
+                                                                    <% }) %>
+                                                            </ul>
+                                                        </td>
+                                                        <td>
+                                                            <div
+                                                                style="display: flex; gap: 6px; flex-direction: column;">
+                                                                <button type="button" class="action-btn-pill btn-edit"
+                                                                    data-id="<%= promo._id %>"
+                                                                    data-tracker="<%= promo.trackerCode %>"
+                                                                    data-secret="<%= promo.secretKey %>"
+                                                                    data-event="<%= (promo.events && promo.events[0]) ? promo.events[0].eventId : '' %>"
+                                                                    data-coins="<%= (promo.events && promo.events[0]) ? promo.events[0].coins : '' %>"
+                                                                    onclick="handleEditPromo(this)">✏️ Edit</button>
+                                                                <button type="button" class="action-btn-pill btn-delete"
+                                                                    data-id="<%= promo._id %>"
+                                                                    onclick="handleDeletePromo(this)">Delete</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <% }) %>
+                                                        <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STATS OVERVIEW CARDS -->
+                    <div class="stats-overview-grid">
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-emerald">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Conversions</span>
+                                <span class="stat-val" id="statIncomingTotalConv">
+                                    <%= (incomingStats && incomingStats.totalConversions) ?
+                                        incomingStats.totalConversions.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-rose">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Failed Requests</span>
+                                <span class="stat-val" id="statIncomingFailed" style="color: #e11d48;">
+                                    <%= (incomingStats && incomingStats.failedRequests) ?
+                                        incomingStats.failedRequests.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-amber">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Today's Coins (IST)</span>
+                                <span class="stat-val" id="statIncomingTodayCoins" style="color: #d97706;">
+                                    <%= (incomingStats && incomingStats.todayCoins) ?
+                                        incomingStats.todayCoins.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-blue">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Yesterday Coins (IST)</span>
+                                <span class="stat-val" id="statIncomingYestCoins" style="color: #2563eb;">
+                                    <%= (incomingStats && incomingStats.yesterdayCoins) ?
+                                        incomingStats.yesterdayCoins.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-purple">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Lifetime Coins</span>
+                                <span class="stat-val" id="statIncomingTotalCoins" style="color: #7c3aed;">
+                                    <%= (incomingStats && incomingStats.totalCoins) ?
+                                        incomingStats.totalCoins.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. SEARCH & FILTERS CARD FOR INCOMING LOGS -->
+                    <div class="filter-card-shell">
+                        <div class="filter-header-row">
+                            <div class="filter-title-grp">
+                                <h3>Incoming Postback Conversions & Stats</h3>
+                                <span class="filter-count-badge" id="incomingCountBadge">
+                                    <%= (incomingLogs || []).length %> Logs
+                                </span>
+                            </div>
+                            <div class="filter-actions-grp">
+                                <button type="button" class="btn-filter-refresh" id="btnRefreshIncoming"
+                                    onclick="refreshIncomingTable()">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Refresh
+                                </button>
+                                <button type="button" class="btn-clear-range" onclick="clearIncomingRange()">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                    Clear Selected Range
+                                </button>
+                                <button type="button" class="btn-clear-all-link" onclick="clearIncomingAll()">
+                                    Clear All History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="filters-inputs-grid"
+                            style="grid-template-columns: 1.2fr 1.1fr 1fr 1.4fr 1fr 1fr 1fr;">
+                            <div class="filter-input-col">
+                                <label for="filterIncomingTracker">TRACKER CODE</label>
+                                <select id="filterIncomingTracker" class="filter-field"
+                                    onchange="triggerIncomingFilterDebounced()">
+                                    <option value="">All Trackers</option>
+                                    <% (incomingPromos || []).forEach(p=> { %>
+                                        <option value="<%= p.trackerCode %>">
+                                            <%= p.trackerCode %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterIncomingEvent">EVENT ID</label>
+                                <input type="text" id="filterIncomingEvent" class="filter-field"
+                                    placeholder="e.g. first_withdraw" oninput="triggerIncomingFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterIncomingStatus">STATUS</label>
+                                <select id="filterIncomingStatus" class="filter-field"
+                                    onchange="triggerIncomingFilterDebounced()">
+                                    <option value="">All Statuses</option>
+                                    <option value="credited">Credited (Success)</option>
+                                    <option value="alreadyProcessed">Already Done</option>
+                                    <option value="failed">Failed / Error</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterIncomingSearch">USER ID / EMAIL / TXN</label>
+                                <div class="search-box-wrap">
+                                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                    <input type="text" id="filterIncomingSearch" class="filter-field"
+                                        placeholder="Search user ID or txn..."
+                                        oninput="triggerIncomingFilterDebounced()">
+                                </div>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterIncomingFrom">FROM DATE</label>
+                                <input type="date" id="filterIncomingFrom" class="filter-field"
+                                    onchange="triggerIncomingFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterIncomingTo">TO DATE</label>
+                                <input type="date" id="filterIncomingTo" class="filter-field"
+                                    onchange="triggerIncomingFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <button type="button" class="btn-reset-filters" onclick="resetIncomingFilters()">
+                                    ✕ Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="quick-date-bar">
+                            <span class="quick-date-label">QUICK DATE:</span>
+                            <button type="button" class="quick-date-btn active incoming-quick-btn" data-range="all"
+                                onclick="setIncomingQuickDate('all', this)">All Time</button>
+                            <button type="button" class="quick-date-btn incoming-quick-btn" data-range="today"
+                                onclick="setIncomingQuickDate('today', this)">Today</button>
+                            <button type="button" class="quick-date-btn incoming-quick-btn" data-range="yesterday"
+                                onclick="setIncomingQuickDate('yesterday', this)">Yesterday</button>
+                            <button type="button" class="quick-date-btn incoming-quick-btn" data-range="last7"
+                                onclick="setIncomingQuickDate('last7', this)">Last 7 Days</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. INCOMING LOGS TABLE CARD -->
+                    <div class="clicks-table-card">
+                        <div style="overflow-x: auto;">
+                            <table class="clicks-table" id="incomingLogsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Logged Time (IST)</th>
+                                        <th>Game Dost User</th>
+                                        <th>Tracker Code</th>
+                                        <th>Event ID</th>
+                                        <th>Reward</th>
+                                        <th>Status</th>
+                                        <th>Order / Txn ID</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incomingLogsTableBody">
+                                    <% if (!incomingLogs || incomingLogs.length===0) { %>
+                                        <tr>
+                                            <td colspan="8"
+                                                style="text-align: center; color: #64748b; padding: 50px 20px; font-size: 14px; font-weight: 500;">
+                                                No incoming promo conversions recorded yet.
+                                            </td>
+                                        </tr>
+                                        <% } else { %>
+                                            <% incomingLogs.forEach(log=> { %>
+                                                <tr>
+                                                    <td style="font-size: 12.5px; color: #475569; white-space: nowrap;">
+                                                        <%= new Date(log.createdAt).toLocaleString() %>
+                                                    </td>
+                                                    <td>
+                                                        <div
+                                                            style="font-weight: 700; color: #0f172a; font-family: monospace; font-size: 12.5px;">
+                                                            <%= log.userId || '-' %>
+                                                        </div>
+                                                        <% if (log.userEmail) { %>
+                                                            <div style="font-size: 11px; color: #64748b;">
+                                                                <%= log.userEmail %>
+                                                            </div>
+                                                            <% } %>
+                                                    </td>
+                                                    <td><span class="badge-code">
+                                                            <%= log.offerId || (log.payload && log.payload.tracker_code)
+                                                                || '-' %>
+                                                        </span></td>
+                                                    <td><span style="font-weight: 700; color: #0f172a;">
+                                                            <%= log.eventId || (log.payload && log.payload.event) || '-'
+                                                                %>
+                                                        </span></td>
+                                                    <td><span class="badge-success-glow" style="font-size: 12px;">+<%=
+                                                                log.payout || 0 %> Coins</span></td>
+                                                    <td>
+                                                        <% if (log.status==='credited' ) { %>
+                                                            <span class="badge-status-ok">Credited</span>
+                                                            <% } else if (log.status==='alreadyProcessed' ) { %>
+                                                                <span class="badge-pending">Already Done</span>
+                                                                <% } else { %>
+                                                                    <span class="badge-status-err">Failed</span>
+                                                                    <% } %>
+                                                    </td>
+                                                    <td style="font-family: monospace; font-size: 11px; color: #64748b; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                                                        title="<%= log.txnId || '' %>">
+                                                        <%= log.txnId || '-' %>
+                                                    </td>
+                                                    <td>
+                                                        <button type="button" class="action-btn-pill btn-view"
+                                                            data-payload="<%= encodeURIComponent(JSON.stringify(log.payload || {})) %>"
+                                                            data-status="<%= log.status %>"
+                                                            data-txn="<%= log.txnId || '' %>"
+                                                            data-time="<%= new Date(log.createdAt).toLocaleString() %>"
+                                                            onclick="handleViewPayload(this)">
+                                                            👁️ View Data
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PROMOTE GAME DOST IN OTHER APP -->
+                <div id="outgoing-tab" class="tab-content">
+                    <!-- Active Configurations & Add Form -->
+                    <div class="flex-container" style="margin-bottom: 28px;">
+                        <!-- Add Form -->
+                        <div class="form-card">
+                            <h3 class="section-title">Configure (Promote Game Dost in Other App)</h3>
+                            <form id="outgoingForm" onsubmit="savePublisherPostback(event)">
+                                <div class="form-group">
+                                    <label for="referCode">Referrer / Publisher Code</label>
+                                    <input type="text" id="referCode" name="referCode" class="form-control"
+                                        placeholder="e.g. db_ref_123" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postbackUrl">Postback URL (Target Clone App API)</label>
+                                    <input type="url" id="postbackUrl" name="postbackUrl" class="form-control"
+                                        placeholder="https://cloneapp.gamedost.zodplaygames.com/api/postback/incoming-task"
+                                        required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="secretKey">Shared Secret Key</label>
+                                    <input type="text" id="secretKey" name="secretKey" class="form-control"
+                                        placeholder="e.g. shared_security_key" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="outgoingPackageId">Clone App Package Name (Required for redirect
+                                        URL)</label>
+                                    <input type="text" id="outgoingPackageId" name="outgoingPackageId"
+                                        class="form-control" value="<%= ownPackageId || '' %>"
+                                        placeholder="e.g. com.diamondbunny.app" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Assigned Tasks (Trigger callback when user completes these)</label>
+                                    <div class="task-checklist">
+                                        <div class="checklist-header">GLOBAL SYSTEM EVENTS</div>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="super_offer_claim">
+                                            <span>Super Offer Claim</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="diamond_game_limit">
+                                            <span>Arrow Wave Today Limit Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="battle_match_complete">
+                                            <span>Battle Arena Match Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="first_withdraw">
+                                            <span>First Withdraw / Redeem Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="watch_video">
+                                            <span>Watch Video Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="offerwall_task_complete">
+                                            <span>Offerwall Task Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="daily_task_complete">
+                                            <span>Any Daily Task Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="read_earn_complete">
+                                            <span>Read & Earn Article Complete</span>
+                                        </label>
+                                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                                            <input type="checkbox" name="assignedTasks" value="play_games_complete">
+                                            <span>Play Games Complete</span>
+                                        </label>
+
+                                        <div class="checklist-header">DAILY TASKS</div>
+                                        <% (dailyTasks || []).forEach(task=> { %>
+                                            <label class="task-item">
+                                                <input type="checkbox" name="assignedTasks" value="<%= task.offerId %>">
+                                                <span>
+                                                    <%= task.offerName %> (<%= task.offerId %>)
+                                                </span>
+                                            </label>
+                                            <% }) %>
+
+                                                <div class="checklist-header">READ & EARN ARTICLES</div>
+                                                <% (readEarnTasks || []).forEach(task=> { %>
+                                                    <label class="task-item">
+                                                        <input type="checkbox" name="assignedTasks"
+                                                            value="<%= task.offerId %>">
+                                                        <span>
+                                                            <%= task.offerName %> (<%= task.offerId %>)
+                                                        </span>
+                                                    </label>
+                                                    <% }) %>
+
+                                                        <div class="checklist-header">PLAY GAMES</div>
+                                                        <% (playGamesTasks || []).forEach(task=> { %>
+                                                            <label class="task-item">
+                                                                <input type="checkbox" name="assignedTasks"
+                                                                    value="<%= task.offerId %>">
+                                                                <span>
+                                                                    <%= task.offerName %> (<%= task.offerId %>)
+                                                                </span>
+                                                            </label>
+                                                            <% }) %>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-submit">Save Postback Settings</button>
+                            </form>
+                        </div>
+
+                        <!-- Config List -->
+                        <div class="list-card">
+                            <h3 class="section-title">Active Configurations (Promote Game Dost in Other App)</h3>
+                            <div style="overflow-x: auto;">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Refer Code</th>
+                                            <th>Postback URL</th>
+                                            <th>Secret Key</th>
+                                            <th>Assigned Tasks</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% if (!publisherPostbacks || publisherPostbacks.length===0) { %>
+                                            <tr>
+                                                <td colspan="5" style="text-align: center; color: #64748b;">No
+                                                    configurations added yet.</td>
+                                            </tr>
+                                            <% } else { %>
+                                                <% publisherPostbacks.forEach(pub=> { %>
+                                                    <tr>
+                                                        <td style="font-weight: 700; color: #0f172a;">
+                                                            <%= pub.referCode %>
+                                                        </td>
+                                                        <td
+                                                            style="max-width: 220px; word-break: break-all; font-family: monospace; font-size: 11px;">
+                                                            <%= pub.postbackUrl %>
+                                                        </td>
+                                                        <td><span style="font-family: monospace; font-size: 11.5px;">
+                                                                <%= pub.secretKey %>
+                                                            </span></td>
+                                                        <td>
+                                                            <div
+                                                                style="max-height: 100px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 4px;">
+                                                                <% (pub.assignedTasks || []).forEach(t=> { %>
+                                                                    <span class="badge-code"
+                                                                        style="font-size: 10.5px; padding: 2px 6px;">
+                                                                        <%= t %>
+                                                                    </span>
+                                                                    <% }) %>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div
+                                                                style="display: flex; gap: 6px; flex-direction: column;">
+                                                                <button type="button" class="action-btn-pill btn-copy"
+                                                                    style="color:#6366f1; border-color:#c7d2fe; background:#e0e7ff;"
+                                                                    data-refer="<%= pub.referCode %>"
+                                                                    onclick="handleCopyRedirect(this)">📋 Copy
+                                                                    Link</button>
+                                                                <button type="button" class="action-btn-pill btn-edit"
+                                                                    data-id="<%= pub._id %>"
+                                                                    data-refer="<%= pub.referCode %>"
+                                                                    data-url="<%= pub.postbackUrl %>"
+                                                                    data-secret="<%= pub.secretKey %>"
+                                                                    data-package="<%= pub.packageId || '' %>"
+                                                                    data-tasks="<%= (pub.assignedTasks || []).join(',') %>"
+                                                                    onclick="handleEditPublisher(this)">✏️ Edit</button>
+                                                                <button type="button" class="action-btn-pill btn-test"
+                                                                    data-id="<%= pub._id %>"
+                                                                    data-tasks="<%= (pub.assignedTasks || []).join(',') %>"
+                                                                    onclick="handleTestPostback(this)">Test</button>
+                                                                <button type="button" class="action-btn-pill btn-delete"
+                                                                    data-id="<%= pub._id %>"
+                                                                    onclick="handleDeletePublisher(this)">Delete</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <% }) %>
+                                                        <% } %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STATS OVERVIEW CARDS -->
+                    <div class="stats-overview-grid">
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-blue">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Dispatches</span>
+                                <span class="stat-val" id="statOutgoingTotalDisp">
+                                    <%= (outgoingStats && outgoingStats.totalDispatches) ?
+                                        outgoingStats.totalDispatches.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-emerald">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Delivered (200 OK)</span>
+                                <span class="stat-val" id="statOutgoingSuccessDisp" style="color: #059669;">
+                                    <%= (outgoingStats && outgoingStats.successDispatches) ?
+                                        outgoingStats.successDispatches.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-rose">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Failed (4xx / 5xx)</span>
+                                <span class="stat-val" id="statOutgoingFailedDisp" style="color: #e11d48;">
+                                    <%= (outgoingStats && outgoingStats.failedDispatches) ?
+                                        outgoingStats.failedDispatches.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-amber">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Today's Payout Coins</span>
+                                <span class="stat-val" id="statOutgoingTodayCoins" style="color: #d97706;">
+                                    <%= (outgoingStats && outgoingStats.todayCoins) ?
+                                        outgoingStats.todayCoins.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-purple">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Yesterday Payout</span>
+                                <span class="stat-val" id="statOutgoingYestCoins" style="color: #7c3aed;">
+                                    <%= (outgoingStats && outgoingStats.yesterdayCoins) ?
+                                        outgoingStats.yesterdayCoins.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-metric-card">
+                            <div class="stat-icon-wrapper stat-icon-emerald">
+                                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label">Lifetime Payout</span>
+                                <span class="stat-val" id="statOutgoingTotalCoins" style="color: #052e1f;">
+                                    <%= (outgoingStats && outgoingStats.totalCoins) ?
+                                        outgoingStats.totalCoins.toLocaleString() : 0 %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. SEARCH & FILTERS CARD FOR OUTGOING LOGS -->
+                    <div class="filter-card-shell">
+                        <div class="filter-header-row">
+                            <div class="filter-title-grp">
+                                <h3>Outgoing Postback Dispatches & History</h3>
+                                <span class="filter-count-badge" id="outgoingCountBadge">
+                                    <%= (outgoingLogs || []).length %> Logs
+                                </span>
+                            </div>
+                            <div class="filter-actions-grp">
+                                <button type="button" class="btn-filter-refresh" id="btnRefreshOutgoing"
+                                    onclick="refreshOutgoingTable()">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Refresh
+                                </button>
+                                <button type="button" class="btn-clear-range" onclick="clearOutgoingRange()">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                    Clear Selected Range
+                                </button>
+                                <button type="button" class="btn-clear-all-link" onclick="clearOutgoingAll()">
+                                    Clear All History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="filters-inputs-grid"
+                            style="grid-template-columns: 1.2fr 1.1fr 1fr 1.4fr 1fr 1fr 1fr;">
+                            <div class="filter-input-col">
+                                <label for="filterOutgoingRefer">REFER / PUB CODE</label>
+                                <select id="filterOutgoingRefer" class="filter-field"
+                                    onchange="triggerOutgoingFilterDebounced()">
+                                    <option value="">All Refer Codes</option>
+                                    <% (publisherPostbacks || []).forEach(p=> { %>
+                                        <option value="<%= p.referCode %>">
+                                            <%= p.referCode %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterOutgoingOffer">EVENT / OFFER ID</label>
+                                <input type="text" id="filterOutgoingOffer" class="filter-field"
+                                    placeholder="e.g. super_offer_claim" oninput="triggerOutgoingFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterOutgoingStatus">DELIVERY STATUS</label>
+                                <select id="filterOutgoingStatus" class="filter-field"
+                                    onchange="triggerOutgoingFilterDebounced()">
+                                    <option value="">All Statuses</option>
+                                    <option value="sent">Delivered (200 OK)</option>
+                                    <option value="failed">Failed / Error</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterOutgoingSearch">USER ID / PUB UID / GAID</label>
+                                <div class="search-box-wrap">
+                                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                    <input type="text" id="filterOutgoingSearch" class="filter-field"
+                                        placeholder="Search UID, Pub UID, GAID..."
+                                        oninput="triggerOutgoingFilterDebounced()">
+                                </div>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterOutgoingFrom">FROM DATE</label>
+                                <input type="date" id="filterOutgoingFrom" class="filter-field"
+                                    onchange="triggerOutgoingFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterOutgoingTo">TO DATE</label>
+                                <input type="date" id="filterOutgoingTo" class="filter-field"
+                                    onchange="triggerOutgoingFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <button type="button" class="btn-reset-filters" onclick="resetOutgoingFilters()">
+                                    ✕ Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="quick-date-bar">
+                            <span class="quick-date-label">QUICK DATE:</span>
+                            <button type="button" class="quick-date-btn active outgoing-quick-btn" data-range="all"
+                                onclick="setOutgoingQuickDate('all', this)">All Time</button>
+                            <button type="button" class="quick-date-btn outgoing-quick-btn" data-range="today"
+                                onclick="setOutgoingQuickDate('today', this)">Today</button>
+                            <button type="button" class="quick-date-btn outgoing-quick-btn" data-range="yesterday"
+                                onclick="setOutgoingQuickDate('yesterday', this)">Yesterday</button>
+                            <button type="button" class="quick-date-btn outgoing-quick-btn" data-range="last7"
+                                onclick="setOutgoingQuickDate('last7', this)">Last 7 Days</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. OUTGOING LOGS TABLE CARD -->
+                    <div class="clicks-table-card">
+                        <div style="overflow-x: auto;">
+                            <table class="clicks-table" id="outgoingLogsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Dispatched Time (IST)</th>
+                                        <th>Game Dost UID</th>
+                                        <th>Partner User ID</th>
+                                        <th>Refer Code</th>
+                                        <th>Triggered Event / Offer</th>
+                                        <th>Coins</th>
+                                        <th>Delivery Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="outgoingLogsTableBody">
+                                    <% if (!outgoingLogs || outgoingLogs.length===0) { %>
+                                        <tr>
+                                            <td colspan="8"
+                                                style="text-align: center; color: #64748b; padding: 50px 20px; font-size: 14px; font-weight: 500;">
+                                                No outgoing publisher postback logs recorded yet.
+                                            </td>
+                                        </tr>
+                                        <% } else { %>
+                                            <% outgoingLogs.forEach(log=> { %>
+                                                <tr>
+                                                    <td style="font-size: 12.5px; color: #475569; white-space: nowrap;">
+                                                        <%= new Date(log.createdAt).toLocaleString() %>
+                                                    </td>
+                                                    <td
+                                                        style="font-family: monospace; font-size: 12px; color: #334155;">
+                                                        <%= log.userId || '-' %>
+                                                    </td>
+                                                    <td
+                                                        style="font-family: monospace; font-size: 12px; color: #0f172a; font-weight: 600;">
+                                                        <%= (log.payload && log.payload.publisherUid) || '-' %>
+                                                    </td>
+                                                    <td><span class="badge-code">
+                                                            <%= (log.payload && log.payload.publisherRef) || '-' %>
+                                                        </span></td>
+                                                    <td><span style="font-weight: 700; color: #0f172a;">
+                                                            <%= log.offerId || log.eventId || '-' %>
+                                                        </span></td>
+                                                    <td><span class="badge-success-glow" style="font-size: 12px;">
+                                                            <%= log.payout || 0 %> Coins
+                                                        </span></td>
+                                                    <td>
+                                                        <% if (log.status==='sent' || (log.responseStatus>= 200 &&
+                                                            log.responseStatus < 300)) { %>
+                                                                <span class="badge-status-ok">Delivered (<%=
+                                                                        log.responseStatus || 200 %>)</span>
+                                                                <% } else if (log.status==='failed' ||
+                                                                    log.responseStatus>= 400) { %>
+                                                                    <span class="badge-status-err">Failed (<%=
+                                                                            log.responseStatus || 500 %>)</span>
+                                                                    <% } else { %>
+                                                                        <span class="badge-status-none">
+                                                                            <%= log.status || 'Pending' %>
+                                                                        </span>
+                                                                        <% } %>
+                                                    </td>
+                                                    <td>
+                                                        <% const respBody=log.postbackResponseBody || log.responseBody
+                                                            || '' ; const respCode=log.postbackResponseCode ||
+                                                            log.responseStatus || 0; const reqUrl=(log.payload &&
+                                                            log.payload.url) || '' ; %>
+                                                            <% if (respBody || respCode || reqUrl) { %>
+                                                                <button type="button" class="action-btn-pill btn-view"
+                                                                    data-body="<%= encodeURIComponent(respBody) %>"
+                                                                    data-code="<%= respCode %>"
+                                                                    data-url="<%= encodeURIComponent(reqUrl) %>"
+                                                                    data-time="<%= new Date(log.createdAt).toLocaleString() %>"
+                                                                    onclick="handleViewResponse(this)">
+                                                                    👁️ Response
+                                                                </button>
+                                                                <% } else { %>
+                                                                    <span
+                                                                        style="color: #cbd5e1; font-size: 12px;">-</span>
+                                                                    <% } %>
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CAMPAIGN CLICKS & ATTRIBUTIONS -->
+                <div id="clicks-tab" class="tab-content">
+                    <!-- 1. SEARCH & FILTERS CARD (EXACT MATCH TO DESIGN) -->
+                    <div class="filter-card-shell">
+                        <div class="filter-header-row">
+                            <div class="filter-title-grp">
+                                <h3>Search & Filters</h3>
+                                <span class="filter-count-badge" id="clicksCountBadge">
+                                    <%= (trackerClicks || []).length %> Logs
+                                </span>
+                            </div>
+                            <div class="filter-actions-grp">
+                                <button type="button" class="btn-filter-refresh" id="btnRefreshClicks"
+                                    onclick="refreshClicksTable()">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Refresh
+                                </button>
+                                <button type="button" class="btn-clear-range" onclick="clearSelectedRange()">
+                                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                    Clear Selected Range
+                                </button>
+                                <button type="button" class="btn-clear-all-link" onclick="clearAllClicksHistory()">
+                                    Clear All History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="filters-inputs-grid">
+                            <div class="filter-input-col">
+                                <label for="filterPublisher">PUBLISHER CODE</label>
+                                <select id="filterPublisher" name="filterPublisher" class="filter-field"
+                                    onchange="triggerFilterDebounced()">
+                                    <option value="">All Publishers</option>
+                                    <% const allPublishersSet=new Set(); (publisherPostbacks || []).forEach(p=> { if (p
+                                        && p.referCode) allPublishersSet.add(p.referCode); });
+                                        (incomingPromos || []).forEach(p => { if (p && p.trackerCode)
+                                        allPublishersSet.add(p.trackerCode); });
+                                        Array.from(allPublishersSet).forEach(pubCode => {
+                                        %>
+                                        <option value="<%= pubCode %>">
+                                            <%= pubCode %>
+                                        </option>
+                                        <% }) %>
+                                </select>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterUid">USER ID / PUB UID</label>
+                                <div class="search-box-wrap">
+                                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                    <input type="text" id="filterUid" name="filterUid" class="filter-field"
+                                        placeholder="Search by UID..." oninput="triggerFilterDebounced()">
+                                </div>
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterFromDate">FROM DATE</label>
+                                <input type="date" id="filterFromDate" name="filterFromDate" class="filter-field"
+                                    onchange="triggerFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <label for="filterToDate">TO DATE</label>
+                                <input type="date" id="filterToDate" name="filterToDate" class="filter-field"
+                                    onchange="triggerFilterDebounced()">
+                            </div>
+
+                            <div class="filter-input-col">
+                                <button type="button" class="btn-reset-filters" onclick="resetFilters()">
+                                    ✕ Reset Filters
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="quick-date-bar">
+                            <span class="quick-date-label">QUICK DATE:</span>
+                            <button type="button" class="quick-date-btn active" data-range="all"
+                                onclick="setQuickDate('all', this)">All Time</button>
+                            <button type="button" class="quick-date-btn" data-range="today"
+                                onclick="setQuickDate('today', this)">Today</button>
+                            <button type="button" class="quick-date-btn" data-range="yesterday"
+                                onclick="setQuickDate('yesterday', this)">Yesterday</button>
+                            <button type="button" class="quick-date-btn" data-range="last7"
+                                onclick="setQuickDate('last7', this)">Last 7 Days</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. CAMPAIGN CLICKS & ATTRIBUTIONS TABLE CARD -->
+                    <div class="clicks-table-card">
+                        <div style="overflow-x: auto;">
+                            <table class="clicks-table" id="clicksTable">
+                                <thead>
+                                    <tr>
+                                        <th>Tracker Code</th>
+                                        <th>Pub User ID</th>
+                                        <th>Refer Code</th>
+                                        <th>GAID</th>
+                                        <th>Attribution Status</th>
+                                        <th>Postback Delivery</th>
+                                        <th>Click Time</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clicksTableBody">
+                                    <% if (!trackerClicks || trackerClicks.length===0) { %>
+                                        <tr>
+                                            <td colspan="8"
+                                                style="text-align: center; color: #64748b; padding: 60px 20px; font-size: 14px; font-weight: 500;">
+                                                No campaign click logs recorded yet.
+                                            </td>
+                                        </tr>
+                                        <% } else { %>
+                                            <% trackerClicks.forEach(c=> { %>
+                                                <tr>
+                                                    <td style="font-weight: 700; color: #0f172a;">
+                                                        <%= c.referCode || '-' %>
+                                                    </td>
+                                                    <td
+                                                        style="font-family: monospace; font-size: 12px; color: #334155;">
+                                                        <%= c.publisherUid || '-' %>
+                                                    </td>
+                                                    <td><span class="badge-code">
+                                                            <%= c.referCode || '-' %>
+                                                        </span></td>
+                                                    <td style="font-family: monospace; font-size: 11.5px; color: #64748b; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+                                                        title="<%= c.gaid || '' %>">
+                                                        <%= c.gaid || '-' %>
+                                                    </td>
+                                                    <td>
+                                                        <% if (c.status==='attributed' ) { %>
+                                                            <span class="badge-attributed">Attributed</span>
+                                                            <% } else { %>
+                                                                <span class="badge-pending">Pending</span>
+                                                                <% } %>
+                                                    </td>
+                                                    <td>
+                                                        <% if (c.postbackStatus==='sent' ) { %>
+                                                            <span class="badge-status-ok">Delivered (<%=
+                                                                    c.postbackResponseCode || 200 %>)</span>
+                                                            <% } else if (c.postbackStatus==='failed' ) { %>
+                                                                <span class="badge-status-err">Failed (<%=
+                                                                        c.postbackResponseCode || 500 %>)</span>
+                                                                <% } else { %>
+                                                                    <span class="badge-status-none">Pending</span>
+                                                                    <% } %>
+                                                    </td>
+                                                    <td style="font-size: 12.5px; color: #475569;">
+                                                        <%= new Date(c.createdAt).toLocaleString() %>
+                                                    </td>
+                                                    <td>
+                                                        <% if (c.postbackResponseBody || c.postbackResponseCode) { %>
+                                                            <button type="button" class="action-btn-pill btn-view"
+                                                                data-body="<%= encodeURIComponent(c.postbackResponseBody || '') %>"
+                                                                data-code="<%= c.postbackResponseCode || 0 %>"
+                                                                data-time="<%= c.postbackSentAt ? new Date(c.postbackSentAt).toLocaleString() : '' %>"
+                                                                onclick="handleViewResponse(this)">
+                                                                👁️ View Response
+                                                            </button>
+                                                            <% } else { %>
+                                                                <span style="color: #cbd5e1; font-size: 12px;">-</span>
+                                                                <% } %>
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                                    <% } %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <!-- S2S Edit Promo Modal -->
+    <div id="editPromoModal"
+        style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div
+            style="background-color: #fefefe; margin: 8% auto; padding: 28px; border: 1px solid #e2e8f0; width: 90%; max-width: 500px; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <h3 style="margin: 0; color: #0f172a; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Edit
+                    Promo Configuration</h3>
+                <button type="button" class="modal-close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editPromoForm" onsubmit="saveEditedPromo(event)">
+                <input type="hidden" id="editPromoId" name="editPromoId">
+                <input type="hidden" id="editPromoOldEventId" name="editPromoOldEventId">
+                <div class="form-group">
+                    <label for="editTrackerCode">Tracker / Refer Code</label>
+                    <input type="text" id="editTrackerCode" name="editTrackerCode" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPromoSecretKey">Shared Secret Key</label>
+                    <input type="text" id="editPromoSecretKey" name="editPromoSecretKey" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPromoEventId">Event Identifier (Triggered by Clone)</label>
+                    <input type="text" id="editPromoEventId" name="editPromoEventId" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPromoCoins">Coins Mapped (Reward user in Game Dost)</label>
+                    <input type="number" id="editPromoCoins" name="editPromoCoins" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-submit">Update Configuration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- S2S Edit Publisher Postback Modal -->
+    <div id="editPublisherModal"
+        style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div
+            style="background-color: #fefefe; margin: 4% auto; padding: 28px; border: 1px solid #e2e8f0; width: 90%; max-width: 580px; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <h3 style="margin: 0; color: #0f172a; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Edit
+                    Publisher Postback</h3>
+                <button type="button" class="modal-close-btn" onclick="closeEditPublisherModal()">&times;</button>
+            </div>
+            <form id="editPublisherForm" onsubmit="saveEditedPublisher(event)">
+                <input type="hidden" id="editPubId" name="editPubId">
+                <div class="form-group">
+                    <label for="editPubReferCode">Referrer / Publisher Code</label>
+                    <input type="text" id="editPubReferCode" name="editPubReferCode" class="form-control"
+                        placeholder="e.g. db_ref_123" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPubPostbackUrl">Postback URL (Target Clone App API)</label>
+                    <input type="url" id="editPubPostbackUrl" name="editPubPostbackUrl" class="form-control"
+                        placeholder="https://cloneapp.gamedost.zodplaygames.com/api/postback/incoming-task" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPubSecretKey">Shared Secret Key</label>
+                    <input type="text" id="editPubSecretKey" name="editPubSecretKey" class="form-control"
+                        placeholder="e.g. shared_security_key" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPubPackageId">Clone App Package Name</label>
+                    <input type="text" id="editPubPackageId" name="editPubPackageId" class="form-control"
+                        placeholder="e.g. com.diamondbunny.app">
+                </div>
+                <div class="form-group">
+                    <label>Assigned Tasks (Trigger callback when user completes these)</label>
+                    <div class="task-checklist" style="max-height: 220px; overflow-y: auto;">
+                        <div class="checklist-header">GLOBAL SYSTEM EVENTS</div>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="super_offer_claim">
+                            <span>Super Offer Claim</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="diamond_game_limit">
+                            <span>Arrow Wave Today Limit Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="battle_match_complete">
+                            <span>Battle Arena Match Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="first_withdraw">
+                            <span>First Withdraw / Redeem Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="watch_video">
+                            <span>Watch Video Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="offerwall_task_complete">
+                            <span>Offerwall Task Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="daily_task_complete">
+                            <span>Any Daily Task Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="read_earn_complete">
+                            <span>Read & Earn Article Complete</span>
+                        </label>
+                        <label class="task-item" style="color: #052e1f; font-weight: 700;">
+                            <input type="checkbox" name="editAssignedTasks" value="play_games_complete">
+                            <span>Play Games Complete</span>
+                        </label>
+
+                        <div class="checklist-header">DAILY TASKS</div>
+                        <% (dailyTasks || []).forEach(task=> { %>
+                            <label class="task-item">
+                                <input type="checkbox" name="editAssignedTasks" value="<%= task.offerId %>">
+                                <span>
+                                    <%= task.offerName %> (<%= task.offerId %>)
+                                </span>
+                            </label>
+                            <% }) %>
+
+                                <div class="checklist-header">READ & EARN ARTICLES</div>
+                                <% (readEarnTasks || []).forEach(task=> { %>
+                                    <label class="task-item">
+                                        <input type="checkbox" name="editAssignedTasks" value="<%= task.offerId %>">
+                                        <span>
+                                            <%= task.offerName %> (<%= task.offerId %>)
+                                        </span>
+                                    </label>
+                                    <% }) %>
+
+                                        <div class="checklist-header">PLAY GAMES</div>
+                                        <% (playGamesTasks || []).forEach(task=> { %>
+                                            <label class="task-item">
+                                                <input type="checkbox" name="editAssignedTasks"
+                                                    value="<%= task.offerId %>">
+                                                <span>
+                                                    <%= task.offerName %> (<%= task.offerId %>)
+                                                </span>
+                                            </label>
+                                            <% }) %>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Update Publisher Postback</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- S2S Test Modal -->
+    <div id="testPostbackModal"
+        style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div
+            style="background-color: #fefefe; margin: 10% auto; padding: 28px; border: 1px solid #e2e8f0; width: 90%; max-width: 500px; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <h3 style="margin: 0; color: #0f172a; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">Test
+                    Outgoing S2S Callback</h3>
+                <button type="button" class="modal-close-btn" onclick="closeTestModal()">&times;</button>
+            </div>
+            <form id="testPostbackForm" onsubmit="executePostbackTest(event)">
+                <input type="hidden" id="testPubId" name="testPubId">
+                <div class="form-group">
+                    <label for="testUserId">Target User ID (On Clone App)</label>
+                    <input type="text" id="testUserId" name="testUserId" class="form-control"
+                        placeholder="e.g. test_clone_uid_123" required>
+                </div>
+                <div class="form-group">
+                    <label for="testOfferId">Select Task to Trigger</label>
+                    <select id="testOfferId" name="testOfferId" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="testCoins">Coins Amount</label>
+                    <input type="number" id="testCoins" name="testCoins" class="form-control" value="100" required>
+                </div>
+                <button type="submit" class="btn-submit" id="testSubmitBtn">Execute Callback Test</button>
+            </form>
+
+            <!-- Test Results Output -->
+            <div id="testResultArea"
+                style="display: none; margin-top: 18px; padding: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; font-family: monospace; font-size: 11px; max-height: 220px; overflow-y: auto; word-break: break-all;">
+                <div
+                    style="font-weight: 800; margin-bottom: 6px; color: #0f172a; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px;">
+                    Test Results:</div>
+                <div id="testResultUrl" style="margin-bottom: 6px; color: #475569;"></div>
+                <div id="testResultStatus" style="margin-bottom: 6px; font-weight: 700;"></div>
+                <pre id="testResultBody"
+                    style="margin: 0; white-space: pre-wrap; background: #f1f5f9; padding: 8px; border-radius: 6px; color: #0f172a; border: 1px solid #cbd5e1;"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Response Body Modal -->
+    <div id="viewResponseModal"
+        style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div
+            style="background-color: #fefefe; margin: 8% auto; padding: 28px; border: 1px solid #e2e8f0; width: 90%; max-width: 620px; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <h3 style="margin: 0; color: #0f172a; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">
+                    Partner Postback Details & Response</h3>
+                <button type="button" class="modal-close-btn" onclick="closeResponseModal()">&times;</button>
+            </div>
+            <div
+                style="margin-bottom: 14px; font-size: 13px; color: #475569; display: flex; flex-direction: column; gap: 6px;">
+                <div><strong>Response Code:</strong> <span id="respModalCode" style="font-weight: 700;"></span></div>
+                <div><strong>Dispatched At:</strong> <span id="respModalTime"></span></div>
+            </div>
+
+            <!-- Dispatched URL -->
+            <div style="margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label style="font-size: 12px; font-weight: 700; color: #334155; margin: 0;">Dispatched URL (Hit
+                        Request):</label>
+                    <button type="button" class="action-btn-pill btn-copy"
+                        style="font-size: 11px; padding: 3px 8px; cursor: pointer;" onclick="copyRespModalUrl()">📋 Copy
+                        URL</button>
+                </div>
+                <div id="respModalUrl"
+                    style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 10px; font-family: monospace; font-size: 11.5px; color: #0284c7; word-break: break-all; max-height: 110px; overflow-y: auto;">
+                </div>
+            </div>
+
+            <label style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; display: block;">HTTP
+                Response Body:</label>
+            <pre id="respModalBody"
+                style="margin: 0; max-height: 240px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 12px; font-family: monospace; font-size: 12px;"></pre>
+            <button type="button" class="btn-submit" style="margin-top: 20px;"
+                onclick="closeResponseModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- View Incoming Payload Modal -->
+    <div id="viewPayloadModal"
+        style="display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); font-family: 'Plus Jakarta Sans', sans-serif;">
+        <div
+            style="background-color: #fefefe; margin: 8% auto; padding: 28px; border: 1px solid #e2e8f0; width: 90%; max-width: 580px; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
+                <h3 style="margin: 0; color: #0f172a; font-weight: 800; font-size: 17px; letter-spacing: -0.3px;">
+                    Incoming Postback Payload & Details</h3>
+                <button type="button" class="modal-close-btn" onclick="closePayloadModal()">&times;</button>
+            </div>
+            <div style="margin-bottom: 14px; font-size: 13px; color: #475569;">
+                <div><strong>Status:</strong> <span id="payloadModalStatus" style="font-weight: 700;"></span></div>
+                <div style="margin-top: 4px;"><strong>Txn / Order ID:</strong> <span id="payloadModalTxn"
+                        style="font-family: monospace;"></span></div>
+                <div style="margin-top: 4px;"><strong>Logged Time:</strong> <span id="payloadModalTime"></span></div>
+            </div>
+            <label
+                style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; display: block;">Received
+                Payload / Data:</label>
+            <pre id="payloadModalContent"
+                style="margin: 0; max-height: 280px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; background: #0f172a; color: #38bdf8; padding: 14px; border-radius: 12px; font-family: monospace; font-size: 12px;"></pre>
+            <button type="button" class="btn-submit" style="margin-top: 20px;"
+                onclick="closePayloadModal()">Close</button>
+        </div>
+    </div>
+
+    <%- include('../partials/user_lookup') %>
+        <script src="/js/admin.js"></script>
+        <script src="/js/user_lookup.js"></script>
+        <script>
+            let currentQuickFilter = 'all';
+            let filterDebounceTimer = null;
+
+            let currentIncomingQuickFilter = 'all';
+            let incomingDebounceTimer = null;
+
+            let currentOutgoingQuickFilter = 'all';
+            let outgoingDebounceTimer = null;
+
+            function switchTab(tabId, evt) {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                const targetBtn = evt && evt.currentTarget
+                    ? evt.currentTarget
+                    : Array.from(document.querySelectorAll('.tab-btn')).find(b => {
+                        const oc = b.getAttribute('onclick') || '';
+                        return oc.includes(tabId);
+                    });
+
+                if (targetBtn) targetBtn.classList.add('active');
+
+                const el = document.getElementById(tabId);
+                if (el) el.classList.add('active');
+            }
+
+            function handleEditPromo(btn) {
+                if (!btn || !btn.dataset) return;
+                const id = btn.dataset.id || '';
+                const tracker = btn.dataset.tracker || '';
+                const secret = btn.dataset.secret || '';
+                const eventId = btn.dataset.event || '';
+                const coins = btn.dataset.coins || '';
+                editPromo(tracker, secret, eventId, coins, id);
+            }
+
+            function handleEditPublisher(btn) {
+                if (!btn || !btn.dataset) return;
+                const id = btn.dataset.id || '';
+                const refer = btn.dataset.refer || '';
+                const url = btn.dataset.url || '';
+                const secret = btn.dataset.secret || '';
+                const packageId = btn.dataset.package || '';
+                const tasks = (btn.dataset.tasks || '').split(',').filter(Boolean);
+
+                const idInput = document.getElementById('editPubId');
+                const referInput = document.getElementById('editPubReferCode');
+                const urlInput = document.getElementById('editPubPostbackUrl');
+                const secretInput = document.getElementById('editPubSecretKey');
+                const packageInput = document.getElementById('editPubPackageId');
+                const modal = document.getElementById('editPublisherModal');
+
+                if (idInput) idInput.value = id;
+                if (referInput) referInput.value = refer;
+                if (urlInput) urlInput.value = url;
+                if (secretInput) secretInput.value = secret;
+                if (packageInput) packageInput.value = packageId;
+
+                // Set checkboxes
+                document.querySelectorAll('input[name="editAssignedTasks"]').forEach(cb => {
+                    cb.checked = tasks.includes(cb.value);
+                });
+
+                if (modal) modal.style.display = 'block';
+            }
+
+            function closeEditPublisherModal() {
+                const modal = document.getElementById('editPublisherModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            async function saveEditedPublisher(e) {
+                e.preventDefault();
+                const checkboxes = document.querySelectorAll('input[name="editAssignedTasks"]:checked');
+                const tasks = Array.from(checkboxes).map(cb => cb.value);
+
+                const data = {
+                    id: document.getElementById('editPubId') ? document.getElementById('editPubId').value : '',
+                    referCode: document.getElementById('editPubReferCode') ? document.getElementById('editPubReferCode').value : '',
+                    postbackUrl: document.getElementById('editPubPostbackUrl') ? document.getElementById('editPubPostbackUrl').value : '',
+                    secretKey: document.getElementById('editPubSecretKey') ? document.getElementById('editPubSecretKey').value : '',
+                    packageId: document.getElementById('editPubPackageId') ? document.getElementById('editPubPackageId').value : '',
+                    assignedTasks: tasks
+                };
+
+                try {
+                    const res = await fetch('/s2s-postbacks/publisher/add', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert('Publisher postback configuration updated successfully!');
+                        window.location.reload();
+                    } else {
+                        alert(result.message || 'Failed to update config');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            function handleCopyPromoUrl(btn) {
+                if (!btn || !btn.dataset) return;
+                const tracker = btn.dataset.tracker || '';
+                const eventId = btn.dataset.event || '';
+                copyPromoUrl(tracker, eventId);
+            }
+
+            function handleDeletePromo(btn) {
+                if (!btn || !btn.dataset) return;
+                const id = btn.dataset.id || '';
+                deletePromo(id);
+            }
+
+            function handleCopyRedirect(btn) {
+                if (!btn || !btn.dataset) return;
+                const refer = btn.dataset.refer || '';
+                copyStandardRedirect(refer);
+            }
+
+            function handleTestPostback(btn) {
+                if (!btn || !btn.dataset) return;
+                const id = btn.dataset.id || '';
+                const tasks = btn.dataset.tasks || '';
+                testPostback(id, tasks);
+            }
+
+            function handleDeletePublisher(btn) {
+                if (!btn || !btn.dataset) return;
+                const id = btn.dataset.id || '';
+                deletePublisher(id);
+            }
+
+            function handleViewResponse(btn) {
+                if (!btn || !btn.dataset) return;
+                const body = btn.dataset.body || '';
+                const code = parseInt(btn.dataset.code || '0', 10);
+                const time = btn.dataset.time || '';
+                const url = btn.dataset.url || '';
+                viewResponseBody(body, code, time, url);
+            }
+
+            function editPromo(trackerCode, secretKey, eventId, coins, id) {
+                const idInput = document.getElementById('editPromoId');
+                const oldEventInput = document.getElementById('editPromoOldEventId');
+                const trackerInput = document.getElementById('editTrackerCode');
+                const secretKeyInput = document.getElementById('editPromoSecretKey');
+                const eventIdInput = document.getElementById('editPromoEventId');
+                const coinsInput = document.getElementById('editPromoCoins');
+                const modal = document.getElementById('editPromoModal');
+
+                if (idInput) idInput.value = id || '';
+                if (oldEventInput) oldEventInput.value = eventId || '';
+                if (trackerInput) trackerInput.value = trackerCode || '';
+                if (secretKeyInput) secretKeyInput.value = secretKey || '';
+                if (eventIdInput) eventIdInput.value = eventId || '';
+                if (coinsInput) coinsInput.value = coins || '';
+                if (modal) modal.style.display = 'block';
+            }
+
+            function closeEditModal() {
+                const modal = document.getElementById('editPromoModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            function viewResponseBody(bodyEncoded, code, sentTime, urlEncoded) {
+                const bodyText = decodeURIComponent(bodyEncoded || '');
+                const urlText = decodeURIComponent(urlEncoded || '');
+                const codeEl = document.getElementById('respModalCode');
+                const timeEl = document.getElementById('respModalTime');
+                const urlEl = document.getElementById('respModalUrl');
+                const bodyEl = document.getElementById('respModalBody');
+                const modal = document.getElementById('viewResponseModal');
+
+                if (codeEl) {
+                    codeEl.textContent = code ? String(code) : 'N/A';
+                    codeEl.style.color = (code >= 200 && code < 300) ? '#16a34a' : '#dc2626';
+                }
+
+                if (timeEl) timeEl.textContent = sentTime || 'N/A';
+                if (urlEl) urlEl.textContent = urlText || 'No target URL recorded';
+                if (bodyEl) bodyEl.textContent = bodyText || 'No response body recorded';
+                if (modal) modal.style.display = 'block';
+            }
+
+            function copyRespModalUrl() {
+                const urlEl = document.getElementById('respModalUrl');
+                const text = urlEl ? urlEl.textContent : '';
+                if (text && text !== 'No target URL recorded') {
+                    navigator.clipboard.writeText(text).then(() => {
+                        alert('Copied Dispatched URL to clipboard!\n\n' + text);
+                    }).catch(() => {
+                        alert('URL: ' + text);
+                    });
+                }
+            }
+
+            function closeResponseModal() {
+                const modal = document.getElementById('viewResponseModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            async function saveEditedPromo(e) {
+                e.preventDefault();
+                const data = {
+                    id: document.getElementById('editPromoId') ? document.getElementById('editPromoId').value : '',
+                    oldEventId: document.getElementById('editPromoOldEventId') ? document.getElementById('editPromoOldEventId').value : '',
+                    trackerCode: document.getElementById('editTrackerCode') ? document.getElementById('editTrackerCode').value : '',
+                    secretKey: document.getElementById('editPromoSecretKey') ? document.getElementById('editPromoSecretKey').value : '',
+                    eventId: document.getElementById('editPromoEventId') ? document.getElementById('editPromoEventId').value : '',
+                    coins: document.getElementById('editPromoCoins') ? document.getElementById('editPromoCoins').value : ''
+                };
+
+                try {
+                    const res = await fetch('/s2s-postbacks/promo/add', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert('Callback config updated successfully!');
+                        window.location.reload();
+                    } else {
+                        alert(result.message || 'Failed to update config');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            function copyPromoUrl(trackerCode, eventId) {
+                let origin = window.location.origin;
+                origin = origin.replace('://admingamedost.', '://gamedost.').replace('://admin.', '://');
+                const finalUrl = `${origin}/api/postback/incoming-promo?tracker_code=${trackerCode}&user_id={USER_ID}&event=${eventId}&sig={SHA256_SIG}`;
+                navigator.clipboard.writeText(finalUrl).then(() => {
+                    alert('Copied Incoming Callback URL to clipboard!\n\n' + finalUrl);
+                }).catch(err => {
+                    console.warn('Clipboard write error:', err);
+                    alert('Failed to copy. URL: ' + finalUrl);
+                });
+            }
+
+            function copyStandardRedirect(trackerCode) {
+                let origin = window.location.origin;
+                origin = origin.replace('://admingamedost.', '://gamedost.').replace('://admin.', '://');
+                const finalUrl = `${origin}/track-click?tracker=${trackerCode}&uid={USER_ID}&gaid={GAID}`;
+                navigator.clipboard.writeText(finalUrl).then(() => {
+                    alert('Copied S2S Redirection Link to clipboard!\n\n' + finalUrl);
+                }).catch(err => {
+                    console.warn('Clipboard write error:', err);
+                    alert('Failed to copy. URL: ' + finalUrl);
+                });
+            }
+
+            function testPostback(pubId, assignedTasksStr) {
+                const pubIdInput = document.getElementById('testPubId');
+                const userIdInput = document.getElementById('testUserId');
+                const coinsInput = document.getElementById('testCoins');
+                const selectEl = document.getElementById('testOfferId');
+                const resultArea = document.getElementById('testResultArea');
+                const submitBtn = document.getElementById('testSubmitBtn');
+                const modal = document.getElementById('testPostbackModal');
+
+                if (pubIdInput) pubIdInput.value = pubId || '';
+                if (userIdInput) userIdInput.value = '';
+                if (coinsInput) coinsInput.value = '100';
+
+                if (selectEl) {
+                    selectEl.innerHTML = '';
+                    const tasks = assignedTasksStr ? assignedTasksStr.split(',') : [];
+                    if (tasks.length === 0 || (tasks.length === 1 && tasks[0] === '')) {
+                        const opt = document.createElement('option');
+                        opt.value = '';
+                        opt.textContent = '-- No Assigned Tasks --';
+                        selectEl.appendChild(opt);
+                    } else {
+                        tasks.forEach(t => {
+                            const opt = document.createElement('option');
+                            opt.value = t;
+                            opt.textContent = t;
+                            selectEl.appendChild(opt);
+                        });
+                    }
+                }
+
+                if (resultArea) resultArea.style.display = 'none';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Execute Callback Test';
+                }
+                if (modal) modal.style.display = 'block';
+            }
+
+            function closeTestModal() {
+                const modal = document.getElementById('testPostbackModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            async function executePostbackTest(e) {
+                e.preventDefault();
+                const btn = document.getElementById('testSubmitBtn');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Triggering...';
+                }
+
+                const payload = {
+                    id: document.getElementById('testPubId') ? document.getElementById('testPubId').value : '',
+                    userId: document.getElementById('testUserId') ? document.getElementById('testUserId').value : '',
+                    offerId: document.getElementById('testOfferId') ? document.getElementById('testOfferId').value : '',
+                    coins: document.getElementById('testCoins') ? document.getElementById('testCoins').value : ''
+                };
+
+                try {
+                    const res = await fetch('/s2s-postbacks/publisher/test', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await res.json();
+
+                    const area = document.getElementById('testResultArea');
+                    const urlEl = document.getElementById('testResultUrl');
+                    const statusEl = document.getElementById('testResultStatus');
+                    const bodyEl = document.getElementById('testResultBody');
+
+                    if (area) area.style.display = 'block';
+
+                    if (result.success) {
+                        if (urlEl) urlEl.innerHTML = `<strong>Sent URL:</strong> <span style="color:#0284c7; word-break: break-all;">${result.url}</span>`;
+                        const statusColor = result.status >= 200 && result.status < 300 ? '#15803d' : '#b91c1c';
+                        if (statusEl) statusEl.innerHTML = `<strong>HTTP Status:</strong> <span style="color:${statusColor}; font-weight: 700;">${result.status}</span>`;
+                        if (bodyEl) bodyEl.textContent = result.response || 'No response body';
+                    } else {
+                        if (urlEl) urlEl.textContent = '';
+                        if (statusEl) statusEl.innerHTML = `<strong>Error:</strong> <span style="color:#b91c1c;">${result.message}</span>`;
+                        if (bodyEl) bodyEl.textContent = '';
+                    }
+                } catch (err) {
+                    const area = document.getElementById('testResultArea');
+                    const urlEl = document.getElementById('testResultUrl');
+                    const statusEl = document.getElementById('testResultStatus');
+                    const bodyEl = document.getElementById('testResultBody');
+
+                    if (area) area.style.display = 'block';
+                    if (urlEl) urlEl.textContent = '';
+                    if (statusEl) statusEl.innerHTML = '<strong>Error:</strong> <span style="color:#b91c1c;">Connection failed</span>';
+                    if (bodyEl) bodyEl.textContent = err && err.message ? err.message : 'Error';
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.textContent = 'Execute Callback Test';
+                    }
+                }
+            }
+
+            async function saveIncomingPromo(e) {
+                e.preventDefault();
+                const data = {
+                    trackerCode: document.getElementById('trackerCode') ? document.getElementById('trackerCode').value : '',
+                    secretKey: document.getElementById('promoSecretKey') ? document.getElementById('promoSecretKey').value : '',
+                    eventId: document.getElementById('promoEventId') ? document.getElementById('promoEventId').value : '',
+                    coins: document.getElementById('promoCoins') ? document.getElementById('promoCoins').value : ''
+                };
+
+                try {
+                    const res = await fetch('/s2s-postbacks/promo/add', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert('Incoming promo callback config saved!');
+                        window.location.reload();
+                    } else {
+                        alert(result.message || 'Failed to save config');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            async function savePublisherPostback(e) {
+                e.preventDefault();
+                const checkboxes = document.querySelectorAll('input[name="assignedTasks"]:checked');
+                const tasks = Array.from(checkboxes).map(cb => cb.value);
+
+                const data = {
+                    referCode: document.getElementById('referCode') ? document.getElementById('referCode').value : '',
+                    postbackUrl: document.getElementById('postbackUrl') ? document.getElementById('postbackUrl').value : '',
+                    secretKey: document.getElementById('secretKey') ? document.getElementById('secretKey').value : '',
+                    packageId: document.getElementById('outgoingPackageId') ? document.getElementById('outgoingPackageId').value : '',
+                    assignedTasks: tasks
+                };
+
+                try {
+                    const res = await fetch('/s2s-postbacks/publisher/add', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert('Publisher postback config saved!');
+                        window.location.reload();
+                    } else {
+                        alert(result.message || 'Failed to save config');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            async function deletePromo(id) {
+                if (!confirm('Are you sure you want to delete this configuration?')) return;
+                try {
+                    const res = await fetch(`/s2s-postbacks/promo/delete/${id}`, { method: 'POST' });
+                    const result = await res.json();
+                    if (result.success) {
+                        window.location.reload();
+                    } else {
+                        alert(result.message);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Failed to delete config');
+                }
+            }
+
+            async function deletePublisher(id) {
+                if (!confirm('Are you sure you want to delete this configuration?')) return;
+                try {
+                    const res = await fetch(`/s2s-postbacks/publisher/delete/${id}`, { method: 'POST' });
+                    const result = await res.json();
+                    if (result.success) {
+                        window.location.reload();
+                    } else {
+                        alert(result.message);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Failed to delete config');
+                }
+            }
+
+            // ----------------------------------------------------
+            // LIVE AJAX SEARCH & FILTERS FOR CAMPAIGN CLICKS
+            // ----------------------------------------------------
+            function triggerFilterDebounced() {
+                clearTimeout(filterDebounceTimer);
+                filterDebounceTimer = setTimeout(() => {
+                    refreshClicksTable();
+                }, 300);
+            }
+
+            function setQuickDate(range, btnEl) {
+                currentQuickFilter = range;
+                document.querySelectorAll('.quick-date-btn').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+
+                // Clear manual date pickers if a quick preset is picked (except when all)
+                if (range !== 'all') {
+                    const fromEl = document.getElementById('filterFromDate');
+                    const toEl = document.getElementById('filterToDate');
+                    if (fromEl) fromEl.value = '';
+                    if (toEl) toEl.value = '';
+                }
+
+                refreshClicksTable();
+            }
+
+            function resetFilters() {
+                const pubEl = document.getElementById('filterPublisher');
+                const uidEl = document.getElementById('filterUid');
+                const fromEl = document.getElementById('filterFromDate');
+                const toEl = document.getElementById('filterToDate');
+
+                if (pubEl) pubEl.value = '';
+                if (uidEl) uidEl.value = '';
+                if (fromEl) fromEl.value = '';
+                if (toEl) toEl.value = '';
+
+                currentQuickFilter = 'all';
+                document.querySelectorAll('.quick-date-btn').forEach(b => {
+                    if (b.getAttribute('data-range') === 'all') {
+                        b.classList.add('active');
+                    } else {
+                        b.classList.remove('active');
+                    }
+                });
+
+                refreshClicksTable();
+            }
+
+            async function refreshClicksTable() {
+                const btn = document.getElementById('btnRefreshClicks');
+                const tbody = document.getElementById('clicksTableBody');
+                const badge = document.getElementById('clicksCountBadge');
+
+                if (btn) btn.disabled = true;
+
+                const pubEl = document.getElementById('filterPublisher');
+                const uidEl = document.getElementById('filterUid');
+                const fromEl = document.getElementById('filterFromDate');
+                const toEl = document.getElementById('filterToDate');
+
+                const publisher = pubEl ? pubEl.value : '';
+                const uid = uidEl ? uidEl.value : '';
+                const from = fromEl ? fromEl.value : '';
+                const to = toEl ? toEl.value : '';
+
+                const params = new URLSearchParams();
+                if (publisher) params.append('publisher', publisher);
+                if (uid) params.append('uid', uid);
+                if (from) params.append('from', from);
+                if (to) params.append('to', to);
+                if (currentQuickFilter && !from && !to) params.append('quick', currentQuickFilter);
+
+                try {
+                    const res = await fetch(`/s2s-postbacks/clicks/ajax?${params.toString()}`);
+                    const result = await res.json();
+
+                    if (result.success && Array.isArray(result.trackerClicks)) {
+                        const count = result.trackerClicks.length;
+                        if (badge) badge.textContent = `${count} Logs`;
+
+                        if (!tbody) return;
+
+                        if (count === 0) {
+                            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #64748b; padding: 60px 20px; font-size: 14px; font-weight: 500;">No campaign click logs recorded yet.</td></tr>';
+                        } else {
+                            tbody.innerHTML = result.trackerClicks.map(c => {
+                                const dateStr = new Date(c.createdAt).toLocaleString();
+                                const isAttributed = c.status === 'attributed';
+                                const statusBadge = isAttributed ? '<span class="badge-attributed">Attributed</span>' : '<span class="badge-pending">Pending</span>';
+
+                                let postbackBadge = '<span class="badge-status-none">Pending</span>';
+                                if (c.postbackStatus === 'sent') {
+                                    postbackBadge = `<span class="badge-status-ok">Delivered (${c.postbackResponseCode || 200})</span>`;
+                                } else if (c.postbackStatus === 'failed') {
+                                    postbackBadge = `<span class="badge-status-err">Failed (${c.postbackResponseCode || 500})</span>`;
+                                }
+
+                                const viewBtn = (c.postbackResponseBody || c.postbackResponseCode)
+                                    ? `<button type="button" class="action-btn-pill btn-view" data-body="${encodeURIComponent(c.postbackResponseBody || '')}" data-code="${c.postbackResponseCode || 0}" data-time="${c.postbackSentAt ? new Date(c.postbackSentAt).toLocaleString() : ''}" onclick="handleViewResponse(this)">👁️ View Response</button>`
+                                    : `<span style="color: #cbd5e1; font-size: 12px;">-</span>`;
+
+                                return `<tr>
+                                <td style="font-weight: 700; color: #0f172a;">${c.referCode || '-'}</td>
+                                <td style="font-family: monospace; font-size: 12px; color: #334155;">${c.publisherUid || '-'}</td>
+                                <td><span class="badge-code">${c.referCode || '-'}</span></td>
+                                <td style="font-family: monospace; font-size: 11.5px; color: #64748b; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${c.gaid || ''}">${c.gaid || '-'}</td>
+                                <td>${statusBadge}</td>
+                                <td>${postbackBadge}</td>
+                                <td style="font-size: 12.5px; color: #475569;">${dateStr}</td>
+                                <td>${viewBtn}</td>
+                            </tr>`;
+                            }).join('');
+                        }
+                    }
+                } catch (err) {
+                    console.error('Failed to refresh clicks:', err);
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            }
+
+            async function clearSelectedRange() {
+                const fromEl = document.getElementById('filterFromDate');
+                const toEl = document.getElementById('filterToDate');
+                const pubEl = document.getElementById('filterPublisher');
+
+                const from = fromEl ? fromEl.value : '';
+                const to = toEl ? toEl.value : '';
+                const publisher = pubEl ? pubEl.value : '';
+
+                let msg = 'Are you sure you want to clear click logs for the selected range/filter?';
+                if (from || to) {
+                    msg = `Are you sure you want to clear click logs from ${from || 'Beginning'} to ${to || 'Now'}?`;
+                }
+                if (!confirm(msg)) return;
+
+                try {
+                    const res = await fetch('/s2s-postbacks/clicks/clear-range', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ from, to, publisher })
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert(result.message);
+                        refreshClicksTable();
+                    } else {
+                        alert(result.message || 'Failed to clear logs');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            async function clearAllClicksHistory() {
+                if (!confirm('⚠️ WARNING: Are you sure you want to permanently delete ALL campaign click and attribution logs? This action cannot be undone.')) {
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/s2s-postbacks/clicks/clear-all', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert(result.message);
+                        refreshClicksTable();
+                    } else {
+                        alert(result.message || 'Failed to clear all logs');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            // ----------------------------------------------------
+            // LIVE AJAX SEARCH & FILTERS FOR INCOMING PROMOS
+            // ----------------------------------------------------
+            function triggerIncomingFilterDebounced() {
+                clearTimeout(incomingDebounceTimer);
+                incomingDebounceTimer = setTimeout(() => {
+                    refreshIncomingTable();
+                }, 300);
+            }
+
+            function setIncomingQuickDate(range, btnEl) {
+                currentIncomingQuickFilter = range;
+                document.querySelectorAll('.incoming-quick-btn').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+
+                if (range !== 'all') {
+                    const fromEl = document.getElementById('filterIncomingFrom');
+                    const toEl = document.getElementById('filterIncomingTo');
+                    if (fromEl) fromEl.value = '';
+                    if (toEl) toEl.value = '';
+                }
+
+                refreshIncomingTable();
+            }
+
+            function resetIncomingFilters() {
+                const trackerEl = document.getElementById('filterIncomingTracker');
+                const eventEl = document.getElementById('filterIncomingEvent');
+                const statusEl = document.getElementById('filterIncomingStatus');
+                const searchEl = document.getElementById('filterIncomingSearch');
+                const fromEl = document.getElementById('filterIncomingFrom');
+                const toEl = document.getElementById('filterIncomingTo');
+
+                if (trackerEl) trackerEl.value = '';
+                if (eventEl) eventEl.value = '';
+                if (statusEl) statusEl.value = '';
+                if (searchEl) searchEl.value = '';
+                if (fromEl) fromEl.value = '';
+                if (toEl) toEl.value = '';
+
+                currentIncomingQuickFilter = 'all';
+                document.querySelectorAll('.incoming-quick-btn').forEach(b => {
+                    if (b.getAttribute('data-range') === 'all') {
+                        b.classList.add('active');
+                    } else {
+                        b.classList.remove('active');
+                    }
+                });
+
+                refreshIncomingTable();
+            }
+
+            function handleViewPayload(btn) {
+                if (!btn || !btn.dataset) return;
+                const payload = btn.dataset.payload || '';
+                const status = btn.dataset.status || '';
+                const txn = btn.dataset.txn || '';
+                const time = btn.dataset.time || '';
+                viewPayloadData(payload, status, txn, time);
+            }
+
+            function viewPayloadData(payloadEncoded, status, txn, time) {
+                let payloadText = '';
+                try {
+                    const parsed = JSON.parse(decodeURIComponent(payloadEncoded || '{}'));
+                    payloadText = JSON.stringify(parsed, null, 2);
+                } catch (e) {
+                    payloadText = decodeURIComponent(payloadEncoded || '');
+                }
+
+                const statusEl = document.getElementById('payloadModalStatus');
+                const txnEl = document.getElementById('payloadModalTxn');
+                const timeEl = document.getElementById('payloadModalTime');
+                const contentEl = document.getElementById('payloadModalContent');
+                const modal = document.getElementById('viewPayloadModal');
+
+                if (statusEl) {
+                    statusEl.textContent = status || 'N/A';
+                    statusEl.style.color = (status === 'credited') ? '#16a34a' : ((status === 'failed') ? '#dc2626' : '#d97706');
+                }
+                if (txnEl) txnEl.textContent = txn || 'N/A';
+                if (timeEl) timeEl.textContent = time || 'N/A';
+                if (contentEl) contentEl.textContent = payloadText || 'No payload details available';
+                if (modal) modal.style.display = 'block';
+            }
+
+            function closePayloadModal() {
+                const modal = document.getElementById('viewPayloadModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            async function refreshIncomingTable() {
+                const btn = document.getElementById('btnRefreshIncoming');
+                const tbody = document.getElementById('incomingLogsTableBody');
+                const badge = document.getElementById('incomingCountBadge');
+
+                if (btn) btn.disabled = true;
+
+                const tracker = document.getElementById('filterIncomingTracker') ? document.getElementById('filterIncomingTracker').value : '';
+                const event = document.getElementById('filterIncomingEvent') ? document.getElementById('filterIncomingEvent').value : '';
+                const status = document.getElementById('filterIncomingStatus') ? document.getElementById('filterIncomingStatus').value : '';
+                const search = document.getElementById('filterIncomingSearch') ? document.getElementById('filterIncomingSearch').value : '';
+                const from = document.getElementById('filterIncomingFrom') ? document.getElementById('filterIncomingFrom').value : '';
+                const to = document.getElementById('filterIncomingTo') ? document.getElementById('filterIncomingTo').value : '';
+
+                const params = new URLSearchParams();
+                if (tracker) params.append('tracker', tracker);
+                if (event) params.append('event', event);
+                if (status) params.append('status', status);
+                if (search) params.append('search', search);
+                if (from) params.append('from', from);
+                if (to) params.append('to', to);
+                if (currentIncomingQuickFilter && !from && !to) params.append('quick', currentIncomingQuickFilter);
+
+                try {
+                    const res = await fetch(`/s2s-postbacks/incoming/ajax?${params.toString()}`);
+                    const result = await res.json();
+
+                    if (result.success) {
+                        if (result.summary) {
+                            const s = result.summary;
+                            const totalEl = document.getElementById('statIncomingTotalConv');
+                            const failedEl = document.getElementById('statIncomingFailed');
+                            const todayEl = document.getElementById('statIncomingTodayCoins');
+                            const yestEl = document.getElementById('statIncomingYestCoins');
+                            const allEl = document.getElementById('statIncomingTotalCoins');
+
+                            if (totalEl) totalEl.textContent = (s.totalConversions || 0).toLocaleString();
+                            if (failedEl) failedEl.textContent = (s.failedRequests || 0).toLocaleString();
+                            if (todayEl) todayEl.textContent = (s.todayCoins || 0).toLocaleString();
+                            if (yestEl) yestEl.textContent = (s.yesterdayCoins || 0).toLocaleString();
+                            if (allEl) allEl.textContent = (s.totalCoins || 0).toLocaleString();
+                        }
+
+                        const logs = result.logs || [];
+                        if (badge) badge.textContent = `${result.totalCount !== undefined ? result.totalCount : logs.length} Logs`;
+
+                        if (!tbody) return;
+
+                        if (logs.length === 0) {
+                            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #64748b; padding: 50px 20px; font-size: 14px; font-weight: 500;">No incoming promo conversions found for selected filters.</td></tr>';
+                        } else {
+                            tbody.innerHTML = logs.map(log => {
+                                const timeStr = new Date(log.createdAt).toLocaleString();
+                                let statusBadge = '<span class="badge-status-err">Failed</span>';
+                                if (log.status === 'credited') statusBadge = '<span class="badge-status-ok">Credited</span>';
+                                else if (log.status === 'alreadyProcessed') statusBadge = '<span class="badge-pending">Already Done</span>';
+
+                                const payloadStr = encodeURIComponent(JSON.stringify(log.payload || {}));
+                                const emailDiv = log.userEmail ? `<div style="font-size: 11px; color: #64748b;">${log.userEmail}</div>` : '';
+                                const trackerCode = log.offerId || (log.payload && log.payload.tracker_code) || '-';
+                                const eventId = log.eventId || (log.payload && log.payload.event) || '-';
+
+                                return `<tr>
+                                <td style="font-size: 12.5px; color: #475569; white-space: nowrap;">${timeStr}</td>
+                                <td>
+                                    <div style="font-weight: 700; color: #0f172a; font-family: monospace; font-size: 12.5px;">${log.userId || '-'}</div>
+                                    ${emailDiv}
+                                </td>
+                                <td><span class="badge-code">${trackerCode}</span></td>
+                                <td><span style="font-weight: 700; color: #0f172a;">${eventId}</span></td>
+                                <td><span class="badge-success-glow" style="font-size: 12px;">+${log.payout || 0} Coins</span></td>
+                                <td>${statusBadge}</td>
+                                <td style="font-family: monospace; font-size: 11px; color: #64748b; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${log.txnId || ''}">${log.txnId || '-'}</td>
+                                <td>
+                                    <button type="button" class="action-btn-pill btn-view" data-payload="${payloadStr}" data-status="${log.status}" data-txn="${log.txnId || ''}" data-time="${timeStr}" onclick="handleViewPayload(this)">
+                                        👁️ View Data
+                                    </button>
+                                </td>
+                            </tr>`;
+                            }).join('');
+                        }
+                    }
+                } catch (err) {
+                    console.error('Failed to refresh incoming logs:', err);
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            }
+
+            async function clearIncomingRange() {
+                const from = document.getElementById('filterIncomingFrom') ? document.getElementById('filterIncomingFrom').value : '';
+                const to = document.getElementById('filterIncomingTo') ? document.getElementById('filterIncomingTo').value : '';
+                const tracker = document.getElementById('filterIncomingTracker') ? document.getElementById('filterIncomingTracker').value : '';
+
+                let msg = 'Are you sure you want to clear incoming postback logs for the selected range/tracker?';
+                if (from || to) {
+                    msg = `Are you sure you want to clear incoming logs from ${from || 'Beginning'} to ${to || 'Now'}?`;
+                }
+                if (!confirm(msg)) return;
+
+                try {
+                    const res = await fetch('/s2s-postbacks/incoming/clear-range', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ from, to, tracker })
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert(result.message);
+                        refreshIncomingTable();
+                    } else {
+                        alert(result.message || 'Failed to clear logs');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            async function clearIncomingAll() {
+                if (!confirm('⚠️ WARNING: Are you sure you want to permanently delete ALL incoming promo conversion logs?')) {
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/s2s-postbacks/incoming/clear-all', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert(result.message);
+                        refreshIncomingTable();
+                    } else {
+                        alert(result.message || 'Failed to clear all logs');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            // ----------------------------------------------------
+            // LIVE AJAX SEARCH & FILTERS FOR OUTGOING POSTBACKS
+            // ----------------------------------------------------
+            function triggerOutgoingFilterDebounced() {
+                clearTimeout(outgoingDebounceTimer);
+                outgoingDebounceTimer = setTimeout(() => {
+                    refreshOutgoingTable();
+                }, 300);
+            }
+
+            function setOutgoingQuickDate(range, btnEl) {
+                currentOutgoingQuickFilter = range;
+                document.querySelectorAll('.outgoing-quick-btn').forEach(b => b.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+
+                if (range !== 'all') {
+                    const fromEl = document.getElementById('filterOutgoingFrom');
+                    const toEl = document.getElementById('filterOutgoingTo');
+                    if (fromEl) fromEl.value = '';
+                    if (toEl) toEl.value = '';
+                }
+
+                refreshOutgoingTable();
+            }
+
+            function resetOutgoingFilters() {
+                const referEl = document.getElementById('filterOutgoingRefer');
+                const offerEl = document.getElementById('filterOutgoingOffer');
+                const statusEl = document.getElementById('filterOutgoingStatus');
+                const searchEl = document.getElementById('filterOutgoingSearch');
+                const fromEl = document.getElementById('filterOutgoingFrom');
+                const toEl = document.getElementById('filterOutgoingTo');
+
+                if (referEl) referEl.value = '';
+                if (offerEl) offerEl.value = '';
+                if (statusEl) statusEl.value = '';
+                if (searchEl) searchEl.value = '';
+                if (fromEl) fromEl.value = '';
+                if (toEl) toEl.value = '';
+
+                currentOutgoingQuickFilter = 'all';
+                document.querySelectorAll('.outgoing-quick-btn').forEach(b => {
+                    if (b.getAttribute('data-range') === 'all') {
+                        b.classList.add('active');
+                    } else {
+                        b.classList.remove('active');
+                    }
+                });
+
+                refreshOutgoingTable();
+            }
+
+            async function refreshOutgoingTable() {
+                const btn = document.getElementById('btnRefreshOutgoing');
+                const tbody = document.getElementById('outgoingLogsTableBody');
+                const badge = document.getElementById('outgoingCountBadge');
+
+                if (btn) btn.disabled = true;
+
+                const referCode = document.getElementById('filterOutgoingRefer') ? document.getElementById('filterOutgoingRefer').value : '';
+                const offerId = document.getElementById('filterOutgoingOffer') ? document.getElementById('filterOutgoingOffer').value : '';
+                const status = document.getElementById('filterOutgoingStatus') ? document.getElementById('filterOutgoingStatus').value : '';
+                const search = document.getElementById('filterOutgoingSearch') ? document.getElementById('filterOutgoingSearch').value : '';
+                const from = document.getElementById('filterOutgoingFrom') ? document.getElementById('filterOutgoingFrom').value : '';
+                const to = document.getElementById('filterOutgoingTo') ? document.getElementById('filterOutgoingTo').value : '';
+
+                const params = new URLSearchParams();
+                if (referCode) params.append('referCode', referCode);
+                if (offerId) params.append('offerId', offerId);
+                if (status) params.append('status', status);
+                if (search) params.append('search', search);
+                if (from) params.append('from', from);
+                if (to) params.append('to', to);
+                if (currentOutgoingQuickFilter && !from && !to) params.append('quick', currentOutgoingQuickFilter);
+
+                try {
+                    const res = await fetch(`/s2s-postbacks/outgoing/ajax?${params.toString()}`);
+                    const result = await res.json();
+
+                    if (result.success) {
+                        if (result.summary) {
+                            const s = result.summary;
+                            const totalEl = document.getElementById('statOutgoingTotalDisp');
+                            const succEl = document.getElementById('statOutgoingSuccessDisp');
+                            const failEl = document.getElementById('statOutgoingFailedDisp');
+                            const todayEl = document.getElementById('statOutgoingTodayCoins');
+                            const yestEl = document.getElementById('statOutgoingYestCoins');
+                            const allEl = document.getElementById('statOutgoingTotalCoins');
+
+                            if (totalEl) totalEl.textContent = (s.totalDispatches || 0).toLocaleString();
+                            if (succEl) succEl.textContent = (s.successDispatches || 0).toLocaleString();
+                            if (failEl) failEl.textContent = (s.failedDispatches || 0).toLocaleString();
+                            if (todayEl) todayEl.textContent = (s.todayCoins || 0).toLocaleString();
+                            if (yestEl) yestEl.textContent = (s.yesterdayCoins || 0).toLocaleString();
+                            if (allEl) allEl.textContent = (s.totalCoins || 0).toLocaleString();
+                        }
+
+                        const logs = result.logs || [];
+                        if (badge) badge.textContent = `${result.totalCount !== undefined ? result.totalCount : logs.length} Logs`;
+
+                        if (!tbody) return;
+
+                        if (logs.length === 0) {
+                            tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #64748b; padding: 50px 20px; font-size: 14px; font-weight: 500;">No outgoing publisher postback logs found for selected filters.</td></tr>';
+                        } else {
+                            tbody.innerHTML = logs.map(log => {
+                                const timeStr = new Date(log.createdAt).toLocaleString();
+                                const isSent = log.status === 'sent' || (log.responseStatus >= 200 && log.responseStatus < 300);
+                                const isFailed = log.status === 'failed' || log.responseStatus >= 400;
+
+                                let statusBadge = `<span class="badge-status-none">${log.status || 'Pending'}</span>`;
+                                if (isSent) {
+                                    statusBadge = `<span class="badge-status-ok">Delivered (${log.responseStatus || 200})</span>`;
+                                } else if (isFailed) {
+                                    statusBadge = `<span class="badge-status-err">Failed (${log.responseStatus || 500})</span>`;
+                                }
+
+                                const pubUid = (log.payload && log.payload.publisherUid) || '-';
+                                const pubRef = (log.payload && log.payload.publisherRef) || '-';
+                                const offer = log.offerId || log.eventId || '-';
+                                const respBody = log.postbackResponseBody || log.responseBody || '';
+                                const bodyEncoded = encodeURIComponent(respBody);
+                                const reqUrl = (log.payload && log.payload.url) || '';
+                                const urlEncoded = encodeURIComponent(reqUrl);
+                                const code = log.postbackResponseCode || log.responseStatus || 0;
+
+                                const actionBtn = (respBody || code || reqUrl)
+                                    ? `<button type="button" class="action-btn-pill btn-view" data-body="${bodyEncoded}" data-code="${code}" data-url="${urlEncoded}" data-time="${timeStr}" onclick="handleViewResponse(this)">👁️ Response</button>`
+                                    : `<span style="color: #cbd5e1; font-size: 12px;">-</span>`;
+
+                                return `<tr>
+                                <td style="font-size: 12.5px; color: #475569; white-space: nowrap;">${timeStr}</td>
+                                <td style="font-family: monospace; font-size: 12px; color: #334155;">${log.userId || '-'}</td>
+                                <td style="font-family: monospace; font-size: 12px; color: #0f172a; font-weight: 600;">${pubUid}</td>
+                                <td><span class="badge-code">${pubRef}</span></td>
+                                <td><span style="font-weight: 700; color: #0f172a;">${offer}</span></td>
+                                <td><span class="badge-success-glow" style="font-size: 12px;">${log.payout || 0} Coins</span></td>
+                                <td>${statusBadge}</td>
+                                <td>${actionBtn}</td>
+                            </tr>`;
+                            }).join('');
+                        }
+                    }
+                } catch (err) {
+                    console.error('Failed to refresh outgoing logs:', err);
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            }
+
+            async function clearOutgoingRange() {
+                const from = document.getElementById('filterOutgoingFrom') ? document.getElementById('filterOutgoingFrom').value : '';
+                const to = document.getElementById('filterOutgoingTo') ? document.getElementById('filterOutgoingTo').value : '';
+                const referCode = document.getElementById('filterOutgoingRefer') ? document.getElementById('filterOutgoingRefer').value : '';
+
+                let msg = 'Are you sure you want to clear outgoing postback logs for the selected range/refer code?';
+                if (from || to) {
+                    msg = `Are you sure you want to clear outgoing logs from ${from || 'Beginning'} to ${to || 'Now'}?`;
+                }
+                if (!confirm(msg)) return;
+
+                try {
+                    const res = await fetch('/s2s-postbacks/outgoing/clear-range', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ from, to, referCode })
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert(result.message);
+                        refreshOutgoingTable();
+                    } else {
+                        alert(result.message || 'Failed to clear logs');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+
+            async function clearOutgoingAll() {
+                if (!confirm('⚠️ WARNING: Are you sure you want to permanently delete ALL outgoing publisher postback logs?')) {
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/s2s-postbacks/outgoing/clear-all', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    const result = await res.json();
+                    if (result.success) {
+                        alert(result.message);
+                        refreshOutgoingTable();
+                    } else {
+                        alert(result.message || 'Failed to clear all logs');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('Connection error');
+                }
+            }
+        </script>
+</body>
+
+</html>

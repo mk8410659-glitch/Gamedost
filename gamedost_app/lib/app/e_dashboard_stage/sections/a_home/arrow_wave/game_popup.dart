@@ -259,7 +259,7 @@ class _GameResultPopupState extends ConsumerState<GameResultPopup>
         absorbing: _isAdLoading,
         child: Dialog(
           backgroundColor: Colors.transparent,
-          insetPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+          insetPadding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 24.h),
           child: Stack(
             clipBehavior: Clip.none,
             alignment: Alignment.topCenter,
@@ -498,27 +498,27 @@ class _GameResultPopupState extends ConsumerState<GameResultPopup>
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isWin
-              ? const [Color(0xFFFFF4C8), Color(0xFFFFFDF7), Color(0xFFFFFFFF)]
+              ? const [Color(0xFFFFFDF7), Color(0xFFFFFAF0), Color(0xFFFFFFFF)]
               : const [Color(0xFFFDE8E8), Color(0xFFFFFDF7)],
-          stops: isWin ? const [0.0, 0.45, 0.75] : const [0.0, 0.5],
+          stops: isWin ? const [0.0, 0.5, 1.0] : const [0.0, 0.5],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
       ),
       child: Stack(
         children: [
-          // Top Radiant Sunburst + Confetti
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 230.h,
-            child: CustomPaint(
-              painter: _SunburstPainter(
-                color: rayColor.withValues(alpha: 0.28),
+          if (!isWin)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 230.h,
+              child: CustomPaint(
+                painter: _SunburstPainter(
+                  color: rayColor.withValues(alpha: 0.28),
+                ),
               ),
             ),
-          ),
           if (isWin)
             Positioned(
               top: 0,
@@ -541,7 +541,7 @@ class _GameResultPopupState extends ConsumerState<GameResultPopup>
             ),
 
           Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 34.h, 16.w, 18.h),
+            padding: EdgeInsets.fromLTRB(14.w, 28.h, 14.w, 14.h),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -551,97 +551,74 @@ class _GameResultPopupState extends ConsumerState<GameResultPopup>
                     children: [
                       ScaleTransition(
                         scale: _star1Anim,
-                        child: _ArcadeStar(size: 32.sp),
+                        child: _ArcadeStar(size: 28.sp),
                       ),
                       SizedBox(width: 4.w),
                       ScaleTransition(
                         scale: _star2Anim,
                         child: Padding(
-                          padding: EdgeInsets.only(bottom: 10.h),
-                          child: _ArcadeStar(size: 46.sp),
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: _ArcadeStar(size: 40.sp),
                         ),
                       ),
                       SizedBox(width: 4.w),
                       ScaleTransition(
                         scale: _star3Anim,
-                        child: _ArcadeStar(size: 32.sp),
+                        child: _ArcadeStar(size: 28.sp),
                       ),
                     ],
                   ),
-                  SizedBox(height: 6.h),
+                  SizedBox(height: 4.h),
                 ],
 
-                // Glowing Green Diamond Gem inside Golden Circular Frame
-                Container(
-                  width: 88.w,
-                  height: 88.w,
-                  padding: EdgeInsets.all(5.w),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFFFE566), Color(0xFFFFB800)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: const Color(0xFF451010),
-                      width: 2.2,
-                    ),
-                    boxShadow: [
-                      const BoxShadow(
-                        color: Color(0xFF451010),
-                        offset: Offset(0, 4),
-                      ),
-                      if (isWin)
-                        BoxShadow(
-                          color: const Color(0xFF10B981).withValues(alpha: 0.35),
-                          blurRadius: 18,
-                          spreadRadius: 2,
+                // Centerpiece: Golden Angel Wings + Glowing Elliptical Ring + Diamond Gem
+                if (isWin)
+                  SizedBox(
+                    width: 190.w,
+                    height: 86.h,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _GoldenWingsRingPainter(),
+                          ),
                         ),
-                    ],
-                  ),
-                  child: Container(
-                    decoration: const BoxDecoration(
+                        Image.asset(
+                          'assets/icons/diamond.png',
+                          width: 56.w,
+                          height: 56.w,
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.high,
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  Container(
+                    width: 74.w,
+                    height: 74.w,
+                    decoration: BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: const Color(0xFF451010),
+                        width: 2.2,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0xFF451010),
+                          offset: Offset(0, 4),
+                        ),
+                      ],
                     ),
                     alignment: Alignment.center,
-                    child: isWin
-                        ? Image.asset(
-                            'assets/icons/diamond.png',
-                            width: 50.w,
-                            height: 50.w,
-                            fit: BoxFit.contain,
-                            filterQuality: FilterQuality.high,
-                          )
-                        : Icon(
-                            Icons.heart_broken_rounded,
-                            color: const Color(0xFFFF4D4F),
-                            size: 42.sp,
-                          ),
-                  ),
-                ),
-
-                SizedBox(height: 12.h),
-
-                // Folded Maroon Ribbon Heading ("Awesome Stack!")
-                _FoldedRibbonBanner(
-                  width: 220.w,
-                  height: 38.h,
-                  topColor: const Color(0xFF7D141A),
-                  bottomColor: const Color(0xFF451010),
-                  borderColor: const Color(0xFFFFD000),
-                  child: Text(
-                    isWin ? 'Awesome Stack!' : 'So Close!',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.fredoka(
-                      color: Colors.white,
-                      fontSize: 19.sp,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.3,
+                    child: Icon(
+                      Icons.heart_broken_rounded,
+                      color: const Color(0xFFFF4D4F),
+                      size: 38.sp,
                     ),
                   ),
-                ),
 
                 SizedBox(height: 8.h),
 
@@ -2183,13 +2160,14 @@ class _ArcadeButton extends StatelessWidget {
     this.prefix,
     this.isLoading = false,
     this.showAdBadge = false,
-    this.height = 50,
+    this.height = 46,
     this.borderRadius = 18,
   });
 
   @override
   Widget build(BuildContext context) {
     return _PopScaleButton(
+      enablePulse: showAdBadge && !isLoading,
       onTap: isLoading ? () {} : onTap,
       child: Stack(
         clipBehavior: Clip.none,
@@ -2286,35 +2264,71 @@ class _PopScaleButton extends StatefulWidget {
   const _PopScaleButton({
     required this.onTap,
     required this.child,
+    this.enablePulse = false,
   });
 
   final VoidCallback onTap;
   final Widget child;
+  final bool enablePulse;
 
   @override
   State<_PopScaleButton> createState() => _PopScaleButtonState();
 }
 
 class _PopScaleButtonState extends State<_PopScaleButton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+    with TickerProviderStateMixin {
+  late final AnimationController _pressController;
   late final Animation<double> _scaleAnimation;
+  late final Animation<double> _pressOffsetAnimation;
+  late final AnimationController _pulseController;
+  late final Animation<double> _pulseAnimation;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
+    _pressController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 100),
+      duration: const Duration(milliseconds: 110),
+      reverseDuration: const Duration(milliseconds: 160),
     );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.94).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.92).animate(
+      CurvedAnimation(
+        parent: _pressController,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeOutBack,
+      ),
     );
+    _pressOffsetAnimation = Tween<double>(begin: 0.0, end: 3.0).animate(
+      CurvedAnimation(parent: _pressController, curve: Curves.easeOutCubic),
+    );
+
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 950),
+    );
+    _pulseAnimation = Tween<double>(begin: 1.0, end: 1.03).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
+    if (widget.enablePulse) {
+      _pulseController.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _PopScaleButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.enablePulse && !_pulseController.isAnimating) {
+      _pulseController.repeat(reverse: true);
+    } else if (!widget.enablePulse && _pulseController.isAnimating) {
+      _pulseController.stop();
+      _pulseController.value = 0.0;
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _pressController.dispose();
+    _pulseController.dispose();
     super.dispose();
   }
 
@@ -2324,19 +2338,26 @@ class _PopScaleButtonState extends State<_PopScaleButton>
       behavior: HitTestBehavior.opaque,
       onTapDown: (_) {
         HapticFeedback.lightImpact();
-        _controller.forward();
+        _pressController.forward();
       },
       onTapUp: (_) {
-        _controller.reverse();
+        _pressController.reverse();
         widget.onTap();
       },
-      onTapCancel: () => _controller.reverse(),
+      onTapCancel: () => _pressController.reverse(),
       child: AnimatedBuilder(
-        animation: _scaleAnimation,
-        builder: (context, child) => Transform.scale(
-          scale: _scaleAnimation.value,
-          child: child,
-        ),
+        animation: Listenable.merge([_pressController, _pulseController]),
+        builder: (context, child) {
+          final double combinedScale =
+              _scaleAnimation.value * (widget.enablePulse ? _pulseAnimation.value : 1.0);
+          return Transform.translate(
+            offset: Offset(0, _pressOffsetAnimation.value),
+            child: Transform.scale(
+              scale: combinedScale,
+              child: child,
+            ),
+          );
+        },
         child: widget.child,
       ),
     );
@@ -2738,6 +2759,136 @@ class _BottomCornerDecorPainter extends CustomPainter {
     drawMiniCrystal(Offset(w * 0.86, h * 0.64), const Color(0xFF38BDF8));
     drawMiniCrystal(Offset(w * 0.05, h * 0.55), const Color(0xFFFFB800));
     drawMiniCrystal(Offset(w * 0.95, h * 0.54), const Color(0xFFFF5A5F));
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+
+class _GoldenWingsRingPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width;
+    final double h = size.height;
+    final Offset center = Offset(w / 2, h / 2);
+
+    // 1. Blue-purple magical radial glow behind the diamond
+    canvas.drawCircle(
+      center,
+      h * 0.48,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xFF8B5CF6).withValues(alpha: 0.35),
+            const Color(0xFF38BDF8).withValues(alpha: 0.22),
+            Colors.transparent,
+          ],
+        ).createShader(Rect.fromCircle(center: center, radius: h * 0.52)),
+    );
+
+    // 2. Golden angel wings on left and right
+    void drawWing({required bool isLeft}) {
+      final double dir = isLeft ? -1.0 : 1.0;
+      final Path wing = Path()
+        ..moveTo(center.dx + dir * 24, center.dy + 6)
+        ..cubicTo(
+          center.dx + dir * 48,
+          center.dy - 26,
+          center.dx + dir * 90,
+          center.dy - 36,
+          center.dx + dir * 98,
+          center.dy - 14,
+        )
+        ..cubicTo(
+          center.dx + dir * 82,
+          center.dy - 4,
+          center.dx + dir * 92,
+          center.dy + 4,
+          center.dx + dir * 80,
+          center.dy + 12,
+        )
+        ..cubicTo(
+          center.dx + dir * 68,
+          center.dy + 14,
+          center.dx + dir * 72,
+          center.dy + 22,
+          center.dx + dir * 56,
+          center.dy + 22,
+        )
+        ..quadraticBezierTo(
+          center.dx + dir * 36,
+          center.dy + 22,
+          center.dx + dir * 22,
+          center.dy + 12,
+        )
+        ..close();
+
+      canvas.drawPath(
+        wing,
+        Paint()
+          ..shader = LinearGradient(
+            colors: const [Color(0xFFFFF3B0), Color(0xFFFFD000), Color(0xFFD97706)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ).createShader(Rect.fromCenter(center: center, width: w, height: h)),
+      );
+      canvas.drawPath(
+        wing,
+        Paint()
+          ..color = const Color(0xFF92400E)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+
+    drawWing(isLeft: true);
+    drawWing(isLeft: false);
+
+    // 3. Thin glowing golden elliptical ring around the diamond
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(-0.16);
+    final Rect oval = Rect.fromCenter(center: Offset.zero, width: 108, height: 54);
+    canvas.drawOval(
+      oval,
+      Paint()
+        ..color = const Color(0xFFFFD000).withValues(alpha: 0.45)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5.5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+    canvas.drawOval(
+      oval,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFFFF3B0), Color(0xFFFFD000), Color(0xFFFFB800)],
+        ).createShader(oval)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.6,
+    );
+    canvas.restore();
+
+    // 4. Magical sparkles around ring
+    void drawSpark(Offset pt, Color color, double r) {
+      final Path p = Path()
+        ..moveTo(pt.dx, pt.dy - r)
+        ..lineTo(pt.dx + r * 0.35, pt.dy - r * 0.35)
+        ..lineTo(pt.dx + r, pt.dy)
+        ..lineTo(pt.dx + r * 0.35, pt.dy + r * 0.35)
+        ..lineTo(pt.dx, pt.dy + r)
+        ..lineTo(pt.dx - r * 0.35, pt.dy + r * 0.35)
+        ..lineTo(pt.dx - r, pt.dy)
+        ..lineTo(pt.dx - r * 0.35, pt.dy - r * 0.35)
+        ..close();
+      canvas.drawPath(p, Paint()..color = color);
+    }
+
+    drawSpark(Offset(center.dx - 44, center.dy - 26), const Color(0xFF38BDF8), 5.5);
+    drawSpark(Offset(center.dx + 46, center.dy - 24), const Color(0xFFFFD000), 6.0);
+    drawSpark(Offset(center.dx - 38, center.dy + 26), const Color(0xFFFFD000), 4.5);
+    drawSpark(Offset(center.dx + 42, center.dy + 25), const Color(0xFFA78BFA), 5.0);
   }
 
   @override

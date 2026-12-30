@@ -246,17 +246,17 @@ class TopRecommendedTaskWidget extends StatelessWidget {
       scaleDown: 0.96,
       onTap: () {
         HapticFeedback.lightImpact();
-        if (!SplashService.isScreenEnabled('playGames')) {
-          _showUpcomingBottomSheet(context, 'Play Games');
+        if (!SplashService.isScreenEnabled('giveaway')) {
+          _showUpcomingBottomSheet(context, 'Giveaway');
           return;
         }
         AdManager().handleButtonClickAd(
           context: context,
-          isButtonEnabled: AdKeys.isPlayGamesCardClickAdEnabled,
+          isButtonEnabled: AdKeys.isGiveawayCardClickAdEnabled,
           onProceed: () {
             if (!context.mounted) return;
             AutoRouter.of(context).push(
-              PlayGamesScreenRoute(userId: userId),
+              GiveawayScreenRoute(userId: userId),
             );
           },
         );
@@ -265,20 +265,14 @@ class TopRecommendedTaskWidget extends StatelessWidget {
         backgroundColor: const Color(0xFFE2F6EC),
         accentColor: const Color(0xFF16A34A),
         pillColor: const Color(0xFFCAEDD9),
-        title: 'Play Games',
+        title: 'Giveaway',
         pillIconAsset: 'assets/icons/money.png',
-        pillText: 'Upto 500 coins',
+        pillText: 'Win Free Prizes',
         artwork: Image.asset(
-          'assets/icons/Glossy Crowned Arcade Joystick Sticker.png',
+          'assets/icons/Glossy Gift Giveaway Icon.png',
           width: 78.w,
           height: 78.w,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => Image.asset(
-            'assets/icons/plygames.png',
-            width: 78.w,
-            height: 78.w,
-            fit: BoxFit.contain,
-          ),
         ),
       ),
     );

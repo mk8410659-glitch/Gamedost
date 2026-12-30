@@ -198,7 +198,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                             alignment: Alignment.center,
                             child: Icon(
                               Icons.arrow_back_rounded,
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               size: 19.sp,
                             ),
                           ),
@@ -206,7 +206,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                         Text(
                           'Match Summary',
                           style: GoogleFonts.plusJakartaSans(
-                            color: const Color(0xFF262426),
+                            color: const Color(0xFF451010),
                             fontSize: 17.sp,
                             fontWeight: FontWeight.w800,
                           ),
@@ -242,7 +242,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                             alignment: Alignment.center,
                             child: Icon(
                               Icons.share_rounded,
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               size: 17.sp,
                             ),
                           ),
@@ -393,7 +393,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                 height: 44.w,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFFFF6D6),
+                  color: const Color(0xFFFFF8E1),
                 ),
                 alignment: Alignment.center,
                 child: Icon(
@@ -410,7 +410,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                     Text(
                       'Challenge Your Friends',
                       style: GoogleFonts.plusJakartaSans(
-                        color: const Color(0xFF262426),
+                        color: const Color(0xFF451010),
                         fontSize: 14.5.sp,
                         fontWeight: FontWeight.w800,
                       ),
@@ -442,7 +442,7 @@ class QuizResultReportScreen extends ConsumerWidget {
               width: double.infinity,
               height: 44.h,
               decoration: BoxDecoration(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 borderRadius: BorderRadius.circular(12.r),
               ),
               alignment: Alignment.center,
@@ -538,10 +538,10 @@ class QuizResultReportScreen extends ConsumerWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
             decoration: BoxDecoration(
-              color: isWinner ? const Color(0xFFFFF6D6) : const Color(0xFFFEF2F2),
+              color: isWinner ? const Color(0xFFFFF8E1) : const Color(0xFFFEF2F2),
               borderRadius: BorderRadius.circular(20.r),
               border: Border.all(
-                color: isWinner ? const Color(0xFFF2E5B5) : const Color(0xFFFECACA),
+                color: isWinner ? const Color(0xFFFFCC00) : const Color(0xFFFECACA),
                 width: 1.0,
               ),
             ),
@@ -643,7 +643,7 @@ class QuizResultReportScreen extends ConsumerWidget {
           Text(
             value,
             style: GoogleFonts.plusJakartaSans(
-              color: const Color(0xFF262426),
+              color: const Color(0xFF451010),
               fontSize: 15.sp,
               fontWeight: FontWeight.w800,
             ),
@@ -682,7 +682,7 @@ class QuizResultReportScreen extends ConsumerWidget {
           color: rank == 1 ? const Color(0xFFFFFBEB) : Colors.white,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
-            color: rank == 1 ? const Color(0xFFF2E5B5) : const Color(0xFFEDE6DA),
+            color: rank == 1 ? const Color(0xFFFFCC00) : const Color(0xFFEDE6DA),
             width: 1.0,
           ),
           boxShadow: [
@@ -701,9 +701,9 @@ class QuizResultReportScreen extends ConsumerWidget {
               height: 32.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: rank == 1 ? const Color(0xFFFFE58F) : const Color(0xFFFAF6F0),
+                color: rank == 1 ? const Color(0xFFFFCC00) : const Color(0xFFFAF6F0),
                 border: Border.all(
-                  color: rank == 1 ? const Color(0xFFF2E5B5) : const Color(0xFFEDE6DA),
+                  color: rank == 1 ? const Color(0xFFFFCC00) : const Color(0xFFEDE6DA),
                   width: 1.0,
                 ),
               ),
@@ -754,7 +754,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                   Text(
                     name + (isMe ? ' (You)' : ''),
                     style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       fontSize: 12.5.sp,
                       fontWeight: FontWeight.w700,
                     ),
@@ -809,7 +809,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                 child: Text(
                   'View Stats',
                   style: GoogleFonts.plusJakartaSans(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     fontSize: 10.5.sp,
                     fontWeight: FontWeight.w700,
                   ),
@@ -879,7 +879,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                   padding: EdgeInsets.all(2.r),
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFFFFF6D6),
+                    color: Color(0xFFFFF8E1),
                   ),
                   child: CircleAvatar(
                     radius: 32.r,
@@ -899,7 +899,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     letterSpacing: 0.6,
                   ),
                 ),
@@ -922,7 +922,7 @@ class QuizResultReportScreen extends ConsumerWidget {
                           width: double.infinity,
                           height: 46.h,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF262426),
+                            color: const Color(0xFF451010),
                             borderRadius: BorderRadius.circular(14.r),
                           ),
                           alignment: Alignment.center,
@@ -979,7 +979,7 @@ class QuizResultReportScreen extends ConsumerWidget {
           Text(
             value,
             style: GoogleFonts.plusJakartaSans(
-              color: const Color(0xFF262426),
+              color: const Color(0xFF451010),
               fontSize: 13.sp,
               fontWeight: FontWeight.w800,
             ),

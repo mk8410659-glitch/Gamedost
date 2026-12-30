@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -958,8 +959,8 @@ class SuperOfferWidget extends HookConsumerWidget {
                       alignment: Alignment.center,
                       children: [
                         Container(
-                          width: 78.w,
-                          height: 78.w,
+                          width: 68.w,
+                          height: 68.w,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: RadialGradient(
@@ -972,8 +973,8 @@ class SuperOfferWidget extends HookConsumerWidget {
                           ),
                         ),
                         SizedBox(
-                          width: 74.w,
-                          height: 74.w,
+                          width: 64.w,
+                          height: 64.w,
                           child: Image.asset(
                             'assets/icons/suprerofferdhn.png',
                             fit: BoxFit.contain,
@@ -986,7 +987,7 @@ class SuperOfferWidget extends HookConsumerWidget {
                         ),
                       ],
                     ),
-                    SizedBox(width: 12.w),
+                    SizedBox(width: 10.w),
 
                     // Center: SUPER REWARD Pill + Golden Coins Icon & +20 Amount
                     Expanded(
@@ -1022,27 +1023,29 @@ class SuperOfferWidget extends HookConsumerWidget {
                           ),
                           SizedBox(height: 8.h),
                           Row(
-                            mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Image.asset(
                                 'assets/icons/money.png',
-                                height: 28.w,
-                                width: 28.w,
+                                height: 24.w,
+                                width: 24.w,
                                 fit: BoxFit.contain,
                               ),
-                              SizedBox(width: 7.w),
-                              Flexible(
-                                child: Text(
-                                  '+$displayCoins',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.plusJakartaSans(
-                                    color: const Color(0xFF650D12),
-                                    fontSize: 28.sp,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -0.6,
-                                    height: 1.0,
+                              SizedBox(width: 6.w),
+                              Expanded(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    '+$displayCoins',
+                                    maxLines: 1,
+                                    style: GoogleFonts.plusJakartaSans(
+                                      color: const Color(0xFF650D12),
+                                      fontSize: 26.sp,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: -0.5,
+                                      height: 1.0,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -1053,59 +1056,75 @@ class SuperOfferWidget extends HookConsumerWidget {
                     ),
                     SizedBox(width: 8.w),
 
-                    // Right: Separate Dark Maroon Fee Badge
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 10.h),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF650D12),
-                        borderRadius: BorderRadius.circular(18.r),
-                        border: Border.all(
-                          color: const Color(0xFFFFD000),
-                          width: 1.5,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF650D12).withValues(alpha: 0.25),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
+                    // Right: Interactive Dark Maroon Fee Button
+                    GestureDetector(
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        if (!isEffectiveUnlocked && gems < gemsRequired) {
+                          lessGemsPopup(
+                            context: context,
+                            gameGems: gameGems,
+                            installGems: installGems,
+                          );
+                        } else if (!isButtonLoading.value &&
+                            !isOfferLocked &&
+                            (effectiveEligible || isEffectiveUnlocked)) {
+                          handleTap();
+                        }
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 8.h),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF781218), Color(0xFF52080D)],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
                           ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Image.asset(
-                                'assets/icons/value.png',
-                                width: 16.w,
-                                height: 16.w,
-                                fit: BoxFit.contain,
-                              ),
-                              SizedBox(width: 4.w),
-                              Text(
-                                '$gemsRequired',
-                                style: GoogleFonts.plusJakartaSans(
-                                  color: Colors.white,
-                                  fontSize: 15.5.sp,
-                                  fontWeight: FontWeight.w900,
-                                  height: 1.0,
-                                ),
-                              ),
-                            ],
+                          borderRadius: BorderRadius.circular(14.r),
+                          border: Border.all(
+                            color: const Color(0xFFFFD000),
+                            width: 1.4,
                           ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            'Fee',
-                            style: GoogleFonts.plusJakartaSans(
-                              color: const Color(0xFFFFD000),
-                              fontSize: 10.5.sp,
-                              fontWeight: FontWeight.w800,
-                              height: 1.0,
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFF650D12).withValues(alpha: 0.25),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Image.asset(
+                              'assets/icons/value.png',
+                              width: 16.w,
+                              height: 16.w,
+                              fit: BoxFit.contain,
+                            ),
+                            SizedBox(width: 5.w),
+                            Text(
+                              '$gemsRequired',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: Colors.white,
+                                fontSize: 13.5.sp,
+                                fontWeight: FontWeight.w900,
+                                height: 1.0,
+                              ),
+                            ),
+                            SizedBox(width: 4.w),
+                            Text(
+                              'Fee',
+                              style: GoogleFonts.plusJakartaSans(
+                                color: const Color(0xFFFFD000),
+                                fontSize: 11.5.sp,
+                                fontWeight: FontWeight.w800,
+                                height: 1.0,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],

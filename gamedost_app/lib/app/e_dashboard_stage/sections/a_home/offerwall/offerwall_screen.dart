@@ -487,6 +487,15 @@ class OfferwallExecutiveCard extends HookWidget {
       displayName = 'PubScale';
     }
 
+    final _CardPalette palette = _cardPalettes[index % _cardPalettes.length];
+    final Color cardAccent = isLocked ? const Color(0xFF94A3B8) : palette.accent;
+    final List<Color> cardGradient = isLocked
+        ? const [Color(0xFFFAF8F5), Color(0xFFF1EDE6)]
+        : palette.gradient;
+    final Color cardBorder = isLocked
+        ? const Color(0xFFE2DDD3)
+        : palette.accent.withValues(alpha: 0.28);
+
     return GestureDetector(
       onTapDown: (_) {
         if (offerwall.enabled) {
@@ -520,127 +529,301 @@ class OfferwallExecutiveCard extends HookWidget {
         duration: const Duration(milliseconds: 100),
         curve: Curves.easeOutCubic,
         child: Container(
-          padding: EdgeInsets.all(14.w),
           decoration: BoxDecoration(
-            color: Colors.white,
             borderRadius: BorderRadius.circular(22.r),
             border: Border.all(
-              color: const Color(0xFFEDE6DA),
-              width: 1,
+              color: cardBorder,
+              width: 1.2,
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Top Row: Crisp White Squircle Logo + Action Arrow
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 48.w,
-                    height: 48.w,
-                    padding: EdgeInsets.all(6.w),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(
-                        color: const Color(0xFFEDE6DA),
-                        width: 1,
-                      ),
-                    ),
-                    child: (offerwall.config?.iconUrl.isNotEmpty ?? false)
-                        ? Image.network(
-                            offerwall.config!.iconUrl,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => Image.asset(
-                              offerwall.logoImage,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Image.asset(
-                                theme.bgAsset,
-                                fit: BoxFit.contain,
-                                errorBuilder: (_, __, ___) => Icon(
-                                  Icons.grid_view_rounded,
-                                  color: const Color(0xFF451010),
-                                  size: 22.w,
-                                ),
-                              ),
-                            ),
-                          )
-                        : Image.asset(
-                            offerwall.logoImage,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => Image.asset(
-                              theme.bgAsset,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Icon(
-                                Icons.grid_view_rounded,
-                                color: const Color(0xFF451010),
-                                size: 22.w,
-                              ),
-                            ),
-                          ),
-                  ),
-                  Container(
-                    width: 28.w,
-                    height: 28.w,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: offerwall.enabled
-                          ? const Color(0xFF451010)
-                          : const Color(0xFFEDE6DA),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      offerwall.enabled
-                          ? Icons.arrow_forward_rounded
-                          : Icons.lock_rounded,
-                      color: offerwall.enabled
-                          ? const Color(0xFFFFCC00)
-                          : const Color(0xFF8C8B96),
-                      size: 14.sp,
-                    ),
-                  ),
-                ],
+            boxShadow: [
+              BoxShadow(
+                color: cardAccent.withValues(alpha: isLocked ? 0.08 : 0.14),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
               ),
-
-              // Bottom: Full Un-truncated Name & Subtitle
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    displayName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.plusJakartaSans(
-                      color: isLocked
-                          ? const Color(0xFF8C8B96)
-                          : const Color(0xFF451010),
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.2,
-                    ),
-                  ),
-                  SizedBox(height: 3.h),
-                  Text(
-                    subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF6B6A75),
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w500,
-                      height: 1.25,
-                    ),
-                  ),
-                ],
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
               ),
             ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(21.r),
+            child: Stack(
+              children: [
+                // Base Gradient Background
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: cardGradient,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Curved Decorative Gradient Shapes
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _PartnerCardCurvePainter(
+                        accentColor: cardAccent,
+                        isLocked: isLocked,
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Card Foreground Content
+                Padding(
+                  padding: EdgeInsets.all(14.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Top Row: Premium Squircle Logo + Action Arrow / Lock
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 48.w,
+                            height: 48.w,
+                            padding: EdgeInsets.all(7.w),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(15.r),
+                              border: Border.all(
+                                color: cardAccent.withValues(alpha: 0.25),
+                                width: 1.2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: cardAccent.withValues(alpha: 0.16),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: (offerwall.config?.iconUrl.isNotEmpty ?? false)
+                                ? Image.network(
+                                    offerwall.config!.iconUrl,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, __, ___) => Image.asset(
+                                      offerwall.logoImage,
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (_, __, ___) => Image.asset(
+                                        theme.bgAsset,
+                                        fit: BoxFit.contain,
+                                        errorBuilder: (_, __, ___) => Icon(
+                                          Icons.grid_view_rounded,
+                                          color: const Color(0xFF451010),
+                                          size: 22.w,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : Image.asset(
+                                    offerwall.logoImage,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, __, ___) => Image.asset(
+                                      theme.bgAsset,
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (_, __, ___) => Icon(
+                                        Icons.grid_view_rounded,
+                                        color: const Color(0xFF451010),
+                                        size: 22.w,
+                                      ),
+                                    ),
+                                  ),
+                          ),
+                          Container(
+                            width: 28.w,
+                            height: 28.w,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: offerwall.enabled
+                                  ? const Color(0xFF451010)
+                                  : const Color(0xFFEDE6DA),
+                              boxShadow: offerwall.enabled
+                                  ? [
+                                      BoxShadow(
+                                        color: const Color(0xFF451010).withValues(alpha: 0.22),
+                                        blurRadius: 6,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
+                                  : null,
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              offerwall.enabled
+                                  ? Icons.arrow_forward_rounded
+                                  : Icons.lock_rounded,
+                              color: offerwall.enabled
+                                  ? const Color(0xFFFFCC00)
+                                  : const Color(0xFF8C8B96),
+                              size: 14.sp,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      // Bottom: Full Un-truncated Name & Subtitle
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            displayName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.plusJakartaSans(
+                              color: isLocked
+                                  ? const Color(0xFF8C8B96)
+                                  : const Color(0xFF451010),
+                              fontSize: 14.5.sp,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.2,
+                            ),
+                          ),
+                          SizedBox(height: 3.h),
+                          Text(
+                            subtitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.plusJakartaSans(
+                              color: isLocked
+                                  ? const Color(0xFF8C8B96)
+                                  : const Color(0xFF5A4A4A),
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w500,
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+class _CardPalette {
+  final List<Color> gradient;
+  final Color accent;
+  const _CardPalette({required this.gradient, required this.accent});
+}
+
+const List<_CardPalette> _cardPalettes = [
+  _CardPalette(
+    gradient: [Color(0xFFFFF5EE), Color(0xFFFFE0CC)],
+    accent: Color(0xFFEA580C),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFEEF2FF), Color(0xFFDCE4FF)],
+    accent: Color(0xFF4F46E5),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFECFDF5), Color(0xFFCFFAEA)],
+    accent: Color(0xFF059669),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFFFFBEB), Color(0xFFFEF0B8)],
+    accent: Color(0xFFD97706),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFF0F9FF), Color(0xFFD6EEFF)],
+    accent: Color(0xFF0284C7),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFFAF5FF), Color(0xFFEEDBFF)],
+    accent: Color(0xFF9333EA),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFF0FDFA), Color(0xFFC8F7EE)],
+    accent: Color(0xFF0D9488),
+  ),
+  _CardPalette(
+    gradient: [Color(0xFFFFF1F2), Color(0xFFFFD9DF)],
+    accent: Color(0xFFE11D48),
+  ),
+];
+
+class _PartnerCardCurvePainter extends CustomPainter {
+  const _PartnerCardCurvePainter({
+    required this.accentColor,
+    required this.isLocked,
+  });
+
+  final Color accentColor;
+  final bool isLocked;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double alphaTop = isLocked ? 0.05 : 0.11;
+    final double alphaWave = isLocked ? 0.06 : 0.14;
+
+    // Top-right soft curved arc
+    final topArcPaint = Paint()
+      ..shader = LinearGradient(
+        colors: [
+          accentColor.withValues(alpha: alphaTop),
+          accentColor.withValues(alpha: 0.0),
+        ],
+        begin: Alignment.topRight,
+        end: Alignment.bottomLeft,
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+
+    final topPath = Path()
+      ..moveTo(size.width * 0.42, 0)
+      ..quadraticBezierTo(
+        size.width * 0.55,
+        size.height * 0.34,
+        size.width,
+        size.height * 0.36,
+      )
+      ..lineTo(size.width, 0)
+      ..close();
+    canvas.drawPath(topPath, topArcPaint);
+
+    // Bottom-right flowing wave curve
+    final wavePaint = Paint()
+      ..shader = LinearGradient(
+        colors: [
+          accentColor.withValues(alpha: 0.03),
+          accentColor.withValues(alpha: alphaWave),
+        ],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+
+    final wavePath = Path()
+      ..moveTo(0, size.height * 0.80)
+      ..cubicTo(
+        size.width * 0.35,
+        size.height * 0.65,
+        size.width * 0.65,
+        size.height * 0.96,
+        size.width,
+        size.height * 0.68,
+      )
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(wavePath, wavePaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PartnerCardCurvePainter oldDelegate) =>
+      oldDelegate.accentColor != accentColor || oldDelegate.isLocked != isLocked;
 }

@@ -89,8 +89,8 @@ mixin AppConst {
 }
 
 mixin AdKeys {
-  static const String defaultAppId = 'h6b1bcfe1cc580';
-  static const String defaultAppKey = 'ad659ccba8a8a170985d8dfb173415f88';
+  static const String defaultAppId = 'h6b3379bc6a0ab';
+  static const String defaultAppKey = 'a00396525994c0fda39578e258f52c26f';
 
   static String appId = defaultAppId;
   static String appKey = defaultAppKey;

@@ -377,17 +377,22 @@ router.all(['/wallet-methods', '/get-wallet-methods'], cryptoMiddleware, clientA
             return res.json(cached);
         }
 
-        const mongoQuery = {
+        const baseQuery = {
             enabled: { $ne: false }
         };
+        if (methodId) {
+            baseQuery.methodId = methodId;
+        }
+
+        const mongoQuery = { ...baseQuery };
         if (appName) {
             mongoQuery.appName = { $regex: new RegExp(`^${appName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') };
         }
-        if (methodId) {
-            mongoQuery.methodId = methodId;
-        }
 
-        const rawMethods = await WalletCatalog.find(mongoQuery).lean();
+        let rawMethods = await WalletCatalog.find(mongoQuery).lean();
+        if (appName && rawMethods.length === 0) {
+            rawMethods = await WalletCatalog.find(baseQuery).lean();
+        }
         const walletMethods = [];
         const configuredCountriesSet = new Set();
 

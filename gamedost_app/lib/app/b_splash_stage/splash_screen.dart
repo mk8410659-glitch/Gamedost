@@ -216,103 +216,76 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
               ),
             ),
 
-            // 3. Main Center Splash Content
+            // 3. Main Center Circular Splash Logo (Exact Center of Backdrop Rings)
             Positioned.fill(
+              child: Center(
+                child: AnimatedBuilder(
+                  animation: Listenable.merge([
+                    _scaleAnim,
+                    _fadeAnim,
+                    _floatAnimation,
+                  ]),
+                  builder: (context, child) {
+                    return Opacity(
+                      opacity: _fadeAnim.value.clamp(0.0, 1.0),
+                      child: Transform.translate(
+                        offset: Offset(0, _floatAnimation.value),
+                        child: Transform.scale(
+                          scale: 0.72 + (_scaleAnim.value * 0.28),
+                          child: child,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    width: 144.w,
+                    height: 144.w,
+                    padding: EdgeInsets.all(10.w),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF631818), Color(0xFF451010)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: const Color(0xFFFFCC00),
+                        width: 2.6,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFFFFCC00).withValues(alpha: 0.22),
+                          blurRadius: 24,
+                          spreadRadius: 2,
+                        ),
+                        BoxShadow(
+                          color: const Color(0xFF2D0909).withValues(alpha: 0.45),
+                          blurRadius: 28,
+                          offset: const Offset(0, 12),
+                        ),
+                      ],
+                    ),
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/icons/Game_Dost_512.png',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // 4. Bottom Warm Minimal Pill Loader
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
               child: SafeArea(
-                child: Column(
-                  children: [
-                    const Spacer(flex: 4),
-
-                    // Floating White-Framed App Logo with Entrance Pop
-                    AnimatedBuilder(
-                      animation: Listenable.merge([
-                        _scaleAnim,
-                        _fadeAnim,
-                        _floatAnimation,
-                      ]),
-                      builder: (context, child) {
-                        return Opacity(
-                          opacity: _fadeAnim.value.clamp(0.0, 1.0),
-                          child: Transform.translate(
-                            offset: Offset(0, _floatAnimation.value),
-                            child: Transform.scale(
-                              scale: 0.72 + (_scaleAnim.value * 0.28),
-                              child: child,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        width: 132.w,
-                        height: 132.w,
-                        padding: EdgeInsets.all(10.w),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF631818), Color(0xFF451010)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(34.r),
-                          border: Border.all(
-                            color: const Color(0xFFFFCC00),
-                            width: 2.4,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF451010).withValues(alpha: 0.25),
-                              blurRadius: 28,
-                              offset: const Offset(0, 12),
-                            ),
-                          ],
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24.r),
-                          child: Image.asset(
-                            'assets/icons/Game_Dost_512.png',
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    SizedBox(height: 24.h),
-
-                    // App Title & Tagline Slide-Up + Fade
-                    AnimatedBuilder(
-                      animation: _textAnim,
-                      builder: (context, child) {
-                        return Opacity(
-                          opacity: _textAnim.value.clamp(0.0, 1.0),
-                          child: Transform.translate(
-                            offset: Offset(0, (1.0 - _textAnim.value) * 18.h),
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Game Dost',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.plusJakartaSans(
-                              color: Colors.white,
-                              fontSize: 28.sp,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.6,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const Spacer(flex: 3),
-
-                    // Warm Minimal Pill Loader
-                    const _SplashWarmLoader(),
-
-                    SizedBox(height: 32.h),
-                  ],
+                top: false,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 32.h),
+                  child: const Center(child: _SplashWarmLoader()),
                 ),
               ),
             ),
@@ -332,7 +305,7 @@ class _SplashBackdropPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cx = size.width / 2;
-    final cy = size.height * 0.44;
+    final cy = size.height / 2;
 
     final ringPaint = Paint()
       ..color = const Color(0xFFFFCC00).withValues(alpha: 0.22)

@@ -1081,64 +1081,6 @@ class _ArrowWaveScreenState extends ConsumerState<ArrowWaveScreen>
                 ),
               ),
 
-              SizedBox(height: 16.h),
-
-              // Target & Reward Mini Strip (Home Maroon + Gold Card)
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF631818), Color(0xFF451010)],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-                  borderRadius: BorderRadius.circular(18.r),
-                  border: Border.all(
-                    color: const Color(0xFFFFCC00),
-                    width: 1.4,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.flag_rounded,
-                      color: const Color(0xFFFFCC00),
-                      size: 16.sp,
-                    ),
-                    SizedBox(width: 5.w),
-                    Text(
-                      'Target: $_targetScore',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Container(
-                      margin: EdgeInsets.symmetric(horizontal: 12.w),
-                      width: 1,
-                      height: 14.h,
-                      color: Colors.white.withValues(alpha: 0.25),
-                    ),
-                    Image.asset(
-                      'assets/icons/diamond.png',
-                      width: 16.w,
-                      height: 16.w,
-                    ),
-                    SizedBox(width: 5.w),
-                    Text(
-                      '+$_effectiveGameGems Gems',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w800,
-                        color: const Color(0xFFFFCC00),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
               SizedBox(height: 28.h),
 
               // Big Tactile Golden Yellow PLAY NOW Button

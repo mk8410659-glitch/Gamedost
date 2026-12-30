@@ -65,7 +65,7 @@ class SuperOfferScreen extends HookConsumerWidget {
                     width: 38.w,
                     height: 38.w,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF6D6),
+                      color: const Color(0xFFFFF8E1),
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     alignment: Alignment.center,
@@ -79,7 +79,7 @@ class SuperOfferScreen extends HookConsumerWidget {
                   Text(
                     'Offers Completed',
                     style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w800,
                     ),
@@ -104,7 +104,7 @@ class SuperOfferScreen extends HookConsumerWidget {
                   height: 46.h,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     borderRadius: BorderRadius.circular(14.r),
                   ),
                   child: Text(
@@ -630,14 +630,17 @@ class SuperOfferScreen extends HookConsumerWidget {
                                 Row(
                                   children: [
                                     Flexible(
-                                      child: Text(
-                                        _translate('completed', 'Completed'),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: GoogleFonts.plusJakartaSans(
-                                          color: const Color(0xFF650D12).withValues(alpha: 0.72),
-                                          fontSize: 11.sp,
-                                          fontWeight: FontWeight.w700,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          _translate('completed', 'Completed'),
+                                          maxLines: 1,
+                                          style: GoogleFonts.plusJakartaSans(
+                                            color: const Color(0xFF650D12).withValues(alpha: 0.72),
+                                            fontSize: 10.5.sp,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -820,7 +823,7 @@ class SuperOfferScreen extends HookConsumerWidget {
             Text(
               'Pending Offers',
               style: GoogleFonts.plusJakartaSans(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 fontSize: 17.sp,
                 fontWeight: FontWeight.w800,
               ),
@@ -829,13 +832,13 @@ class SuperOfferScreen extends HookConsumerWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 3.h),
               decoration: BoxDecoration(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Text(
                 '${pendingList.length} Active',
                 style: GoogleFonts.plusJakartaSans(
-                  color: const Color(0xFFFFE58F),
+                  color: const Color(0xFFFFCC00),
                   fontSize: 10.5.sp,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1021,9 +1024,9 @@ class SuperOfferScreen extends HookConsumerWidget {
       } else {
         actionText = 'Use app to get more coins';
         actionIcon = Icons.play_circle_outline_rounded;
-        actionColor = const Color(0xFF262426);
-        actionBgColor = const Color(0xFFFFF6D6);
-        actionBorderColor = const Color(0xFFF2E5B5);
+        actionColor = const Color(0xFF451010);
+        actionBgColor = const Color(0xFFFFF8E1);
+        actionBorderColor = const Color(0xFFFFCC00);
       }
     }
 
@@ -1117,7 +1120,7 @@ class SuperOfferScreen extends HookConsumerWidget {
                       Text(
                         appName,
                         style: GoogleFonts.plusJakartaSans(
-                          color: const Color(0xFF262426),
+                          color: const Color(0xFF451010),
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w800,
                         ),
@@ -1155,13 +1158,13 @@ class SuperOfferScreen extends HookConsumerWidget {
                   width: 30.w,
                   height: 30.w,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF262426),
+                    color: Color(0xFF451010),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: Icon(
                       Icons.arrow_forward_ios_rounded,
-                      color: const Color(0xFFFFE58F),
+                      color: const Color(0xFFFFCC00),
                       size: 12.sp,
                     ),
                   ),
@@ -1185,7 +1188,7 @@ class SuperOfferScreen extends HookConsumerWidget {
                 Text(
                   '$completedTasks/$totalTasks tasks',
                   style: GoogleFonts.plusJakartaSans(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     fontSize: 13.5.sp,
                     fontWeight: FontWeight.w800,
                   ),
@@ -1207,7 +1210,7 @@ class SuperOfferScreen extends HookConsumerWidget {
                 widthFactor: progress.clamp(0.0, 1.0),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),

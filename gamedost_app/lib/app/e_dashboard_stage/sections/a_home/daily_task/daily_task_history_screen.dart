@@ -81,20 +81,20 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
         statusBarBrightness: Brightness.light,
       ),
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFFAF6F0),
         body: Stack(
           children: [
-            // 1. Solid Clean White Background
+            // 1. Warm Cream Background
             Positioned.fill(
               child: Container(
-                color: Colors.white,
+                color: const Color(0xFFFAF6F0),
               ),
             ),
 
             // 2. Main Scrollable Content
             Positioned.fill(
               child: RefreshIndicator(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 backgroundColor: Colors.white,
                 edgeOffset: topPadding + 60.h,
                 onRefresh: () async {
@@ -126,7 +126,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                 height: 42.w,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFAF6F0),
+                                  color: const Color(0xFFFFFDF9),
                                   borderRadius: BorderRadius.circular(14.r),
                                   border: Border.all(
                                     color: const Color(0xFFEDE6DA),
@@ -135,7 +135,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                 ),
                                 child: Icon(
                                   Icons.arrow_back_rounded,
-                                  color: const Color(0xFF262426),
+                                  color: const Color(0xFF451010),
                                   size: 20.sp,
                                 ),
                               ),
@@ -144,7 +144,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                             Text(
                               'Daily Task History',
                               style: GoogleFonts.outfit(
-                                color: const Color(0xFF262426),
+                                color: const Color(0xFF451010),
                                 fontSize: 18.5.sp,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.3,
@@ -225,7 +225,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                 height: 48.h,
                                 padding: EdgeInsets.all(4.w),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFAF6F0),
+                                  color: const Color(0xFFFFFDF9),
                                   borderRadius: BorderRadius.circular(16.r),
                                   border: Border.all(
                                     color: const Color(0xFFEDE6DA),
@@ -244,7 +244,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                           duration: const Duration(milliseconds: 180),
                                           decoration: BoxDecoration(
                                             color: selectedTab.value == 0
-                                                ? const Color(0xFF262426)
+                                                ? const Color(0xFF451010)
                                                 : Colors.transparent,
                                             borderRadius:
                                                 BorderRadius.circular(12.r),
@@ -274,7 +274,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                                 ),
                                                 decoration: BoxDecoration(
                                                   color: selectedTab.value == 0
-                                                      ? const Color(0xFFFFE58F)
+                                                      ? const Color(0xFFFFCC00)
                                                       : const Color(0xFFEDE6DA),
                                                   borderRadius:
                                                       BorderRadius.circular(10.r),
@@ -282,7 +282,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                                 child: Text(
                                                   '${activeTasks.length}',
                                                   style: GoogleFonts.outfit(
-                                                    color: const Color(0xFF262426),
+                                                    color: const Color(0xFF451010),
                                                     fontSize: 10.5.sp,
                                                     fontWeight: FontWeight.w800,
                                                   ),
@@ -303,7 +303,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                           duration: const Duration(milliseconds: 180),
                                           decoration: BoxDecoration(
                                             color: selectedTab.value == 1
-                                                ? const Color(0xFF262426)
+                                                ? const Color(0xFF451010)
                                                 : Colors.transparent,
                                             borderRadius:
                                                 BorderRadius.circular(12.r),
@@ -333,7 +333,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                                 ),
                                                 decoration: BoxDecoration(
                                                   color: selectedTab.value == 1
-                                                      ? const Color(0xFFFFE58F)
+                                                      ? const Color(0xFFFFCC00)
                                                       : const Color(0xFFEDE6DA),
                                                   borderRadius:
                                                       BorderRadius.circular(10.r),
@@ -341,7 +341,7 @@ class DailyTaskHistoryScreen extends HookConsumerWidget {
                                                 child: Text(
                                                   '${completedTasks.length}',
                                                   style: GoogleFonts.outfit(
-                                                    color: const Color(0xFF262426),
+                                                    color: const Color(0xFF451010),
                                                     fontSize: 10.5.sp,
                                                     fontWeight: FontWeight.w800,
                                                   ),
@@ -518,7 +518,7 @@ class _OverviewStatsCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.outfit(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
                     height: 1.05,
@@ -551,10 +551,10 @@ class _OverviewStatsCard extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFF6D6),
+            color: const Color(0xFFFFF8E1),
             borderRadius: BorderRadius.circular(24.r),
             border: Border.all(
-              color: const Color(0xFFF2E5B5),
+              color: const Color(0xFFFFCC00),
               width: 1,
             ),
           ),
@@ -567,7 +567,7 @@ class _OverviewStatsCard extends StatelessWidget {
                   color: Colors.white,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: const Color(0xFFF2E5B5),
+                    color: const Color(0xFFFFCC00),
                     width: 1.5,
                   ),
                 ),
@@ -596,7 +596,7 @@ class _OverviewStatsCard extends StatelessWidget {
                     Text(
                       '+${_formatCompact(totalCoinsEarned)}',
                       style: GoogleFonts.outfit(
-                        color: const Color(0xFF262426),
+                        color: const Color(0xFF451010),
                         fontSize: 22.sp,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.4,
@@ -617,7 +617,7 @@ class _OverviewStatsCard extends StatelessWidget {
               child: _buildTopStatCard(
                 label: 'Active Tasks',
                 value: '$activeCount',
-                iconBg: const Color(0xFFFAF6F0),
+                iconBg: const Color(0xFFFFFDF9),
                 iconBorder: const Color(0xFFEDE6DA),
                 labelColor: const Color(0xFFD97706),
                 icon: Icon(
@@ -700,7 +700,7 @@ class _ActiveTaskCard extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.all(13.w),
         decoration: BoxDecoration(
-          color: const Color(0xFFFAF6F0),
+          color: const Color(0xFFFFFDF9),
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
             color: const Color(0xFFEDE6DA),
@@ -749,7 +749,7 @@ class _ActiveTaskCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.outfit(
-                          color: const Color(0xFF262426),
+                          color: const Color(0xFF451010),
                           fontSize: 15.sp,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.2,
@@ -766,7 +766,7 @@ class _ActiveTaskCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: isEligibleNextDay
                                   ? const Color(0xFFE2F6EC)
-                                  : const Color(0xFFFFF6D6),
+                                  : const Color(0xFFFFF8E1),
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Text(
@@ -803,7 +803,7 @@ class _ActiveTaskCard extends StatelessWidget {
                                 Text(
                                   '+$earnedCoins',
                                   style: GoogleFonts.outfit(
-                                    color: const Color(0xFF262426),
+                                    color: const Color(0xFF451010),
                                     fontSize: 10.sp,
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -825,11 +825,11 @@ class _ActiveTaskCard extends StatelessWidget {
                   height: 34.w,
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF262426),
+                    color: Color(0xFF451010),
                   ),
                   child: Icon(
                     Icons.arrow_forward_rounded,
-                    color: const Color(0xFFFFE58F),
+                    color: const Color(0xFFFFCC00),
                     size: 16.sp,
                   ),
                 ),
@@ -850,7 +850,7 @@ class _ActiveTaskCard extends StatelessWidget {
                         valueColor: AlwaysStoppedAnimation<Color>(
                           isEligibleNextDay
                               ? const Color(0xFF16A34A)
-                              : const Color(0xFF262426),
+                              : const Color(0xFF451010),
                         ),
                       ),
                     ),
@@ -911,7 +911,7 @@ class _CompletedTaskCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(13.w),
       decoration: BoxDecoration(
-        color: isRejected ? const Color(0xFFFFF5F7) : const Color(0xFFFAF6F0),
+        color: isRejected ? const Color(0xFFFFF5F7) : const Color(0xFFFFFDF9),
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: isRejected ? const Color(0xFFFECDD3) : const Color(0xFFEDE6DA),
@@ -961,7 +961,7 @@ class _CompletedTaskCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.outfit(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.2,
@@ -1037,7 +1037,7 @@ class _CompletedTaskCard extends StatelessWidget {
                       style: GoogleFonts.outfit(
                         color: isRejected
                             ? const Color(0xFFE11D48)
-                            : const Color(0xFF262426),
+                            : const Color(0xFF451010),
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
                       ),
@@ -1096,12 +1096,12 @@ class _FallbackTaskIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final letter = name.isNotEmpty ? name[0].toUpperCase() : 'T';
     return Container(
-      color: const Color(0xFFFFF6D6),
+      color: const Color(0xFFFFF8E1),
       alignment: Alignment.center,
       child: Text(
         letter,
         style: GoogleFonts.outfit(
-          color: const Color(0xFF262426),
+          color: const Color(0xFF451010),
           fontSize: 20.sp,
           fontWeight: FontWeight.w800,
         ),
@@ -1131,9 +1131,9 @@ class _EmptyActiveHistoryWidget extends StatelessWidget {
               height: 80.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFFFF6D6),
+                color: const Color(0xFFFFF8E1),
                 border: Border.all(
-                  color: const Color(0xFFF2E5B5),
+                  color: const Color(0xFFFFCC00),
                   width: 1.5,
                 ),
               ),
@@ -1152,7 +1152,7 @@ class _EmptyActiveHistoryWidget extends StatelessWidget {
               'No Active Tasks',
               textAlign: TextAlign.center,
               style: GoogleFonts.outfit(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 fontSize: 17.sp,
                 fontWeight: FontWeight.w800,
                 letterSpacing: -0.2,
@@ -1182,11 +1182,11 @@ class _EmptyActiveHistoryWidget extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF262426),
+                  color: const Color(0xFF451010),
                   borderRadius: BorderRadius.circular(14.r),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF262426).withValues(alpha: 0.2),
+                      color: const Color(0xFF451010).withValues(alpha: 0.2),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -1251,7 +1251,7 @@ class _EmptyTaskHistoryWidget extends StatelessWidget {
               'No Completed Tasks Yet',
               textAlign: TextAlign.center,
               style: GoogleFonts.outfit(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 fontSize: 17.sp,
                 fontWeight: FontWeight.w800,
                 letterSpacing: -0.2,
@@ -1281,11 +1281,11 @@ class _EmptyTaskHistoryWidget extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF262426),
+                  color: const Color(0xFF451010),
                   borderRadius: BorderRadius.circular(14.r),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF262426).withValues(alpha: 0.2),
+                      color: const Color(0xFF451010).withValues(alpha: 0.2),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -1337,7 +1337,7 @@ class _HistoryErrorWidget extends StatelessWidget {
             Text(
               'Failed to Load History',
               style: GoogleFonts.outfit(
-                color: const Color(0xFF262426),
+                color: const Color(0xFF451010),
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
               ),
@@ -1355,7 +1355,7 @@ class _HistoryErrorWidget extends StatelessWidget {
             ElevatedButton(
               onPressed: onRetry,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF262426),
+                backgroundColor: const Color(0xFF451010),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),
                 ),

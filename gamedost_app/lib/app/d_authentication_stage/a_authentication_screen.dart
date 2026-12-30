@@ -580,31 +580,38 @@ class _AuthSingleHeroSection extends StatelessWidget {
             );
           },
           child: Container(
-            width: 184.w,
-            height: 184.w,
-            padding: EdgeInsets.all(14.w),
+            width: 174.w,
+            height: 174.w,
+            padding: EdgeInsets.all(10.w),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.9),
+              gradient: const LinearGradient(
+                colors: [Color(0xFF631818), Color(0xFF451010)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
               shape: BoxShape.circle,
               border: Border.all(
                 color: const Color(0xFFFFCC00),
-                width: 2.0,
+                width: 2.6,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF451010).withValues(alpha: 0.12),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
+                  color: const Color(0xFF451010).withValues(alpha: 0.22),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
                 ),
               ],
             ),
-            child: Image.asset(
-              'assets/icons/plygames.png',
-              fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => Icon(
-                Icons.sports_esports_rounded,
-                size: 72.sp,
-                color: const Color(0xFF262426),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/icons/Game_Dost_512.png',
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
+                errorBuilder: (_, __, ___) => Icon(
+                  Icons.sports_esports_rounded,
+                  size: 72.sp,
+                  color: const Color(0xFFFFCC00),
+                ),
               ),
             ),
           ),

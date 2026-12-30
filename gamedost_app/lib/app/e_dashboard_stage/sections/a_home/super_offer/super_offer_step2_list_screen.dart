@@ -1760,7 +1760,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                 Text(
                   'Remove Offer?',
                   style: GoogleFonts.plusJakartaSans(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
                   ),
@@ -1786,7 +1786,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           height: 44.h,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
+                            color: const Color(0xFFFAF6F0),
                             borderRadius: BorderRadius.circular(14.r),
                           ),
                           child: Text(
@@ -1815,7 +1815,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                               loadingCtx = c;
                               return const Center(
                                 child: CircularProgressIndicator(
-                                  color: Color(0xFF262426),
+                                  color: Color(0xFF451010),
                                 ),
                               );
                             },
@@ -1923,7 +1923,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
           SuperOfferStep2ListScreen.syncSavedOffers(userId);
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: const Color(0xFFFAF6F0),
           body: SafeArea(
             child: Column(
               children: [
@@ -1949,7 +1949,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           height: 42.w,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFAF6F0),
+                            color: const Color(0xFFFFFDF9),
                             borderRadius: BorderRadius.circular(14.r),
                             border: Border.all(
                               color: const Color(0xFFEDE6DA),
@@ -1958,7 +1958,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           ),
                           child: Icon(
                             Icons.arrow_back_rounded,
-                            color: const Color(0xFF262426),
+                            color: const Color(0xFF451010),
                             size: 20.sp,
                           ),
                         ),
@@ -1971,7 +1971,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           Text(
                             'Pending Offers',
                             style: GoogleFonts.plusJakartaSans(
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.2,
@@ -1981,7 +1981,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           Text(
                             'Total Pending: ${savedOffers.value.length}',
                             style: GoogleFonts.plusJakartaSans(
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w700,
                             ),
@@ -2001,7 +2001,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20.r),
                               border: Border.all(
-                                color: const Color(0xFFF1F5F9),
+                                color: const Color(0xFFFAF6F0),
                                 width: 1.2,
                               ),
                             ),
@@ -2047,13 +2047,13 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                               color: const Color(0xFFFAF6F0),
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: const Color(0xFFF2E5B5).withValues(alpha: 0.6),
+                                color: const Color(0xFFFFCC00).withValues(alpha: 0.6),
                                 width: 1.5,
                               ),
                             ),
                             child: Icon(
                               Icons.checklist_rounded,
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               size: 38.sp,
                             ),
                           ),
@@ -2061,7 +2061,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           Text(
                             'No Pending Offers',
                             style: GoogleFonts.plusJakartaSans(
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w800,
                             ),
@@ -2131,10 +2131,10 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           width: double.infinity,
                           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF6D6),
+                            color: const Color(0xFFFFF8E1),
                             borderRadius: BorderRadius.circular(22.r),
                             border: Border.all(
-                              color: const Color(0xFFF2E5B5),
+                              color: const Color(0xFFFFCC00),
                               width: 1,
                             ),
                           ),
@@ -2154,7 +2154,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                 child: Center(
                                   child: Icon(
                                     Icons.card_giftcard_rounded,
-                                    color: const Color(0xFF262426),
+                                    color: const Color(0xFF451010),
                                     size: 24.sp,
                                   ),
                                 ),
@@ -2167,7 +2167,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                     Text(
                                       resolvedAppName.value,
                                       style: GoogleFonts.plusJakartaSans(
-                                        color: const Color(0xFF262426),
+                                        color: const Color(0xFF451010),
                                         fontSize: 16.5.sp,
                                         fontWeight: FontWeight.w800,
                                       ),
@@ -2179,7 +2179,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                       children: [
                                         Icon(
                                           Icons.access_time_rounded,
-                                          color: const Color(0xFF262426),
+                                          color: const Color(0xFF451010),
                                           size: 13.sp,
                                         ),
                                         SizedBox(width: 4.w),
@@ -2207,14 +2207,14 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           children: [
                             Icon(
                               Icons.emoji_events_rounded,
-                              color: const Color(0xFF262426),
+                              color: const Color(0xFF451010),
                               size: 18.sp,
                             ),
                             SizedBox(width: 6.w),
                             Text(
                               'REWARDS',
                               style: GoogleFonts.plusJakartaSans(
-                                color: const Color(0xFF262426),
+                                color: const Color(0xFF451010),
                                 fontSize: 13.5.sp,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.8,
@@ -2269,7 +2269,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                     Text(
                                       'Install App',
                                       style: GoogleFonts.plusJakartaSans(
-                                        color: const Color(0xFF262426),
+                                        color: const Color(0xFF451010),
                                         fontSize: 15.5.sp,
                                         fontWeight: FontWeight.w800,
                                       ),
@@ -2303,7 +2303,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                       Text(
                                         '$installCoins Coins',
                                         style: GoogleFonts.plusJakartaSans(
-                                          color: const Color(0xFF262426),
+                                          color: const Color(0xFF451010),
                                           fontSize: 13.5.sp,
                                           fontWeight: FontWeight.w800,
                                         ),
@@ -2385,7 +2385,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                               : Icons.camera_alt_rounded,
                                           color: proofStatus.value == 'approved'
                                               ? const Color(0xFF15803D)
-                                              : const Color(0xFF262426),
+                                              : const Color(0xFF451010),
                                           size: proofStatus.value == 'approved' ? 24 : 22,
                                         ),
                                       ),
@@ -2398,7 +2398,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                           Text(
                                             'Upload Screenshot',
                                             style: GoogleFonts.plusJakartaSans(
-                                              color: const Color(0xFF262426),
+                                              color: const Color(0xFF451010),
                                               fontSize: 15.5.sp,
                                               fontWeight: FontWeight.w800,
                                             ),
@@ -2433,7 +2433,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                             Text(
                                               '$screenshotCoins Coins',
                                               style: GoogleFonts.plusJakartaSans(
-                                                color: const Color(0xFF262426),
+                                                color: const Color(0xFF451010),
                                                 fontSize: 13.5.sp,
                                                 fontWeight: FontWeight.w800,
                                               ),
@@ -2503,7 +2503,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                 if (proofStatus.value != 'approved') ...[
                                   Padding(
                                     padding: EdgeInsets.symmetric(vertical: 14.h),
-                                    child: const Divider(color: Color(0xFFF1F5F9), height: 1),
+                                    child: const Divider(color: Color(0xFFFAF6F0), height: 1),
                                   ),
                                   if (proofStatus.value == 'pending' || (isSubmitted.value && proofStatus.value != 'rejected' && proofStatus.value != 'approved')) ...[
                                     Container(
@@ -2619,10 +2619,10 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                         width: double.infinity,
                                         padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFF8FAFC),
+                                          color: const Color(0xFFFFFDF9),
                                           borderRadius: BorderRadius.circular(16.r),
                                           border: Border.all(
-                                            color: const Color(0xFFE2E8F0),
+                                            color: const Color(0xFFEDE6DA),
                                             width: 1.5,
                                           ),
                                         ),
@@ -2644,14 +2644,14 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                                     children: [
                                                       Icon(
                                                         Icons.change_circle_outlined,
-                                                        color: const Color(0xFF262426),
+                                                        color: const Color(0xFF451010),
                                                         size: 16.sp,
                                                       ),
                                                       SizedBox(width: 6.w),
                                                       Text(
                                                         'Tap to change screenshot',
                                                         style: GoogleFonts.plusJakartaSans(
-                                                          color: const Color(0xFF262426),
+                                                          color: const Color(0xFF451010),
                                                           fontSize: 12.sp,
                                                           fontWeight: FontWeight.w700,
                                                         ),
@@ -2676,7 +2676,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                                     child: Center(
                                                       child: Icon(
                                                         Icons.add_photo_alternate_rounded,
-                                                        color: const Color(0xFF262426),
+                                                        color: const Color(0xFF451010),
                                                         size: 20.sp,
                                                       ),
                                                     ),
@@ -2685,7 +2685,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                                   Text(
                                                     'Select Screenshot',
                                                     style: GoogleFonts.plusJakartaSans(
-                                                      color: const Color(0xFF262426),
+                                                      color: const Color(0xFF451010),
                                                       fontSize: 13.5.sp,
                                                       fontWeight: FontWeight.w800,
                                                     ),
@@ -2746,11 +2746,11 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                       child: Container(
                                         height: 44.h,
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFF262426),
+                                          color: const Color(0xFF451010),
                                           borderRadius: BorderRadius.circular(14.r),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: const Color(0xFF262426).withValues(alpha: 0.2),
+                                              color: const Color(0xFF451010).withValues(alpha: 0.2),
                                               blurRadius: 10,
                                               offset: const Offset(0, 3),
                                             ),
@@ -2927,7 +2927,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                                                 dialogContext = ctx;
                                                 return const Center(
                                                   child: CircularProgressIndicator(
-                                                    color: Color(0xFF262426),
+                                                    color: Color(0xFF451010),
                                                   ),
                                                 );
                                               },
@@ -3166,14 +3166,18 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
+                              colors: [Color(0xFF631818), Color(0xFF451010)],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
                             borderRadius: BorderRadius.circular(20.r),
+                            border: Border.all(
+                              color: const Color(0xFFFFCC00),
+                              width: 1.4,
+                            ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF8B5CF6).withValues(alpha: 0.25),
+                                color: const Color(0xFF451010).withValues(alpha: 0.25),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
@@ -3272,11 +3276,11 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                               height: 48.h,
                               width: double.infinity,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF262426),
+                                color: const Color(0xFF451010),
                                 borderRadius: BorderRadius.circular(16.r),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFF262426).withValues(alpha: 0.2),
+                                    color: const Color(0xFF451010).withValues(alpha: 0.2),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -3434,7 +3438,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                   Text(
                     baseTitle,
                     style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       fontSize: 15.5.sp,
                       fontWeight: FontWeight.w800,
                     ),
@@ -3509,7 +3513,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                   Text(
                     baseTitle,
                     style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       fontSize: 15.5.sp,
                       fontWeight: FontWeight.w800,
                     ),
@@ -3544,7 +3548,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                     Text(
                       '$stepCoins Coins',
                       style: GoogleFonts.plusJakartaSans(
-                        color: const Color(0xFF262426),
+                        color: const Color(0xFF451010),
                         fontSize: 13.5.sp,
                         fontWeight: FontWeight.w800,
                       ),
@@ -3618,7 +3622,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                   Text(
                     baseTitle,
                     style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       fontSize: 15.5.sp,
                       fontWeight: FontWeight.w800,
                     ),
@@ -3648,7 +3652,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                 Text(
                   '$stepCoins Coins',
                   style: GoogleFonts.plusJakartaSans(
-                    color: const Color(0xFF262426),
+                    color: const Color(0xFF451010),
                     fontSize: 13.5.sp,
                     fontWeight: FontWeight.w800,
                   ),
@@ -3676,9 +3680,9 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
     // Dynamic Step Themes (Rainbow palette)
     final List<_StepTheme> stepThemes = [
       _StepTheme(
-        primaryColor: const Color(0xFF262426), // Warm Charcoal
+        primaryColor: const Color(0xFF451010), // Warm Charcoal
         lightBgColor: const Color(0xFFFAF6F0),
-        buttonGradient: const [Color(0xFF3A373A), Color(0xFF262426)],
+        buttonGradient: const [Color(0xFF631818), Color(0xFF451010)],
         badgeBorder: const Color(0xFFEDE6DA),
       ),
       _StepTheme(
@@ -3763,7 +3767,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                     Text(
                       baseTitle,
                       style: GoogleFonts.plusJakartaSans(
-                        color: const Color(0xFF262426),
+                        color: const Color(0xFF451010),
                         fontSize: 15.5.sp,
                         fontWeight: FontWeight.w800,
                       ),
@@ -3845,7 +3849,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
               Text(
                 formatTime(usedSeconds),
                 style: GoogleFonts.plusJakartaSans(
-                  color: const Color(0xFF262426),
+                  color: const Color(0xFF451010),
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
                 ),
@@ -3857,7 +3861,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
             height: 8.h,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFFE2E8F0),
+              color: const Color(0xFFEDE6DA),
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: LayoutBuilder(
@@ -3951,8 +3955,8 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
                               color: isSkipLocked ? const Color(0xFFCBD5E1) : const Color(0xFFFEE2E2),
                               width: 1.2,
                             ),
-                            backgroundColor: isSkipLocked ? const Color(0xFFF1F5F9) : const Color(0xFFFEF2F2),
-                            disabledBackgroundColor: const Color(0xFFF1F5F9),
+                            backgroundColor: isSkipLocked ? const Color(0xFFFAF6F0) : const Color(0xFFFEF2F2),
+                            disabledBackgroundColor: const Color(0xFFFAF6F0),
                             padding: EdgeInsets.symmetric(horizontal: 8.w),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14.r),
@@ -4048,10 +4052,10 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: const Color(0xFFFFFDF9),
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: const Color(0xFFE2E8F0),
+          color: const Color(0xFFEDE6DA),
           width: 1.2,
         ),
       ),
@@ -4061,7 +4065,7 @@ class SuperOfferStep2ListScreen extends HookConsumerWidget {
             width: 42.w,
             height: 42.w,
             decoration: const BoxDecoration(
-              color: Color(0xFFF1F5F9),
+              color: Color(0xFFFAF6F0),
               shape: BoxShape.circle,
             ),
             child: const Center(

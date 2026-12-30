@@ -383,7 +383,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
       width: double.infinity,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFFFFF6D6), Color(0xFFFFFAF0), Color(0xFFFFFFFF)],
+          colors: [Color(0xFFFFF8E1), Color(0xFFFFFAF0), Color(0xFFFFFFFF)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -424,12 +424,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                   shape: BoxShape.circle,
                                   color: Colors.white,
                                   border: Border.all(
-                                    color: const Color(0xFF262426),
+                                    color: const Color(0xFF451010),
                                     width: 2.0,
                                   ),
                                   boxShadow: const [
                                     BoxShadow(
-                                      color: Color(0xFF262426),
+                                      color: Color(0xFF451010),
                                       offset: Offset(0, 3),
                                       blurRadius: 0,
                                     ),
@@ -438,7 +438,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                 alignment: Alignment.center,
                                 child: Icon(
                                   Icons.close_rounded,
-                                  color: const Color(0xFF262426),
+                                  color: const Color(0xFF451010),
                                   size: 20.sp,
                                 ),
                               ),
@@ -448,7 +448,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                             Container(
                               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 7.h),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF262426),
+                                color: const Color(0xFF451010),
                                 borderRadius: BorderRadius.circular(24.r),
                                 boxShadow: const [
                                   BoxShadow(
@@ -461,7 +461,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                               child: Text(
                                 'QUIZ ${_currentIndex + 1}',
                                 style: GoogleFonts.fredoka(
-                                  color: const Color(0xFFFFE58F),
+                                  color: const Color(0xFFFFCC00),
                                   fontSize: 14.5.sp,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 0.9,
@@ -486,12 +486,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(24.r),
                           border: Border.all(
-                            color: const Color(0xFF262426),
+                            color: const Color(0xFF451010),
                             width: 2.4,
                           ),
                           boxShadow: const [
                             BoxShadow(
-                              color: Color(0xFF262426),
+                              color: Color(0xFF451010),
                               offset: Offset(0, 5),
                               blurRadius: 0,
                             ),
@@ -513,7 +513,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                           shape: BoxShape.circle,
                                           color: const Color(0xFFDCFCE7),
                                           border: Border.all(
-                                            color: const Color(0xFF262426),
+                                            color: const Color(0xFF451010),
                                             width: 2.0,
                                           ),
                                         ),
@@ -567,9 +567,9 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                     height: 52.w,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: _timerSeconds > 5 ? const Color(0xFFFFF6D6) : const Color(0xFFFFE4E6),
+                                      color: _timerSeconds > 5 ? const Color(0xFFFFF8E1) : const Color(0xFFFFE4E6),
                                       border: Border.all(
-                                        color: const Color(0xFF262426),
+                                        color: const Color(0xFF451010),
                                         width: 1.8,
                                       ),
                                     ),
@@ -584,14 +584,14 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                             strokeWidth: 4.0,
                                             backgroundColor: Colors.white,
                                             valueColor: AlwaysStoppedAnimation<Color>(
-                                              _timerSeconds > 5 ? const Color(0xFF262426) : const Color(0xFFE11D48),
+                                              _timerSeconds > 5 ? const Color(0xFF451010) : const Color(0xFFE11D48),
                                             ),
                                           ),
                                         ),
                                         Text(
                                           '$_timerSeconds',
                                           style: GoogleFonts.fredoka(
-                                            color: _timerSeconds > 5 ? const Color(0xFF262426) : const Color(0xFFE11D48),
+                                            color: _timerSeconds > 5 ? const Color(0xFF451010) : const Color(0xFFE11D48),
                                             fontSize: 16.sp,
                                             fontWeight: FontWeight.w600,
                                           ),
@@ -638,7 +638,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                           shape: BoxShape.circle,
                                           color: const Color(0xFFFFE4E6),
                                           border: Border.all(
-                                            color: const Color(0xFF262426),
+                                            color: const Color(0xFF451010),
                                             width: 2.0,
                                           ),
                                         ),
@@ -670,7 +670,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                 color: const Color(0xFFFAF6F0),
                                 borderRadius: BorderRadius.circular(8.r),
                                 border: Border.all(
-                                  color: const Color(0xFF262426),
+                                  color: const Color(0xFF451010),
                                   width: 1.6,
                                 ),
                               ),
@@ -684,7 +684,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                         color: const Color(0xFF22C55E),
                                       ),
                                     ),
-                                    Container(width: 2.w, color: const Color(0xFF262426)),
+                                    Container(width: 2.w, color: const Color(0xFF451010)),
                                     Expanded(
                                       flex: _mySpeedScore == 0 && _opponentSpeedScore == 0 ? 50 : _opponentSpeedScore,
                                       child: Container(
@@ -715,15 +715,15 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                 constraints: BoxConstraints(minHeight: 112.h),
                                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 22.h),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFFF6D6),
+                                  color: const Color(0xFFFFF8E1),
                                   borderRadius: BorderRadius.circular(24.r),
                                   border: Border.all(
-                                    color: const Color(0xFF262426),
+                                    color: const Color(0xFF451010),
                                     width: 2.4,
                                   ),
                                   boxShadow: const [
                                     BoxShadow(
-                                      color: Color(0xFF262426),
+                                      color: Color(0xFF451010),
                                       offset: Offset(0, 5),
                                       blurRadius: 0,
                                     ),
@@ -735,7 +735,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.fredoka(
                                       fontSize: 18.sp,
-                                      color: const Color(0xFF262426),
+                                      color: const Color(0xFF451010),
                                       fontWeight: FontWeight.w500,
                                       height: 1.38,
                                       letterSpacing: 0.2,
@@ -763,11 +763,11 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                   final isCorrectOpt = _correctOptionIndex == optIdx;
 
                                   Color cardBgColor = Colors.white;
-                                  Color cardBorderColor = const Color(0xFF262426);
-                                  Color shadowColor = const Color(0xFF262426);
-                                  Color badgeBgColor = const Color(0xFFFFE58F);
-                                  Color badgeTextColor = const Color(0xFF262426);
-                                  Color textColor = const Color(0xFF262426);
+                                  Color cardBorderColor = const Color(0xFF451010);
+                                  Color shadowColor = const Color(0xFF451010);
+                                  Color badgeBgColor = const Color(0xFFFFCC00);
+                                  Color badgeTextColor = const Color(0xFF451010);
+                                  Color textColor = const Color(0xFF451010);
                                   Widget? statusIcon;
 
                                   if (hasSelected) {
@@ -797,12 +797,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                     }
                                   } else {
                                     if (isSelected) {
-                                      cardBgColor = const Color(0xFFFFE58F);
-                                      cardBorderColor = const Color(0xFF262426);
-                                      shadowColor = const Color(0xFF262426);
-                                      badgeBgColor = const Color(0xFF262426);
-                                      badgeTextColor = const Color(0xFFFFE58F);
-                                      textColor = const Color(0xFF262426);
+                                      cardBgColor = const Color(0xFFFFCC00);
+                                      cardBorderColor = const Color(0xFF451010);
+                                      shadowColor = const Color(0xFF451010);
+                                      badgeBgColor = const Color(0xFF451010);
+                                      badgeTextColor = const Color(0xFFFFCC00);
+                                      textColor = const Color(0xFF451010);
                                     }
                                   }
 
@@ -892,7 +892,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
               if (_isPreparingResult)
                 Positioned.fill(
                   child: Container(
-                    color: const Color(0xFFFFF6D6).withValues(alpha: 0.92),
+                    color: const Color(0xFFFFF8E1).withValues(alpha: 0.92),
                     child: Center(
                       child: Container(
                         width: 300.w,
@@ -901,12 +901,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(28.r),
                           border: Border.all(
-                            color: const Color(0xFF262426),
+                            color: const Color(0xFF451010),
                             width: 2.5,
                           ),
                           boxShadow: const [
                             BoxShadow(
-                              color: Color(0xFF262426),
+                              color: Color(0xFF451010),
                               offset: Offset(0, 7),
                               blurRadius: 0,
                             ),
@@ -921,14 +921,14 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                               height: 68.w,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(0xFFFFE58F),
+                                color: const Color(0xFFFFCC00),
                                 border: Border.all(
-                                  color: const Color(0xFF262426),
+                                  color: const Color(0xFF451010),
                                   width: 2.2,
                                 ),
                                 boxShadow: const [
                                   BoxShadow(
-                                    color: Color(0xFF262426),
+                                    color: Color(0xFF451010),
                                     offset: Offset(0, 3),
                                     blurRadius: 0,
                                   ),
@@ -937,7 +937,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                               alignment: Alignment.center,
                               child: Icon(
                                 Icons.sports_esports_rounded,
-                                color: const Color(0xFF262426),
+                                color: const Color(0xFF451010),
                                 size: 34.sp,
                               ),
                             ),
@@ -946,7 +946,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                               'CALCULATING RESULTS...',
                               textAlign: TextAlign.center,
                               style: GoogleFonts.fredoka(
-                                color: const Color(0xFF262426),
+                                color: const Color(0xFF451010),
                                 fontSize: 18.sp,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: 0.5,
@@ -968,7 +968,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                               width: 26,
                               height: 26,
                               child: CircularProgressIndicator(
-                                color: Color(0xFF262426),
+                                color: Color(0xFF451010),
                                 strokeWidth: 3.0,
                               ),
                             ),
@@ -1030,7 +1030,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
       await showDialog<void>(
         context: context,
         barrierDismissible: true,
-        barrierColor: const Color(0xFF262426).withValues(alpha: 0.58),
+        barrierColor: const Color(0xFF451010).withValues(alpha: 0.58),
         builder: (dialogCtx) {
           return Dialog(
             backgroundColor: Colors.transparent,
@@ -1046,12 +1046,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(28.r),
                     border: Border.all(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       width: 2.5,
                     ),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0xFF262426),
+                        color: Color(0xFF451010),
                         offset: Offset(0, 7),
                         blurRadius: 0,
                       ),
@@ -1064,7 +1064,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                       children: [
                         Container(
                           width: double.infinity,
-                          color: const Color(0xFFFFF6D6),
+                          color: const Color(0xFFFFF8E1),
                           padding: EdgeInsets.fromLTRB(20.w, 34.h, 20.w, 18.h),
                           child: Column(
                             children: [
@@ -1075,12 +1075,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                   color: const Color(0xFFFFE4E6),
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: const Color(0xFF262426),
+                                    color: const Color(0xFF451010),
                                     width: 2.3,
                                   ),
                                   boxShadow: const [
                                     BoxShadow(
-                                      color: Color(0xFF262426),
+                                      color: Color(0xFF451010),
                                       offset: Offset(0, 4),
                                       blurRadius: 0,
                                     ),
@@ -1097,7 +1097,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                 'Leave Battle?',
                                 textAlign: TextAlign.center,
                                 style: GoogleFonts.fredoka(
-                                  color: const Color(0xFF262426),
+                                  color: const Color(0xFF451010),
                                   fontSize: 23.sp,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -1108,7 +1108,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                         Container(
                           width: double.infinity,
                           height: 2.2,
-                          color: const Color(0xFF262426),
+                          color: const Color(0xFF451010),
                         ),
                         Padding(
                           padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 22.h),
@@ -1132,15 +1132,15 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                   width: double.infinity,
                                   padding: EdgeInsets.symmetric(vertical: 13.h),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFFE58F),
+                                    color: const Color(0xFFFFCC00),
                                     borderRadius: BorderRadius.circular(16.r),
                                     border: Border.all(
-                                      color: const Color(0xFF262426),
+                                      color: const Color(0xFF451010),
                                       width: 2.2,
                                     ),
                                     boxShadow: const [
                                       BoxShadow(
-                                        color: Color(0xFF262426),
+                                        color: Color(0xFF451010),
                                         offset: Offset(0, 4),
                                         blurRadius: 0,
                                       ),
@@ -1150,7 +1150,7 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                                     'CONTINUE PLAYING',
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.fredoka(
-                                      color: const Color(0xFF262426),
+                                      color: const Color(0xFF451010),
                                       fontSize: 15.sp,
                                       fontWeight: FontWeight.w600,
                                       letterSpacing: 0.6,
@@ -1201,12 +1201,12 @@ class _LiveQuizBattleScreenState extends ConsumerState<LiveQuizBattleScreen>
                     color: const Color(0xFFFF5A5F),
                     borderRadius: BorderRadius.circular(20.r),
                     border: Border.all(
-                      color: const Color(0xFF262426),
+                      color: const Color(0xFF451010),
                       width: 2.2,
                     ),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0xFF262426),
+                        color: Color(0xFF451010),
                         offset: Offset(0, 3),
                         blurRadius: 0,
                       ),
@@ -1336,7 +1336,7 @@ class _FloatingScoreTextState extends State<FloatingScoreText> with SingleTicker
                 shadows: const [
                   Shadow(
                     blurRadius: 0,
-                    color: Color(0xFF262426),
+                    color: Color(0xFF451010),
                     offset: Offset(0, 2),
                   ),
                 ],

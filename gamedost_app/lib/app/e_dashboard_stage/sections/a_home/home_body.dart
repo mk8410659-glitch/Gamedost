@@ -1922,7 +1922,6 @@ class _HomeQuickShortcutGridState extends State<_HomeQuickShortcutGrid> {
     final bool hideStreak = SplashService.isScreenHidden('dailyStreak') || SplashService.isScreenHidden('streak');
     final bool hideSurvey = SplashService.isScreenHidden('survey') ||
         !OfferwallManager.getOffersByCategory(category: OfferwallCategory.survey).any((e) => e.enabled);
-    final bool hidePromo = SplashService.isScreenHidden('promoCode');
     final bool hideGiveaway = SplashService.isScreenHidden('giveaway');
 
     return SingleChildScrollView(
@@ -2028,38 +2027,6 @@ class _HomeQuickShortcutGridState extends State<_HomeQuickShortcutGrid> {
                     title: 'survey-partner',
                     email: widget.email,
                   ),
-                );
-              },
-            ),
-            SizedBox(width: 10.w),
-          ],
-
-          // 5. Promocode (Index 4)
-          if (!hidePromo) ...[
-            _buildItem(
-              context: context,
-              itemIndex: 4,
-              label: 'Promocode',
-              iconData: Icons.confirmation_number_rounded,
-              badgeText: 'CODE',
-              iconColors: const [Color(0xFF8B5CF6), Color(0xFF6D28D9)],
-              onTap: () {
-                HapticFeedback.lightImpact();
-                if (!SplashService.isScreenEnabled('promoCode')) {
-                  CustomStatusPopup.showComingSoon(
-                    context: context,
-                    title: 'Promocode Coming Soon!',
-                    message: 'Promocode feature is currently under active development and will be available very soon.',
-                  );
-                  return;
-                }
-                AdManager().handleButtonClickAd(
-                  context: context,
-                  isButtonEnabled: AdKeys.isPromoCodeCardClickAdEnabled,
-                  onProceed: () {
-                    if (!context.mounted) return;
-                    AutoRouter.of(context).push(const PromoCodeScreenRoute());
-                  },
                 );
               },
             ),
@@ -2749,23 +2716,23 @@ class _HomeStaggeredCardsSection extends ConsumerWidget {
     ref.invalidate(DashboardService.userDataProvider(userId));
   }
 
-  void _openGiveaway(BuildContext context) {
+  void _openPlayGames(BuildContext context) {
     HapticFeedback.lightImpact();
-    if (!SplashService.isScreenEnabled('giveaway')) {
+    if (!SplashService.isScreenEnabled('playGames')) {
       CustomStatusPopup.showComingSoon(
         context: context,
-        title: 'Giveaway Coming Soon!',
-        message: 'Giveaway feature is currently under active development and will be available very soon.',
+        title: 'Play Games Coming Soon!',
+        message: 'Play Games feature is currently under active development and will be available very soon.',
       );
       return;
     }
     AdManager().handleButtonClickAd(
       context: context,
-      isButtonEnabled: AdKeys.isGiveawayCardClickAdEnabled,
+      isButtonEnabled: AdKeys.isPlayGamesCardClickAdEnabled,
       onProceed: () {
         if (!context.mounted) return;
         AutoRouter.of(context).push(
-          GiveawayScreenRoute(userId: userId),
+          PlayGamesScreenRoute(userId: userId),
         );
       },
     );
@@ -2798,22 +2765,28 @@ class _HomeStaggeredCardsSection extends ConsumerWidget {
                 onTap: () => _openArrowWave(context),
               ),
               SizedBox(height: 10.h),
-              // 3. Giveaway
+              // 3. Play Games (swapped with Giveaway)
               _buildCard(
                 assetPath: 'assets/icons/Frame 58 (1).png',
                 aspectRatio: _shortAspectRatio,
-                title: 'Giveaway',
-                subtitle: 'Join free giveaways & win big prizes',
+                title: 'Play Games',
+                subtitle: 'Play fun games & earn coins',
                 pillIconAsset: 'assets/icons/money.png',
-                pillText: 'Win Free Prizes',
+                pillText: 'Upto 500 coins',
                 cornerArtwork: true,
                 artwork: Image.asset(
-                  'assets/icons/Glossy Gift Giveaway Icon.png',
+                  'assets/icons/Glossy Crowned Arcade Joystick Sticker.png',
                   width: 78.w,
                   height: 78.w,
                   fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => Image.asset(
+                    'assets/icons/plygames.png',
+                    width: 78.w,
+                    height: 78.w,
+                    fit: BoxFit.contain,
+                  ),
                 ),
-                onTap: () => _openGiveaway(context),
+                onTap: () => _openPlayGames(context),
               ),
             ],
           ),
@@ -3220,6 +3193,7 @@ class _HomeDailyCheckInCard extends StatelessWidget {
                       width: 132.w,
                       height: 36.h,
                       child: Stack(
+                        clipBehavior: Clip.none,
                         alignment: Alignment.center,
                         children: [
                           Image.asset(
@@ -3234,6 +3208,30 @@ class _HomeDailyCheckInCard extends StatelessWidget {
                               color: const Color(0xFF451010),
                               fontSize: 13.5.sp,
                               fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Positioned(
+                            top: -6.h,
+                            right: -4.w,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFD84D),
+                                borderRadius: BorderRadius.circular(8.r),
+                                border: Border.all(
+                                  color: const Color(0xFF451010),
+                                  width: 1.4,
+                                ),
+                              ),
+                              child: Text(
+                                'AD',
+                                style: GoogleFonts.outfit(
+                                  color: const Color(0xFF451010),
+                                  fontSize: 8.sp,
+                                  fontWeight: FontWeight.w900,
+                                  height: 1.0,
+                                ),
+                              ),
                             ),
                           ),
                         ],

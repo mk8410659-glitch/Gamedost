@@ -149,20 +149,25 @@ class OfferPartnersSection extends HookConsumerWidget {
                         width: 38.w,
                         height: 38.w,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFCC00).withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        alignment: Alignment.center,
-                        child: Image.asset(
-                          'assets/icons/hotoffer.png',
-                          width: 32.w,
-                          height: 32.w,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, __, ___) => Icon(
-                            Icons.card_giftcard_rounded,
-                            color: const Color(0xFFFFCC00),
-                            size: 22.sp,
+                          gradient: LinearGradient(
+                            colors: [
+                              const Color(0xFFFFCC00).withValues(alpha: 0.24),
+                              const Color(0xFFFF9800).withValues(alpha: 0.12),
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
                           ),
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: const Color(0xFFFFCC00).withValues(alpha: 0.45),
+                            width: 1.0,
+                          ),
+                        ),
+                        padding: EdgeInsets.all(6.w),
+                        alignment: Alignment.center,
+                        child: const CustomPaint(
+                          size: Size.square(26),
+                          painter: _OfferGiftBoxPainter(),
                         ),
                       ),
                       SizedBox(width: 9.w),
@@ -899,4 +904,135 @@ class _PopScaleButtonState extends State<_PopScaleButton> {
       ),
     );
   }
+}
+
+class _OfferGiftBoxPainter extends CustomPainter {
+  const _OfferGiftBoxPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    // 1. Box Base (Glossy Crimson-Red / Coral 3D Box)
+    final boxRect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.14, h * 0.42, w * 0.72, h * 0.48),
+      Radius.circular(w * 0.10),
+    );
+    final boxPaint = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFFFF5252), Color(0xFFD50000), Color(0xFF8E0000)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(boxRect.outerRect);
+    canvas.drawRRect(boxRect, boxPaint);
+
+    // Subtle bottom shadow on box
+    final boxShadow = Paint()
+      ..color = Colors.black.withValues(alpha: 0.18)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.14, h * 0.42, w * 0.72, h * 0.10),
+        Radius.circular(w * 0.04),
+      ),
+      boxShadow,
+    );
+
+    // 2. Vertical Golden Ribbon on Box
+    final vRibbon = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.43, h * 0.42, w * 0.14, h * 0.48),
+      Radius.circular(w * 0.02),
+    );
+    final goldRibbonPaint = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFFFFF176), Color(0xFFFFD54F), Color(0xFFFFA000)],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ).createShader(vRibbon.outerRect);
+    canvas.drawRRect(vRibbon, goldRibbonPaint);
+
+    // 3. Box Lid (Slightly wider & glossy)
+    final lidRect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.08, h * 0.28, w * 0.84, h * 0.18),
+      Radius.circular(w * 0.08),
+    );
+    final lidPaint = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFFFF6E6E), Color(0xFFE53935), Color(0xFFB71C1C)],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ).createShader(lidRect.outerRect);
+    canvas.drawRRect(lidRect, lidPaint);
+
+    // Lid top specular highlight
+    final lidHighlight = Paint()
+      ..color = Colors.white.withValues(alpha: 0.30)
+      ..style = PaintingStyle.fill;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.12, h * 0.30, w * 0.76, h * 0.04),
+        Radius.circular(w * 0.03),
+      ),
+      lidHighlight,
+    );
+
+    // 4. Vertical Golden Ribbon on Lid
+    final lidRibbon = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.43, h * 0.28, w * 0.14, h * 0.18),
+      Radius.circular(w * 0.02),
+    );
+    canvas.drawRRect(lidRibbon, goldRibbonPaint);
+
+    // 5. 3D Golden Bow Loops on Top
+    final bowPaint = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFFFFF59D), Color(0xFFFFCA28), Color(0xFFFF8F00)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Rect.fromLTWH(w * 0.20, h * 0.06, w * 0.60, h * 0.26));
+
+    final leftLoop = Path()
+      ..moveTo(w * 0.50, h * 0.28)
+      ..cubicTo(w * 0.26, h * 0.28, w * 0.18, h * 0.08, w * 0.36, h * 0.10)
+      ..cubicTo(w * 0.45, h * 0.11, w * 0.49, h * 0.20, w * 0.50, h * 0.28)
+      ..close();
+    canvas.drawPath(leftLoop, bowPaint);
+
+    final rightLoop = Path()
+      ..moveTo(w * 0.50, h * 0.28)
+      ..cubicTo(w * 0.74, h * 0.28, w * 0.82, h * 0.08, w * 0.64, h * 0.10)
+      ..cubicTo(w * 0.55, h * 0.11, w * 0.51, h * 0.20, w * 0.50, h * 0.28)
+      ..close();
+    canvas.drawPath(rightLoop, bowPaint);
+
+    // Bow Center Knot
+    final knotPaint = Paint()..color = const Color(0xFFFFB300);
+    canvas.drawCircle(Offset(w * 0.50, h * 0.25), w * 0.065, knotPaint);
+    canvas.drawCircle(
+      Offset(w * 0.49, h * 0.24),
+      w * 0.03,
+      Paint()..color = Colors.white.withValues(alpha: 0.55),
+    );
+
+    // 6. Sparkle Star (Top-Right)
+    final sparklePaint = Paint()..color = const Color(0xFFFFF59D);
+    final sx = w * 0.86;
+    final sy = h * 0.14;
+    final sr = w * 0.075;
+    final sparkle = Path()
+      ..moveTo(sx, sy - sr)
+      ..lineTo(sx + sr * 0.28, sy - sr * 0.28)
+      ..lineTo(sx + sr, sy)
+      ..lineTo(sx + sr * 0.28, sy + sr * 0.28)
+      ..lineTo(sx, sy + sr)
+      ..lineTo(sx - sr * 0.28, sy + sr * 0.28)
+      ..lineTo(sx - sr, sy)
+      ..lineTo(sx - sr * 0.28, sy - sr * 0.28)
+      ..close();
+    canvas.drawPath(sparkle, sparklePaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

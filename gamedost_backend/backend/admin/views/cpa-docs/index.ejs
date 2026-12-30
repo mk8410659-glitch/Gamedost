@@ -899,11 +899,11 @@
                             </p>
 
                             <div class="code-box">
-                                <button class="copy-btn" onclick="copyDynamicUrl('{BASE_URL}/cpa-postback?userId={subId}&appName=gamedost&offerId={offerId}&secret={secretKey}&eventId={eventId}')">
+                                <button class="copy-btn" onclick="copyDynamicUrl('{BASE_URL}/cpa-postback?userId={userId}&appName=gamedost&offerId={offerId}&secret={secret}&eventId={eventId}')">
                                     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                     Copy
                                 </button>
-                                <pre><span class="url-base-token"><%= baseUrl %></span>/cpa-postback?<span class="param-hl">userId</span>=<span class="param-val">{subId}</span>&<span class="param-hl">appName</span>=<span class="param-val">gamedost</span>&<span class="param-hl">offerId</span>=<span class="param-val">{offerId}</span>&<span class="param-hl">secret</span>=<span class="param-val">{secretKey}</span>&<span class="param-hl">eventId</span>=<span class="param-val">{eventId}</span></pre>
+                                <pre><span class="url-base-token"><%= baseUrl %></span>/cpa-postback?<span class="param-hl">userId</span>=<span class="param-val">{userId}</span>&<span class="param-hl">appName</span>=<span class="param-val">gamedost</span>&<span class="param-hl">offerId</span>=<span class="param-val">{offerId}</span>&<span class="param-hl">secret</span>=<span class="param-val">{secret}</span>&<span class="param-hl">eventId</span>=<span class="param-val">{eventId}</span></pre>
                             </div>
 
                             <table class="param-table">
@@ -2171,7 +2171,8 @@
         }
 
         function copyTaskPostback(offerId, secret, isMulti) {
-            let url = `${currentBaseUrl}/cpa-postback?userId={subId}&appName=gamedost&offerId=${offerId}&secret=${secret}`;
+            const userPlaceholder = isMulti ? '{userId}' : '{subId}';
+            let url = `${currentBaseUrl}/cpa-postback?userId=${userPlaceholder}&appName=gamedost&offerId=${offerId}&secret=${secret}`;
             if (isMulti) {
                 url += '&eventId={eventId}';
             }

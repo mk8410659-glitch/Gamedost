@@ -1263,19 +1263,24 @@ void showBattleRefundPopup(BuildContext context, String? customMsg, {bool should
                       ),
                       padding: EdgeInsets.fromLTRB(20.w, 34.h, 20.w, 20.h),
                       child: Stack(
+                        clipBehavior: Clip.none,
                         children: [
                           Center(
                             child: Column(
                               children: [
                                 Container(
-                                  width: 78.w,
-                                  height: 78.w,
+                                  width: 82.w,
+                                  height: 82.w,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFFF8E1),
+                                    gradient: const LinearGradient(
+                                      colors: [Color(0xFFFFFDF9), Color(0xFFFFF3C4)],
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    ),
                                     shape: BoxShape.circle,
                                     border: Border.all(
                                       color: const Color(0xFFFFCC00),
-                                      width: 2.4,
+                                      width: 2.6,
                                     ),
                                     boxShadow: const [
                                       BoxShadow(
@@ -1285,10 +1290,9 @@ void showBattleRefundPopup(BuildContext context, String? customMsg, {bool should
                                       ),
                                     ],
                                   ),
-                                  child: Icon(
-                                    Icons.person_search_rounded,
-                                    color: const Color(0xFF451010),
-                                    size: 38.sp,
+                                  padding: EdgeInsets.all(14.w),
+                                  child: CustomPaint(
+                                    painter: _PlayerNotMatchedIconPainter(),
                                   ),
                                 ),
                                 SizedBox(height: 14.h),
@@ -1306,8 +1310,8 @@ void showBattleRefundPopup(BuildContext context, String? customMsg, {bool should
                             ),
                           ),
                           Positioned(
-                            top: -18.h,
-                            right: -4.w,
+                            top: -12.h,
+                            right: -2.w,
                             child: GestureDetector(
                               onTap: () => handleDismiss(dialogCtx),
                               child: Container(
@@ -1321,6 +1325,7 @@ void showBattleRefundPopup(BuildContext context, String? customMsg, {bool should
                                     width: 1.8,
                                   ),
                                 ),
+                                alignment: Alignment.center,
                                 child: Icon(
                                   Icons.close_rounded,
                                   color: Colors.white,
@@ -2040,4 +2045,80 @@ class _PopScaleButtonState extends State<_PopScaleButton> with SingleTickerProvi
       ),
     );
   }
+}
+
+
+class _PlayerNotMatchedIconPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width;
+    final double h = size.height;
+
+    // Subtle radar ring
+    canvas.drawCircle(
+      Offset(w * 0.44, h * 0.48),
+      w * 0.42,
+      Paint()
+        ..color = const Color(0xFFFFCC00).withValues(alpha: 0.35)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0,
+    );
+
+    // Player head (maroon)
+    canvas.drawCircle(
+      Offset(w * 0.40, h * 0.32),
+      w * 0.16,
+      Paint()..color = const Color(0xFF451010),
+    );
+
+    // Player shoulders (maroon)
+    final Path shoulders = Path()
+      ..moveTo(w * 0.16, h * 0.76)
+      ..quadraticBezierTo(w * 0.18, h * 0.52, w * 0.40, h * 0.52)
+      ..quadraticBezierTo(w * 0.62, h * 0.52, w * 0.64, h * 0.76)
+      ..close();
+    canvas.drawPath(shoulders, Paint()..color = const Color(0xFF451010));
+
+    // Magnifying glass badge on bottom-right
+    final Offset lensCenter = Offset(w * 0.68, h * 0.62);
+    canvas.drawLine(
+      Offset(w * 0.77, h * 0.71),
+      Offset(w * 0.90, h * 0.84),
+      Paint()
+        ..color = const Color(0xFF451010)
+        ..strokeWidth = 4.2
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(
+      lensCenter,
+      w * 0.16,
+      Paint()..color = const Color(0xFFFFCC00),
+    );
+    canvas.drawCircle(
+      lensCenter,
+      w * 0.16,
+      Paint()
+        ..color = const Color(0xFF451010)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2,
+    );
+    // Tiny X inside magnifying lens
+    final Paint xPaint = Paint()
+      ..color = const Color(0xFF451010)
+      ..strokeWidth = 2.0
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(lensCenter.dx - w * 0.05, lensCenter.dy - w * 0.05),
+      Offset(lensCenter.dx + w * 0.05, lensCenter.dy + w * 0.05),
+      xPaint,
+    );
+    canvas.drawLine(
+      Offset(lensCenter.dx + w * 0.05, lensCenter.dy - w * 0.05),
+      Offset(lensCenter.dx - w * 0.05, lensCenter.dy + w * 0.05),
+      xPaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
